@@ -659,9 +659,8 @@
       return `آخر مخرج · ${whenAr(act.out.at)} · ${agoAr(at)}`;
     }
     if (act && act.ev) {
-      const k = EVENT_AR[act.ev.kind] || "حدث";
       const at = Date.parse(act.ev.at);
-      return `آخر حدث: ${k} · ${whenAr(act.ev.at)} · ${agoAr(at)} — مفيش مخرج مسجل`;
+      return `آخر حدث مسجل · ${whenAr(act.ev.at)} · ${agoAr(at)} — من غير مخرج`;
     }
     return "مفيش مخرج مسجل باسمه";
   }
