@@ -20,12 +20,16 @@
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
   (function autoDesks() {
-    const cols = 4, n = ROLES.length, rows = Math.ceil(n / cols);
+    const n = ROLES.length;
+    const cols = n <= 2 ? 2 : n <= 4 ? 2 : n <= 6 ? 3 : 4;
+    const rows = Math.ceil(n / cols);
+    W = cols * 2.7 + 1.6;
+    D = rows * 2.5 + 1.8;
     ROLES.forEach((r, i) => {
       const row = Math.floor(i / cols), col = i % cols;
-      const tx = cols > 1 ? col / (cols - 1) : 0.5;
-      const ty = rows > 1 ? row / (rows - 1) : 0.5;
-      r.desk = [1.5 + tx * 7.1, 1.4 + ty * 6.3];
+      const inRow = row === rows - 1 ? n - row * cols : cols;
+      const off = (cols - inRow) * 1.35;
+      r.desk = [1.1 + off + col * 2.7, 1.1 + row * 2.5];
     });
   })();
 
@@ -45,7 +49,9 @@
 
   /* ---------------- geometry ---------------- */
   const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
-  const W = 10, D = 9.2, WALL = 3.2;
+  let W = 10, D = 9.2;
+  const WALL = 3.2;
+  let VB = { x: -9.5, y: -4, w: 19, h: 14 };
   const SCENE_W = 760, SCENE_H = 560, UNIT = SCENE_W / 19, VB_Y = -4;
 
   const pt = (x, y, z = 0) => ({ x: (x - y) * C, y: (x + y) * S - z });
@@ -132,7 +138,7 @@
     for (let i = 1; i < W; i++) parts.push(`<line x1="${pt(i, 0).x}" y1="${pt(i, 0).y}" x2="${pt(i, D).x}" y2="${pt(i, D).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
     for (let j = 1; j < D; j++) parts.push(`<line x1="${pt(0, j).x}" y1="${pt(0, j).y}" x2="${pt(W, j).x}" y2="${pt(W, j).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
     // rug
-    parts.push(`<polygon points="${P(2.2, 3.0)} ${P(8.6, 3.0)} ${P(8.6, 6.4)} ${P(2.2, 6.4)}" fill="#e2cbb0" opacity=".55"/>`);
+    parts.push(`<polygon points="${P(2.2, D * 0.34)} ${P(W - 2.2, D * 0.34)} ${P(W - 2.2, D * 0.66)} ${P(2.2, D * 0.66)}" fill="#e2cbb0" opacity=".55"/>`);
     // walls
     parts.push(`<polygon points="${P(0, 0, 0)} ${P(W, 0, 0)} ${P(W, 0, WALL)} ${P(0, 0, WALL)}" fill="#22364f"/>`);
     parts.push(`<polygon points="${P(0, 0, 0)} ${P(0, D, 0)} ${P(0, D, WALL)} ${P(0, 0, WALL)}" fill="#1b2c47"/>`);
@@ -140,7 +146,7 @@
     parts.push(`<polyline points="${P(0, 0, WALL)} ${P(W, 0, WALL)}" fill="none" stroke="#3c5478" stroke-width="0.06"/>`);
     parts.push(`<polyline points="${P(0, 0, WALL)} ${P(0, D, WALL)}" fill="none" stroke="#31486a" stroke-width="0.06"/>`);
     // windows on right wall (y=0)
-    for (const wx of [1.6, 5.0]) {
+    for (const wx of (W > 10.5 ? [1.4, 4.8, 8.2] : [1.6, 5.0])) {
       parts.push(`<polygon points="${P(wx, 0, 1.5)} ${P(wx + 2.2, 0, 1.5)} ${P(wx + 2.2, 0, 2.7)} ${P(wx, 0, 2.7)}" fill="#8fc7e8" opacity=".85"/>`);
       parts.push(`<polygon points="${P(wx, 0, 1.5)} ${P(wx + 2.2, 0, 1.5)} ${P(wx + 2.2, 0, 2.7)} ${P(wx, 0, 2.7)}" fill="none" stroke="#16253c" stroke-width="0.06"/>`);
       parts.push(`<line x1="${pt(wx + 1.1, 0, 1.5).x}" y1="${pt(wx + 1.1, 0, 1.5).y}" x2="${pt(wx + 1.1, 0, 2.7).x}" y2="${pt(wx + 1.1, 0, 2.7).y}" stroke="#16253c" stroke-width="0.05"/>`);
@@ -156,8 +162,8 @@
 
     // props behind desks
     // shelf on right wall
-    parts.push(box(8.9, 0.15, 0.9, 0.5, 1.7, { top: "#8d5730", right: "#6a4023", left: "#5c371d" }));
-    parts.push(box(8.95, 0.2, 0.8, 0.4, 0.12, { top: "#d79a68", right: "#b0713f", left: "#8d5730" }));
+    parts.push(box(W - 1.3, 0.15, 0.9, 0.5, 1.7, { top: "#8d5730", right: "#6a4023", left: "#5c371d" }));
+    parts.push(box(W - 1.25, 0.2, 0.8, 0.4, 0.12, { top: "#d79a68", right: "#b0713f", left: "#8d5730" }));
 
     // desks + people, sorted by depth
     const items = ROLES.filter(r => r.scene !== false).map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
@@ -180,13 +186,13 @@
         `<ellipse cx="${(b.x - 0.22).toFixed(2)}" cy="${(b.y - 0.62).toFixed(2)}" rx="0.26" ry="0.2" fill="#4ea36e"/>` +
         `<ellipse cx="${(b.x + 0.24).toFixed(2)}" cy="${(b.y - 0.66).toFixed(2)}" rx="0.24" ry="0.18" fill="#357a52"/></g>`;
     };
-    parts.push(plant(0.42, 8.55));
-    parts.push(plant(9.55, 8.55));
-    parts.push(plant(0.55, 0.6));
+    parts.push(plant(0.45, D - 0.55));
+    parts.push(plant(W - 0.5, D - 0.55));
+    parts.push(plant(0.6, 0.6));
 
     // coffee corner
-    parts.push(box(8.7, 7.9, 1.1, 0.6, 0.7, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" }));
-    parts.push(box(8.85, 8.0, 0.3, 0.3, 0.2, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" }));
+    parts.push(box(W - 1.5, D - 1.4, 1.1, 0.6, 0.7, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" }));
+    parts.push(box(W - 1.35, D - 1.3, 0.3, 0.3, 0.2, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" }));
 
     return parts.join("");
   }
@@ -320,7 +326,19 @@
   let focusId = null;
 
   function pct(p) {
-    return { x: ((p.x + 9.5) / 19) * 100, y: ((p.y - VB_Y) / 14) * 100 };
+    return { x: ((p.x - VB.x) / VB.w) * 100, y: ((p.y - VB.y) / VB.h) * 100 };
+  }
+
+  /* the drawing is fit to whatever room size the roster needs */
+  function applyViewBox(el) {
+    const pad = 0.7;
+    const a = pt(0, 0, WALL), b = pt(W, 0, WALL), c = pt(W, D), d = pt(0, D);
+    const xs = [a.x, b.x, c.x, d.x], ys = [a.y, b.y, c.y, d.y];
+    const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+    const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+    VB = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+    el.setAttribute("viewBox", `${minX.toFixed(2)} ${minY.toFixed(2)} ${VB.w.toFixed(2)} ${VB.h.toFixed(2)}`);
+    el.style.aspectRatio = `${VB.w.toFixed(2)} / ${VB.h.toFixed(2)}`;
   }
 
   /* keeps every name tag readable: nudges a tag up or sideways until it stops touching another one */
@@ -360,6 +378,52 @@
       el.style.left = (box.x + w / 2) + "px";
       el.style.top = (box.y + h) + "px";
     }
+  }
+
+
+  /* one room scene for a department: desks and people, drawn the same way as the office */
+  function miniRoom(roles) {
+    const list = roles.slice(0);
+    const n = Math.max(list.length, 1);
+    const cols = n <= 2 ? 2 : n <= 4 ? 2 : n <= 6 ? 3 : 4;
+    const rows = Math.ceil(n / cols);
+    const oldW = W, oldD = D;
+    W = cols * 2.7 + 1.6;
+    D = rows * 2.5 + 1.8;
+    const parts = [];
+    parts.push(`<polygon points="${P(0, 0)} ${P(W, 0)} ${P(W, D)} ${P(0, D)}" fill="#efe3d1"/>`);
+    for (let i = 1; i < W; i++) parts.push(`<line x1="${pt(i, 0).x}" y1="${pt(i, 0).y}" x2="${pt(i, D).x}" y2="${pt(i, D).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
+    for (let j = 1; j < D; j++) parts.push(`<line x1="${pt(0, j).x}" y1="${pt(0, j).y}" x2="${pt(W, j).x}" y2="${pt(W, j).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(W, 0, 0)} ${P(W, 0, WALL)} ${P(0, 0, WALL)}" fill="#22364f"/>`);
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(0, D, 0)} ${P(0, D, WALL)} ${P(0, 0, WALL)}" fill="#1b2c47"/>`);
+    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(W, 0, WALL)}" fill="none" stroke="#3c5478" stroke-width="0.06"/>`);
+    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(0, D, WALL)}" fill="none" stroke="#31486a" stroke-width="0.06"/>`);
+    const wx0 = 1.2;
+    parts.push(`<polygon points="${P(wx0, 0, 1.5)} ${P(wx0 + 2.0, 0, 1.5)} ${P(wx0 + 2.0, 0, 2.6)} ${P(wx0, 0, 2.6)}" fill="#8fc7e8" opacity=".85"/>`);
+    parts.push(`<polygon points="${P(wx0, 0, 1.5)} ${P(wx0 + 2.0, 0, 1.5)} ${P(wx0 + 2.0, 0, 2.6)} ${P(wx0, 0, 2.6)}" fill="none" stroke="#16253c" stroke-width="0.06"/>`);
+    const seated = list.map((r, i) => {
+      const row = Math.floor(i / cols), col = i % cols;
+      const inRow = row === rows - 1 ? n - row * cols : cols;
+      const off = (cols - inRow) * 1.35;
+      return Object.assign({}, r, { desk: [1.1 + off + col * 2.7, 1.1 + row * 2.5] });
+    });
+    const stateMap = currentState.roles || {};
+    const meeting = (currentState.meeting && currentState.meeting.roles) || [];
+    const items = seated.map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
+    items.sort((x, y) => x.depth - y.depth);
+    for (const it of items) {
+      parts.push(desk(it.role, it.i));
+      const st = it.role.live ? (stateMap[it.role.id] || {}) : { status: "coming" };
+      parts.push(person(it.role, st, meeting.includes(it.role.id), false));
+    }
+    const pad = 0.55;
+    const a = pt(0, 0, WALL), b = pt(W, 0, WALL), c = pt(W, D), d = pt(0, D);
+    const xs = [a.x, b.x, c.x, d.x], ys = [a.y, b.y, c.y, d.y];
+    const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+    const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+    const vb = `${minX.toFixed(2)} ${minY.toFixed(2)} ${(maxX - minX).toFixed(2)} ${(maxY - minY).toFixed(2)}`;
+    W = oldW; D = oldD;
+    return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${parts.join("")}</svg>`;
   }
 
   function renderBubbles() {
@@ -590,10 +654,10 @@
     host.innerHTML = `<div class="bld-roof"></div>` + levels.map(({ dep }) => {
       const members = deptMembers(dep);
       const st = isStale(dep) ? "unknown" : (dep.status || "idle");
-      const desks = members.slice(0, 6).map(() => `<i class="bdesk"></i>`).join("");
+      const peek = members.length ? miniRoom(members) : "";
       const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
-        <span class="bf-desks">${desks || `<i class="bdesk ghost"></i>`}</span>
+        <span class="bf-peek">${peek || `<i class="bdesk ghost"></i>`}</span>
         <span class="bf-info">
           <b>${esc(dep.name)}</b>
           <span class="bf-meta">${STATUS_AR[st] || STATUS_AR.idle} · ${AR(members.length)} موظف</span>
@@ -618,6 +682,8 @@
       ${dep.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(dep.now)}</div>` : ""}
       ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${dep.waiting.map(esc).join(" · ")}</div>` : ""}`;
     const members = deptMembers(dep);
+    const sceneHost = document.getElementById("floor-scene");
+    if (sceneHost) sceneHost.innerHTML = members.length ? miniRoom(members) : "";
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
       const rs = (currentState.roles || {})[r.id] || {};
       const raw = roleStatus(r.id);
@@ -867,7 +933,9 @@
   }
 
   function renderAll() {
-    document.getElementById("scene").innerHTML = buildScene();
+    const sceneEl = document.getElementById("scene");
+    sceneEl.innerHTML = buildScene();
+    applyViewBox(sceneEl);
     sceneBuilt = true;
     animateOfficeWalk();
     animateReturn();
