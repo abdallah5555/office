@@ -556,7 +556,7 @@
 
   function stateFromTime(t) {
     const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-    if (mins < 60) return { tone: "working", label: "شغال", phrase: "", lastAt: t };
+    if (mins < 60) return { tone: "working", label: "شغال", phrase: mins < 2 ? "دلوقتي" : `من ${AR(mins)} دقيقة`, lastAt: t };
     const hours = Math.max(1, Math.round(mins / 60));
     if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
     return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
@@ -596,7 +596,8 @@
     const dep = deptOfRole(id);
     if (dep) {
       const s = deptState(dep);
-      return { tone: s.tone, label: s.label, detail: s.phrase ? `آخر إنتاج القسم ${s.phrase}` : "مفيش إنتاج متسجل لسه", lastAt: s.lastAt };
+      const detail = s.tone === "none" ? "مفيش إنتاج متسجل للقسم لسه" : `آخر إنتاج القسم ${s.phrase}`;
+      return { tone: s.tone, label: s.label, detail, lastAt: s.lastAt };
     }
     return { tone: "none", label: "مفيش إنتاج متسجل لسه", detail: "مفيش إنتاج متسجل لسه", lastAt: null };
   }
