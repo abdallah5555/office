@@ -59,13 +59,21 @@ def api(method, url, data=None, headers=None):
 
 
 def read_state():
-    """Read state.json fresh (bypassing the CDN cache), plus its sha."""
+    """Read state.json fresh through the API (the raw CDN lags for minutes), plus its sha."""
     try:
-        req = urllib.request.Request(f"{RAW}?t={int(time.time()*1000)}", headers={"Cache-Control": "no-cache"})
+        req = urllib.request.Request(
+            f"{API}/repos/{OWNER}/{REPO}/contents/{PATH}?ref={BRANCH}&t={int(time.time()*1000)}",
+            headers={"Authorization": f"Bearer {token()}", "Accept": "application/vnd.github.raw",
+                     "Cache-Control": "no-cache", "User-Agent": "office-cli"})
         with urllib.request.urlopen(req, timeout=30) as r:
             state = json.loads(r.read().decode("utf-8"))
     except Exception:
-        state = {"v": 1, "roles": {}, "events": []}
+        try:
+            req = urllib.request.Request(f"{RAW}?t={int(time.time()*1000)}", headers={"Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                state = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            state = {"v": 1, "roles": {}, "events": []}
     sha = None
     try:
         meta = api("GET", f"{API}/repos/{OWNER}/{REPO}/contents/{PATH}?ref={BRANCH}",
@@ -117,7 +125,7 @@ def main():
         else:
             who = [w.strip() for w in (args.detail or "").split(",") if w.strip() in ROLES]
             state["meeting"] = {"topic": args.task or args.role or "اجتماع", "roles": who, "started_at": at}
-            state["events"].append({"role": "meeting", "kind": "note", "task": state["meeting"]["topic"],
+            state["events"].append({"role": "meeting", "kind": "meeting", "task": state["meeting"]["topic"],
                                     "detail": "اجتماع مع: " + (", ".join(who) if who else "الفريق"), "at": at})
             state["events"] = state["events"][-MAX_EVENTS:]
             state["updated_at"] = at

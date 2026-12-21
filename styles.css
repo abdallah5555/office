@@ -203,6 +203,7 @@ body{
 .f-kind.done{background:rgba(18,33,58,.08);color:#2b3d5c}
 .f-kind.blocked{background:rgba(224,160,40,.16);color:#8a6006}
 .f-kind.note{background:rgba(178,58,46,.1);color:var(--brick-2)}
+.f-kind.meeting{background:rgba(217,164,65,.22);color:#7a5a12}
 .feed .empty{color:#7b8798;font-size:12px;font-weight:600;text-align:center;padding:18px 0}
 
 /* ---------- footer ---------- */

@@ -14,7 +14,7 @@
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
   const STATUS_AR = { working: "شغال", waiting: "مستني حد", idle: "فاضي", coming: "قادم" };
-  const KIND_AR = { start: "بدأ", progress: "شغّال", done: "خلص", blocked: "متوقف", note: "ملاحظة", idle: "فضي" };
+  const KIND_AR = { start: "بدأ", progress: "شغّال", done: "خلص", blocked: "متوقف", note: "ملاحظة", idle: "فضي", meeting: "اجتماع" };
 
   /* ---------------- geometry ---------------- */
   const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
@@ -62,14 +62,14 @@
     return g;
   }
 
-  function person(role, st) {
+  function person(role, st, away) {
     const [dx, dy] = role.desk;
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
     const status = st.status || (role.live ? "idle" : "coming");
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
-    let g = `<g class="person ${status === "working" ? "is-working" : ""}" data-role="${role.id}">`;
+    let g = `<g class="person ${status === "working" ? "is-working" : ""}${away ? " away" : ""}" data-role="${role.id}">`;
     g += `<ellipse class="ring" cx="${X}" cy="${Y}" rx="0.62" ry="0.3" fill="none" stroke="${ringColor}" stroke-width="0.07" opacity="${status === "working" ? ".95" : ".5"}"/>`;
     g += `<ellipse cx="${X}" cy="${Y}" rx="0.44" ry="0.2" fill="rgba(0,0,0,.2)"/>`;
     if (status === "coming") {
@@ -134,7 +134,8 @@
     for (const it of items) {
       const st = stateMap[it.role.id] || {};
       parts.push(desk(it.role, it.i));
-      parts.push(person(it.role, it.role.live ? st : { status: "coming" }));
+      const inMeeting = currentState.meeting && (currentState.meeting.roles || []).includes(it.role.id);
+      parts.push(person(it.role, it.role.live ? st : { status: "coming" }, inMeeting));
     }
 
     // plants
@@ -158,7 +159,8 @@
   }
 
   /* ---------------- state ---------------- */
-  let currentState = { roles: {}, events: [], updated_at: null };
+  let currentState = { roles: {}, events: [], meeting: null, updated_at: null };
+  let lastSig = "";
   let lastGood = 0;
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
@@ -401,33 +403,71 @@
       const left = [Q(x, y + d, 0), Q(x + w, y + d, 0), Q(x + w, y + d, h), Q(x, y + d, h)].join(" ");
       return `<polygon points="${left}" fill="${cols.left}"/><polygon points="${right}" fill="${cols.right}"/><polygon points="${top}" fill="${cols.top}"/>`;
     };
-    const seats = [[1.1, 1.1], [2.9, 1.1], [1.1, 2.9], [2.9, 2.9], [2.0, 0.75], [2.0, 3.25]];
-    const who = (meeting && meeting.roles) || [];
-    let g = `<polygon points="${Q(0, 0)} ${Q(4, 0)} ${Q(4, 4)} ${Q(0, 4)}" fill="#efe3d1"/>`;
-    // whiteboard on the back wall
-    g += `<polygon points="${Q(0, 0, 0)} ${Q(4, 0, 0)} ${Q(4, 0, 2.6)} ${Q(0, 0, 2.6)}" fill="#22364f"/>`;
-    g += `<polygon points="${Q(0.3, 0, 1.1)} ${Q(3.7, 0, 1.1)} ${Q(3.7, 0, 2.3)} ${Q(0.3, 0, 2.3)}" fill="#f7f1e7" opacity=".95"/>`;
-    const wb = q(2.0, 0, 1.7);
+    const H = 2.7;
+    let g = "";
+    // floor + tiles
+    g += `<polygon points="${Q(0, 0)} ${Q(4, 0)} ${Q(4, 4)} ${Q(0, 4)}" fill="#efe3d1"/>`;
+    for (let i = 1; i < 4; i++) {
+      g += `<line x1="${q(i, 0).x}" y1="${q(i, 0).y}" x2="${q(i, 4).x}" y2="${q(i, 4).y}" stroke="#e3d5c0" stroke-width="0.02"/>`;
+      g += `<line x1="${q(0, i).x}" y1="${q(0, i).y}" x2="${q(4, i).x}" y2="${q(4, i).y}" stroke="#e3d5c0" stroke-width="0.02"/>`;
+    }
+    // two walls meeting at the back corner
+    g += `<polygon points="${Q(0, 0, 0)} ${Q(4, 0, 0)} ${Q(4, 0, H)} ${Q(0, 0, H)}" fill="#22364f"/>`;
+    g += `<polygon points="${Q(0, 0, 0)} ${Q(0, 4, 0)} ${Q(0, 4, H)} ${Q(0, 0, H)}" fill="#1b2c47"/>`;
+    g += `<polyline points="${Q(0, 0, H)} ${Q(4, 0, H)}" fill="none" stroke="#3c5478" stroke-width="0.05"/>`;
+    g += `<polyline points="${Q(0, 0, H)} ${Q(0, 4, H)}" fill="none" stroke="#31486a" stroke-width="0.05"/>`;
+    // board mounted on the right wall (y = 0)
+    g += `<polygon points="${Q(0.45, 0, 1.0)} ${Q(3.55, 0, 1.0)} ${Q(3.55, 0, 2.35)} ${Q(0.45, 0, 2.35)}" fill="#16253c"/>`;
+    g += `<polygon points="${Q(0.52, 0, 1.06)} ${Q(3.48, 0, 1.06)} ${Q(3.48, 0, 2.29)} ${Q(0.52, 0, 2.29)}" fill="#f7f1e7"/>`;
     const topic = (meeting && meeting.topic) || "مفيش اجتماع";
     const short = topic.length > 22 ? topic.slice(0, 21) + "…" : topic;
-    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.2" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc(short)}</text>`;
+    const wb = q(2.0, 0, 1.85);
+    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.21" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc(short)}</text>`;
+    const wb2 = q(2.0, 0, 1.5);
+    g += `<text x="${wb2.x.toFixed(2)}" y="${wb2.y.toFixed(2)}" text-anchor="middle" font-size="0.16" font-weight="600" fill="#5b6b83" font-family="Cairo,sans-serif">${esc(meeting ? "بدأ " + relAr(meeting.started_at) : "")}</text>`;
     // table
-    g += bx(1.0, 1.0, 2.0, 2.0, 0.5, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
+    g += bx(1.05, 1.05, 1.9, 1.9, 0.5, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
     // seats
+    const seats = [[1.15, 1.15], [2.85, 1.15], [1.15, 2.85], [2.85, 2.85], [2.0, 0.8], [2.0, 3.2]];
+    const who = (meeting && meeting.roles) || [];
+    const door = q(4.0, 4.0, 0);
     seats.forEach(([sx, sy], i) => {
       const p = q(sx, sy, 0);
       const roleId = who[i];
       const r = roleId ? ROLE_BY_ID[roleId] : null;
-      g += `<ellipse cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" rx="0.34" ry="0.18" fill="rgba(0,0,0,.16)"/>`;
+      g += `<ellipse cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" rx="0.32" ry="0.17" fill="rgba(0,0,0,.16)"/>`;
       if (r) {
-        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.42).toFixed(2)}" rx="0.26" ry="0.32" fill="${r.shirt}"/>`;
-        g += `<circle cx="${p.x.toFixed(2)}" cy="${(p.y - 0.86).toFixed(2)}" r="0.19" fill="${r.skin}"/>`;
-        g += `<text x="${p.x.toFixed(2)}" y="${(p.y + 0.34).toFixed(2)}" text-anchor="middle" font-size="0.2" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
+        const dx = (door.x - p.x).toFixed(2), dy = (door.y - p.y).toFixed(2);
+        g += `<g class="seat-person" style="transform:translate(${dx}px,${dy}px);opacity:0" data-delay="${i * 180}">`;
+        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.42).toFixed(2)}" rx="0.25" ry="0.31" fill="${r.shirt}"/>`;
+        g += `<circle cx="${p.x.toFixed(2)}" cy="${(p.y - 0.84).toFixed(2)}" r="0.18" fill="${r.skin}"/>`;
+        g += `<path d="M${(p.x - 0.19).toFixed(2)},${(p.y - 0.89).toFixed(2)} a0.19,0.19 0 0 1 0.38,0 z" fill="#2a2118" opacity=".9"/>`;
+        g += `<text x="${p.x.toFixed(2)}" y="${(p.y + 0.3).toFixed(2)}" text-anchor="middle" font-size="0.18" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
+        g += `</g>`;
       } else {
-        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.22" ry="0.26" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
+        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.21" ry="0.25" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
       }
     });
+    // door mat
+    const dm = q(3.55, 3.55, 0.01);
+    g += `<ellipse cx="${dm.x.toFixed(2)}" cy="${dm.y.toFixed(2)}" rx="0.3" ry="0.16" fill="#c9b8a4" opacity=".5"/>`;
     return g;
+  }
+
+  function animateMeetingWalk() {
+    const host = document.getElementById("meeting-room");
+    if (!host) return;
+    host.querySelectorAll(".seat-person").forEach(g => {
+      const delay = Number(g.dataset.delay || 0);
+      g.style.transition = "none";
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          g.style.transition = "transform 1.9s cubic-bezier(.35,.05,.25,1), opacity .5s ease";
+          g.style.transform = "translate(0px,0px)";
+          g.style.opacity = "1";
+        }, delay);
+      });
+    });
   }
 
   function renderMeetingRoom() {
@@ -435,6 +475,7 @@
     if (!host) return;
     const m = currentState.meeting || null;
     host.innerHTML = `<svg viewBox="-4.6 -3.2 9.2 7" preserveAspectRatio="xMidYMid meet" aria-label="غرفة الاجتماعات">${buildMeetingRoom(m)}</svg>`;
+    if (m && (m.roles || []).length) animateMeetingWalk();
     const cap = document.getElementById("meeting-caption");
     if (cap) {
       cap.textContent = m
@@ -530,9 +571,28 @@
   /* ---------------- loop ---------------- */
   let sceneBuilt = false;
 
+  function animateOfficeWalk() {
+    const svg = document.getElementById("scene");
+    svg.querySelectorAll("g.person.away").forEach((g, i) => {
+      const box = g.getBBox();
+      const dx = 150 - box.x, dy = 110 - box.y;
+      g.style.transition = "none";
+      g.style.transform = "translate(0px,0px)";
+      g.style.opacity = "1";
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          g.style.transition = "transform 2.2s cubic-bezier(.35,.05,.25,1), opacity 1.4s ease";
+          g.style.transform = `translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px)`;
+          g.style.opacity = "0";
+        }, 120 + i * 160);
+      });
+    });
+  }
+
   function renderAll() {
     document.getElementById("scene").innerHTML = buildScene();
     sceneBuilt = true;
+    animateOfficeWalk();
     renderBubbles();
     renderHeader();
     renderTeam();
@@ -554,9 +614,11 @@
         updated_at: data.updated_at || null
       };
       lastGood = Date.now();
+      const sig = JSON.stringify({ r: data.roles || {}, m: data.meeting || null, e: (data.events || []).length });
       live.classList.remove("is-error", "is-stale");
       document.getElementById("live-label").textContent = "لايف";
-      renderAll();
+      if (sig !== lastSig) { lastSig = sig; renderAll(); }
+      else { renderHeader(); }
     } catch (err) {
       if (!lastGood) {
         live.classList.add("is-error");
