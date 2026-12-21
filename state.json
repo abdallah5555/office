@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:01:13Z",
+ "updated_at": "2026-12-21T04:01:15Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -12,11 +12,12 @@
    "updated_at": "2026-12-21T04:01:13Z"
   },
   "content": {
-   "status": "idle",
-   "task": "",
+   "status": "working",
+   "task": "باقي بوستات الأسبوع الأول",
    "progress": 0,
-   "eta_minutes": null,
-   "updated_at": "2026-12-21T01:43:16Z"
+   "eta_minutes": 30,
+   "updated_at": "2026-12-21T04:01:15Z",
+   "started_at": "2026-12-21T04:01:15Z"
   },
   "monitor": {
    "status": "idle",
@@ -96,6 +97,15 @@
    "progress": 0,
    "eta_minutes": 45,
    "at": "2026-12-21T04:01:13Z"
+  },
+  {
+   "role": "content",
+   "kind": "start",
+   "task": "باقي بوستات الأسبوع الأول",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:01:15Z"
   }
  ]
 }
