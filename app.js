@@ -543,18 +543,23 @@
     const groups = new Map();
     for (const d of deps) {
       const s = deptState(d);
-      const key = s.tone + "|" + (s.tone === "working" ? "" : (s.phrase || ""));
-      const g = groups.get(key) || { tone: s.tone, phrase: s.phrase || "", n: 0 };
+      const g = groups.get(s.tone) || { tone: s.tone, n: 0, min: null, max: null };
       g.n += 1;
-      groups.set(key, g);
+      if (s.tone === "recent" || s.tone === "stale") {
+        g.min = g.min === null ? s.hours : Math.min(g.min, s.hours);
+        g.max = g.max === null ? s.hours : Math.max(g.max, s.hours);
+      }
+      groups.set(s.tone, g);
     }
+    const span = (g) => g.min === g.max ? deptPhrase(g.min) : `${deptPhrase(g.min)} لـ ${deptPhrase(g.max).replace("من ", "")}`;
     const order = { working: 0, recent: 1, stale: 2, none: 3 };
     const parts = [...groups.values()].sort((x, y) => order[x.tone] - order[y.tone]).map(g => {
       const word = g.n === 1 ? "قسم" : "أقسام";
+      const own = g.n === 1 ? "إنتاجه" : "إنتاجها";
       if (g.tone === "working") return `${AR(g.n)} ${word} شغال`;
-      if (g.tone === "recent") return `${AR(g.n)} ${word} آخر إنتاجه ${g.phrase}`;
-      if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش إنتاجه ${g.phrase}`;
-      return `${AR(g.n)} ${word} مفيش إنتاجه متسجل`;
+      if (g.tone === "recent") return `${AR(g.n)} ${word} آخر ${own} ${span(g)}`;
+      if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش ${own} ${span(g)}`;
+      return `${AR(g.n)} ${word} مفيش ${own} متسجل`;
     });
     document.getElementById("summary").textContent = parts.length ? parts.join(" · ") : "مفيش أقسام متسجلة";
     const workingDeps = [...groups.values()].filter(g => g.tone === "working").reduce((n, g) => n + g.n, 0);
@@ -582,10 +587,10 @@
 
   function stateFromTime(t) {
     const mins = Math.max(0, Math.round((NOW - t) / 60000));
-    if (mins < 60) return { tone: "working", label: "شغال", phrase: mins < 2 ? "دلوقتي" : `من ${AR(mins)} دقيقة`, lastAt: t };
+    if (mins < 60) return { tone: "working", label: "شغال", phrase: mins < 2 ? "دلوقتي" : `من ${AR(mins)} دقيقة`, hours: 0, lastAt: t };
     const hours = Math.max(1, Math.round(mins / 60));
-    if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
-    return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
+    if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), hours, lastAt: t };
+    return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), hours, lastAt: t };
   }
 
   function deptState(dep) {
@@ -1136,7 +1141,7 @@
     renderMeetingRoom();
     const stamp = document.getElementById("stamp");
     stamp.textContent = currentState.updated_at
-      ? "النسخة المحفوظة من " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")"
+      ? "النسخة المحفوظة " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")"
       : "مفيش نسخة محفوظة";
     if (focusId) renderFocusCard();
   }
@@ -1247,7 +1252,7 @@
       NOW = Date.now();
       if (currentState.updated_at) {
         document.getElementById("stamp").textContent =
-          "النسخة المحفوظة من " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")";
+          "النسخة المحفوظة " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")";
       }
     }, 20000);
   }
