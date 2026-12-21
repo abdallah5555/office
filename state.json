@@ -79,11 +79,11 @@
   },
   "auditor": {
    "status": "idle",
-   "dept": "main"
+   "dept": "zewoo"
   },
   "checker": {
    "status": "idle",
-   "dept": "main"
+   "dept": "zewoo"
   }
  },
  "events": [
@@ -364,8 +364,6 @@
     "researcher",
     "monitor",
     "archivist",
-    "auditor",
-    "checker",
     "analyst"
    ],
    "updated_at": "2026-12-21T05:33:42Z",
@@ -387,7 +385,9 @@
    ],
    "members": [
     "builder",
-    "content"
+    "content",
+    "auditor",
+    "checker"
    ],
    "updated_at": "2026-12-21T05:33:43Z",
    "floors": [
