@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:30:46Z",
+ "updated_at": "2026-12-21T05:33:42Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -347,6 +347,24 @@
     "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
     "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
    ]
+  }
+ ],
+ "departments": [
+  {
+   "id": "main",
+   "name": "القسم الرئيسي",
+   "head": null,
+   "status": "working",
+   "now": "إدارة الشركة ومتابعة الأقسام",
+   "members": [
+    "coordinator",
+    "teacher",
+    "researcher",
+    "monitor",
+    "archivist",
+    "content"
+   ],
+   "updated_at": "2026-12-21T05:33:42Z"
   }
  ]
 }
