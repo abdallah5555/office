@@ -1,0 +1,296 @@
+[
+ {
+  "number": 50,
+  "title": "done | dev-post-pipeline-v4 | https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-22T00:13:13+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T22:13:14Z"
+ },
+ {
+  "number": 49,
+  "title": "done | visual-check-redirect-fix | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T23:10:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T21:10:01Z"
+ },
+ {
+  "number": 48,
+  "title": "done | issue-format-guard | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T22:54:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T20:54:16Z"
+ },
+ {
+  "number": 47,
+  "title": "done | rule-27-check-tested-on-clean | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T18:41:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T20:52:21Z"
+ },
+ {
+  "number": 46,
+  "title": "done | rules-from-decisions | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T22:52:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T20:52:01Z"
+ },
+ {
+  "number": 45,
+  "title": "done | build-shift-2026-12-21 | agentmsg-01MAD46R9JBV59685VB4ZEKVC6 | 22:27 EET",
+  "state": "open",
+  "created_at": "2026-12-21T20:28:30Z"
+ },
+ {
+  "number": 44,
+  "title": "done | verify-todays-fixes | https://files.instinct.com/062mpxoy9k4d | 2026-12-21T22:28:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:28:30Z"
+ },
+ {
+  "number": 43,
+  "title": "done | archive-health-check | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T22:23+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:23:24Z"
+ },
+ {
+  "number": 42,
+  "title": "done | cart-flow-check | https://files.instinct.com/o52vitm1cvej | 2026-12-21T22:21:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:21:34Z"
+ },
+ {
+  "number": 41,
+  "title": "task | quota-thresholds | المراقب: عتبات 70% لكل خدمة بالأرقام",
+  "state": "open",
+  "created_at": "2026-12-21T20:21:18Z"
+ },
+ {
+  "number": 40,
+  "title": "done | register-open-items-audit | https://files.instinct.com/khn9n3t80udh | 2026-12-21T22:20:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:20:50Z"
+ },
+ {
+  "number": 39,
+  "title": "done | dev-barriers-2026-12-21 | https://files.instinct.com/edvwz65f2gy2 | 2026-12-21T22:20+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:20:21Z"
+ },
+ {
+  "number": 38,
+  "title": "done | courier-social-protection | https://files.instinct.com/v8xzn0zlp09b | 2026-12-21T22:19:39+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:19:39Z"
+ },
+ {
+  "number": 37,
+  "title": "done | content-terminology-talab-not-order | https://files.instinct.com/c25v3y6hdopn | 2026-12-21T22:19:34+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:19:35Z"
+ },
+ {
+  "number": 36,
+  "title": "done | dev-defect-ledger-2026-12-21 | https://files.instinct.com/lwt1ngdv5im9 | 2026-12-21T22:19+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:19:25Z"
+ },
+ {
+  "number": 35,
+  "title": "done | competitor-salakawy | https://files.instinct.com/drcczs2hfasn | 2026-12-21T22:18:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T20:18:11Z"
+ },
+ {
+  "number": 34,
+  "title": "task | agent-01MAB8FJ80MHNP9X6HWJXCY1R9 | content-terminology-talab-not-order | توحيد كلمة «طلب» بدل «أوردر» في كل المحتوى",
+  "state": "open",
+  "created_at": "2026-12-21T20:17:55Z"
+ },
+ {
+  "number": 33,
+  "title": "done | dev-post-pipeline-v3 | https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T22:15:43+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T20:15:43Z"
+ },
+ {
+  "number": 32,
+  "title": "done | rule-27-check-tested-on-clean | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T18:41:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T18:41:11Z"
+ },
+ {
+  "number": 31,
+  "title": "done | one-command-checks | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T18:40:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T18:40:19Z"
+ },
+ {
+  "number": 30,
+  "title": "done | next-gap-cycle | https://files.instinct.com/nmtklwhaoj93 | 2026-12-21T20:29:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:29:02Z"
+ },
+ {
+  "number": 29,
+  "title": "done | intake-dryrun | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T20:22+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:22:54Z"
+ },
+ {
+  "number": 28,
+  "title": "done | competitor-watch-snapshot | https://files.instinct.com/nenl8whsqxsg | 2026-12-21T20:21:44+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:21:46Z"
+ },
+ {
+  "number": 27,
+  "title": "done | content-claims-check-before-publish | https://files.instinct.com/g07qwacujrjf | 2026-12-21T20:21:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:20:56Z"
+ },
+ {
+  "number": 26,
+  "title": "done | numbers-have-sources | https://files.instinct.com/8ghej5tdsd4e | 2026-12-21T20:20:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:20:08Z"
+ },
+ {
+  "number": 25,
+  "title": "done | driver-cost-per-km | https://files.instinct.com/1pjie9b5gknd | 2026-12-21T20:19:50+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:19:51Z"
+ },
+ {
+  "number": 24,
+  "title": "task | screen-payload-baseline | المراقب: خط أساس لحمولة الشاشات",
+  "state": "open",
+  "created_at": "2026-12-21T18:18:31Z"
+ },
+ {
+  "number": 23,
+  "title": "done | competitor-khda-w-hat | https://files.instinct.com/6xfeu4g7p4z8 | 2026-12-21T16:12:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T18:12:27Z"
+ },
+ {
+  "number": 22,
+  "title": "done | static-rules-scanner | https://files.instinct.com/du4u4nq3top1 | 2026-12-21T20:11:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:12:00Z"
+ },
+ {
+  "number": 21,
+  "title": "done | dev-split-messages-diagnosis | https://files.instinct.com/jxvampa5bqzj | 2026-12-21T20:09+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:08:59Z"
+ },
+ {
+  "number": 20,
+  "title": "done | dev-exec-check-2000 | https://files.instinct.com/d38paklr4ct6 | 2026-12-21T20:06+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:06:00Z"
+ },
+ {
+  "number": 19,
+  "title": "done | dev-post-pipeline-v2 | https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T20:04:44+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T18:04:44Z"
+ },
+ {
+  "number": 18,
+  "title": "done | claim-guard | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T17:04:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T17:04:20Z"
+ },
+ {
+  "number": 17,
+  "title": "done | booking-e2e-rerun | https://files.instinct.com/s5dj012qk0ne | 2026-12-21T18:46:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:46:12Z"
+ },
+ {
+  "number": 15,
+  "title": "done | free-claims-have-sources | https://files.instinct.com/0gk5njtm5d6s | 2026-12-21T16:42:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T16:42:25Z"
+ },
+ {
+  "number": 14,
+  "title": "done | dev-post-pipeline-v1 | https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T18:41:01+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:41:01Z"
+ },
+ {
+  "number": 13,
+  "title": "done | check-delivery-today | https://files.instinct.com/lwzh96hyengu | 2026-12-21T18:40:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:40:34Z"
+ },
+ {
+  "number": 12,
+  "title": "done | mechanical-check-for-repeat-rules | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T16:39:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T16:39:36Z"
+ },
+ {
+  "number": 11,
+  "title": "done | weekly-post-this-week | https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view | 2026-12-21T18:39:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:39:03Z"
+ },
+ {
+  "number": 10,
+  "title": "done | conflicts-zero-open-verified | https://files.instinct.com/aptbp4jj649e | 2026-12-21T18:45:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:50Z"
+ },
+ {
+  "number": 9,
+  "title": "done | content-one-page-post-checklist | https://files.instinct.com/8q0ztztuo7sb | 2026-12-21T18:39:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:50Z"
+ },
+ {
+  "number": 8,
+  "title": "done | tracker-numbers-sourced | https://files.instinct.com/0z78dj9dnd5r | 2026-12-21T18:38+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:49Z"
+ },
+ {
+  "number": 7,
+  "title": "done | daily-limits-watch | https://files.instinct.com/3e5b4lla8gc5 | 2026-12-21T16:40:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:47Z"
+ },
+ {
+  "number": 6,
+  "title": "done | weekly-three-recommendations | https://files.instinct.com/n24y9u4oxv75 | 2026-12-21T18:39:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:47Z"
+ },
+ {
+  "number": 5,
+  "title": "done | content-role-no-schedule | https://files.instinct.com/b3cf4nt0j989 | 2026-12-21T18:39:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:44Z"
+ },
+ {
+  "number": 4,
+  "title": "done | merge-today-corrections | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T16:38:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:38Z"
+ },
+ {
+  "number": 3,
+  "title": "done | archive-count-truth | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T18:38+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:31Z"
+ },
+ {
+  "number": 2,
+  "title": "done | one-full-message-per-agent | https://files.instinct.com/1kgf9mxs65ga | 2026-12-21T18:38+02:00",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:28Z"
+ },
+ {
+  "number": 1,
+  "title": "done | daily-competitor-detail | https://files.instinct.com/p2pwprhxuhkx | 2026-12-21T13:51:00Z",
+  "state": "open",
+  "created_at": "2026-12-21T16:38:25Z"
+ }
+]
