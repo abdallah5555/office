@@ -159,8 +159,8 @@
     parts.push(plant(0.55, 0.6));
 
     // coffee corner
-    parts.push(box(6.4, 6.2, 1.1, 0.6, 0.7, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" }));
-    parts.push(box(6.55, 6.3, 0.3, 0.3, 0.2, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" }));
+    parts.push(box(8.7, 7.9, 1.1, 0.6, 0.7, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" }));
+    parts.push(box(8.85, 8.0, 0.3, 0.3, 0.2, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" }));
 
     return parts.join("");
   }
@@ -465,7 +465,7 @@
         g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.42).toFixed(2)}" rx="0.25" ry="0.31" fill="${r.shirt}"/>`;
         g += `<circle cx="${p.x.toFixed(2)}" cy="${(p.y - 0.84).toFixed(2)}" r="0.18" fill="${r.skin}"/>`;
         g += `<path d="M${(p.x - 0.19).toFixed(2)},${(p.y - 0.89).toFixed(2)} a0.19,0.19 0 0 1 0.38,0 z" fill="#2a2118" opacity=".9"/>`;
-        g += `<text x="${p.x.toFixed(2)}" y="${(p.y + 0.3).toFixed(2)}" text-anchor="middle" font-size="0.18" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
+        g += `<text x="${p.x.toFixed(2)}" y="${(p.y - 1.14).toFixed(2)}" text-anchor="middle" font-size="0.18" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
         g += `</g>`;
       } else {
         g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.21" ry="0.25" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
