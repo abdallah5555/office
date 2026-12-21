@@ -408,7 +408,9 @@
     g += `<polygon points="${Q(0, 0, 0)} ${Q(4, 0, 0)} ${Q(4, 0, 2.6)} ${Q(0, 0, 2.6)}" fill="#22364f"/>`;
     g += `<polygon points="${Q(0.3, 0, 1.1)} ${Q(3.7, 0, 1.1)} ${Q(3.7, 0, 2.3)} ${Q(0.3, 0, 2.3)}" fill="#f7f1e7" opacity=".95"/>`;
     const wb = q(2.0, 0, 1.7);
-    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.26" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc((meeting && meeting.topic) || "مفيش اجتماع")}</text>`;
+    const topic = (meeting && meeting.topic) || "مفيش اجتماع";
+    const short = topic.length > 22 ? topic.slice(0, 21) + "…" : topic;
+    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.2" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc(short)}</text>`;
     // table
     g += bx(1.0, 1.0, 2.0, 2.0, 0.5, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
     // seats
