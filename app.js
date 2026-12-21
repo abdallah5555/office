@@ -236,20 +236,12 @@
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
-  // Where the data comes from. On the Cloudflare Pages site the page is served by a
-  // function that reads the private repo with a server-side token, so /api/* works
-  // and the browser never needs a token. On GitHub Pages there is no /api, so the
-  // same file falls back to GitHub's API and then the raw CDN, exactly as before.
-  const STATE_API = "/api/state?src=cf";
-  const STATE_GH = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
+  const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
-  const BACKLOG_API = "/api/backlog?src=cf";
-  const BACKLOG_GH = "https://api.github.com/repos/abdallah5555/office/contents/backlog.json?ref=main";
   const BACKLOG_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/backlog.json";
-  const ISSUES_API = "/api/issues?per_page=100";
-  const ISSUES_GH = "https://api.github.com/repos/abdallah5555/office/issues?state=all&per_page=100";
-  const DECISIONS_API = "/api/decisions?src=cf";
-  const DECISIONS_GH = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
+  const BACKLOG_API = "https://api.github.com/repos/abdallah5555/office/contents/backlog.json?ref=main";
+  const ISSUES_API = "https://api.github.com/repos/abdallah5555/office/issues?state=all&per_page=100";
+  const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
   const POLL_MS = 120000;
@@ -265,18 +257,16 @@
     const force = new URLSearchParams(location.search).get("force");
     if (force === "fail") throw new Error("forced failure");
     if (force !== "raw") {
-      for (const src of [STATE_API, STATE_GH]) {
-        try {
-          const res = await fetch(src + "&t=" + Date.now(), {
-            cache: "no-store",
-            headers: { Accept: "application/vnd.github.raw" }
-          });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          if (!data || typeof data !== "object") throw new Error("bad state");
-          return { data: data, via: "api" };
-        } catch (e) { /* try the next source, then the raw copy */ }
-      }
+      try {
+        const res = await fetch(STATE_API + "&t=" + Date.now(), {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data || typeof data !== "object") throw new Error("bad state");
+        return { data: data, via: "api" };
+      } catch (e) { /* fall through to the cached copy */ }
     }
     const res = await fetch(STATE_RAW + "?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -750,23 +740,16 @@
   async function loadIssues() {
     if (issuesAt && Date.now() - issuesAt < 5 * 60000) return;
     try {
-      let list = null;
-      for (const src of [ISSUES_API, ISSUES_GH]) {
-        try {
-          const res = await fetch(src + "&t=" + Date.now(), { cache: "no-store" });
-          if (!res.ok) throw new Error("bad");
-          const got = await res.json();
-          if (!Array.isArray(got)) throw new Error("bad");
-          list = got;
-          break;
-        } catch (e) { /* try the next source */ }
-      }
-      if (!list) throw new Error("bad");
+      const res = await fetch(ISSUES_API + "&t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("bad");
+      const list = await res.json();
       const taskRole = {};
       const taskById = {};
+      const taskAgent = {};
       for (const agent of Object.keys(BACKLOG.queues || {})) {
         for (const t of BACKLOG.queues[agent] || []) {
           taskRole[t.id] = BACKLOG.agents[agent];
+          taskAgent[t.id] = agent;
           taskById[t.id] = t;
         }
       }
@@ -786,6 +769,7 @@
           at: new Date(t).toISOString(),
           link: link,
           dept: r ? r.dept : "main",
+          byName: (BACKLOG.agentNames || {})[taskAgent[tid]] || null,
           access: /files\.instinct\.com/.test(link) ? "login" : "open",
           issue: it.number
         });
@@ -831,20 +815,22 @@
     const hosts = [...document.querySelectorAll("#decisions, #building-decisions")];
     if (!hosts.length) return;
     let txt = "";
-    for (const src of [DECISIONS_API, DECISIONS_GH, DECISIONS_RAW]) {
+    try {
+      const res = await fetch(DECISIONS_API + "&t=" + Date.now(), {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw" }
+      });
+      if (!res.ok) throw new Error("bad");
+      txt = await res.text();
+    } catch (e) {
       try {
-        const res = await fetch(src + (src.indexOf("?") >= 0 ? "&t=" : "?t=") + Date.now(), {
-          cache: "no-store",
-          headers: { Accept: "application/vnd.github.raw" }
-        });
-        if (!res.ok) throw new Error("bad");
-        txt = await res.text();
-        break;
-      } catch (e) { /* try the next source */ }
-    }
-    if (!txt) {
-      hosts.forEach(h => { h.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`; });
-      return;
+        const res2 = await fetch(DECISIONS_RAW + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res2.ok) throw new Error("bad");
+        txt = await res2.text();
+      } catch (e2) {
+        hosts.forEach(h => { h.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`; });
+        return;
+      }
     }
     const sections = [];
     let cur = null;
@@ -925,20 +911,16 @@
 
   async function loadBacklog() {
     if (backlogAt && Date.now() - backlogAt < 10 * 60000) return;
-    for (const src of [BACKLOG_API, BACKLOG_GH, BACKLOG_RAW]) {
-      try {
-        const res = await fetch(src + (src.indexOf("?") >= 0 ? "&t=" : "?t=") + Date.now(), {
-          cache: "no-store",
-          headers: { Accept: "application/vnd.github.raw" }
-        });
-        if (!res.ok) throw new Error("bad");
-        const d = await res.json();
-        if (!d || typeof d !== "object") throw new Error("bad");
-        BACKLOG = { agents: d.agents || {}, queues: d.queues || {} };
-        backlogAt = Date.now();
-        break;
-      } catch (e) { /* try the next source */ }
-    }
+    try {
+      const res = await fetch(BACKLOG_API + "&t=" + Date.now(), {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw" }
+      });
+      if (!res.ok) throw new Error("bad");
+      const d = await res.json();
+      BACKLOG = { agents: d.agents || {}, queues: d.queues || {} };
+      backlogAt = Date.now();
+    } catch (e) { /* keep what we have */ }
   }
 
   function renderTeam() {
@@ -1023,7 +1005,7 @@
       const mine = deliv.filter(x => x && x.dept === dep.id && x.title)
         .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 3);
       let rows = mine.map(x => {
-        const who = x.by && ROLE_BY_ID[x.by] ? ROLE_BY_ID[x.by].name : "منتج مش مسجل";
+        const who = x.by && ROLE_BY_ID[x.by] ? ROLE_BY_ID[x.by].name : (x.byName || "منتج مش مسجل");
         const t = x.link
           ? `<a class="o-what" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`
           : `<span class="o-what">${esc(x.title)}</span>`;
