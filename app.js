@@ -652,7 +652,7 @@
     if (!list.length) { host.innerHTML = ""; return; }
     const items = list.map(r => {
       const pctv = r.percent === null || r.percent === undefined ? null : Number(r.percent);
-      const tone = pctv === null ? "none" : pctv > 100 ? "red" : pctv > 70 ? "amber" : "green";
+      const tone = pctv === null ? "none" : pctv >= 100 ? "red" : pctv > 70 ? "amber" : "green";
       const bar = pctv === null ? "" : `<div class="res-bar ${tone}"><i style="width:${Math.min(100, Math.max(2, pctv))}%"></i></div>`;
       const num = pctv === null ? "مش مقاس" : `${AR(Math.round(pctv))}٪`;
       return `<div class="res-row">
