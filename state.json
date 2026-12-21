@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T13:51:44Z",
+  "updated_at": "2026-12-21T13:54:48Z",
   "roles": {
     "builder": {
       "status": "working",
@@ -12,11 +12,12 @@
       "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
-        "next_wake": "2026-12-21T13:51:08Z",
+        "next_wake": "2026-12-21T13:54:58Z",
         "cadence": "كل ٥–١٥ دقيقة",
         "linked": true,
+        "grace_min": 15,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "دليفري build"
       }
     },
@@ -43,8 +44,9 @@
         "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل يوم ٨ الصبح",
         "linked": false,
+        "grace_min": 90,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "المراقب"
       }
     },
@@ -61,8 +63,9 @@
         "next_wake": "2026-12-28T08:00:00Z",
         "cadence": "كل اتنين ١٠ الصبح",
         "linked": true,
+        "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "الباحث: جديد يستاهل"
       }
     },
@@ -79,8 +82,9 @@
         "next_wake": "2026-12-21T20:00:00Z",
         "cadence": "كل يوم ١٠ بالليل",
         "linked": true,
+        "grace_min": 120,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "المعلّم: قواعد الفريق"
       }
     },
@@ -97,8 +101,9 @@
         "next_wake": "2026-12-21T13:57:56Z",
         "cadence": "كل ١٥ دقيقة",
         "linked": true,
+        "grace_min": 15,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "المنسّق"
       }
     },
@@ -112,11 +117,12 @@
       "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيرتّب الملفات أسرع",
       "schedule": {
-        "next_wake": "2026-12-21T13:50:00Z",
+        "next_wake": "2026-12-21T13:55:00Z",
         "cadence": "كل ٥ دقايق (٧ص–١١م)",
         "linked": true,
+        "grace_min": 4,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "أمين الأرشيف"
       }
     },
@@ -135,11 +141,12 @@
       "started_at": "2026-12-21T06:05:03Z",
       "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
-        "next_wake": "2026-12-21T13:54:14Z",
+        "next_wake": "2026-12-21T14:54:31Z",
         "cadence": "كل ساعة",
         "linked": false,
+        "grace_min": 15,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "مدقّق القرارات"
       }
     },
@@ -155,8 +162,9 @@
         "next_wake": "2026-12-21T15:18:18Z",
         "cadence": "كل ساعتين",
         "linked": false,
+        "grace_min": 15,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "الفحص الشامل"
       }
     },
@@ -172,8 +180,9 @@
         "next_wake": "2026-12-22T05:00:00Z",
         "cadence": "كل يوم ٧ الصبح",
         "linked": false,
+        "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "تطوير الشركة"
       }
     },
@@ -189,8 +198,9 @@
         "next_wake": "2026-12-21T16:48:11Z",
         "cadence": "كل ٣ ساعات",
         "linked": false,
+        "grace_min": 15,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "راصد النواقص"
       }
     },
@@ -206,8 +216,9 @@
         "next_wake": "2026-12-22T09:00:00Z",
         "cadence": "كل يوم ١١ الصبح",
         "linked": true,
+        "grace_min": 90,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T13:51:44Z",
+        "recorded_at": "2026-12-21T13:54:48Z",
         "agent": "فاحص المنافسين"
       }
     }
