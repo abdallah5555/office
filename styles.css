@@ -471,7 +471,7 @@ body{
 .res-when{font-size:9px;font-weight:700;color:#8a8272;text-align:left}
 
 /* decisions lists must span the card, not collapse to one word per line */
-.dec-card{align-items:stretch}
+.dec-card{flex-direction:column;align-items:stretch;cursor:default}
 .dec-card .dec-list,.dec-card .dec-sub,.dec-card .dec-none{width:100%}
 
 .d.unknown{background:#b9b3a7}
@@ -490,7 +490,9 @@ body{
 
 /* ---------- what each department produced ---------- */
 .o-grid{display:flex;flex-direction:column;gap:10px}
-.o-card{padding:11px 13px}
+.o-card{padding:11px 13px;flex-direction:column;align-items:stretch;gap:0;cursor:default}
+.o-card .p-top{border-bottom:1px dashed #e0d3bf;padding-bottom:6px;align-items:center}
+.o-card .p-name{font-size:12.5px}
 .o-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .o-list li{display:flex;flex-direction:column;gap:2px;border-inline-start:3px solid #e2cbb0;padding-inline-start:8px}
 .o-what{font-size:11px;font-weight:800;color:#12213a;line-height:1.75;display:block;text-decoration:none;overflow:visible}
