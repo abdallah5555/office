@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:01:06Z",
+ "updated_at": "2026-12-21T04:01:07Z",
  "roles": {
   "builder": {
    "status": "waiting",
@@ -23,14 +23,14 @@
    "task": "",
    "progress": 0,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T04:01:06Z"
+   "updated_at": "2026-12-21T01:43:16Z"
   },
   "researcher": {
    "status": "idle",
    "task": "",
    "progress": 0,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T01:43:16Z"
+   "updated_at": "2026-12-21T04:01:07Z"
   }
  },
  "events": [
@@ -80,13 +80,13 @@
    "at": "2026-12-21T03:55:07Z"
   },
   {
-   "role": "monitor",
+   "role": "researcher",
    "kind": "idle",
    "task": "",
    "detail": null,
    "progress": 0,
    "eta_minutes": null,
-   "at": "2026-12-21T04:01:06Z"
+   "at": "2026-12-21T04:01:07Z"
   }
  ]
 }
