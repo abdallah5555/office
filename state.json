@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:47:31Z",
+ "updated_at": "2026-12-21T04:47:33Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -35,12 +35,12 @@
   },
   "teacher": {
    "status": "working",
-   "task": "دفتر الأخطاء وقواعد الفريق",
+   "task": "دفتر القواعد — النسخة النهائية",
    "progress": 0,
-   "eta_minutes": 30,
-   "started_at": "2026-12-21T04:42:05Z",
+   "eta_minutes": 20,
+   "started_at": "2026-12-21T04:47:33Z",
    "detail": "lessons.md في ريبو office",
-   "updated_at": "2026-12-21T04:42:05Z"
+   "updated_at": "2026-12-21T04:47:33Z"
   },
   "coordinator": {
    "status": "idle",
@@ -214,6 +214,15 @@
    "progress": 0,
    "eta_minutes": 30,
    "at": "2026-12-21T04:47:31Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "start",
+   "task": "دفتر القواعد — النسخة النهائية",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 20,
+   "at": "2026-12-21T04:47:33Z"
   }
  ],
  "meeting": null
