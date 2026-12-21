@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:03:14Z",
+ "updated_at": "2026-12-21T05:27:11Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -322,5 +322,15 @@
    "at": "2026-12-21T05:03:14Z"
   }
  ],
- "meeting": null
+ "meeting": null,
+ "projects": [
+  {
+   "id": "zewoo",
+   "name": "زيو دليفري",
+   "status": "working",
+   "progress": 25,
+   "now": "التعديلات الجديدة وصفحتي السرعة",
+   "updated_at": "2026-12-21T05:27:11Z"
+  }
+ ]
 }
