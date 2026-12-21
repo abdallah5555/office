@@ -640,7 +640,7 @@
     if (!sc) return null;
     const next = sc.next_wake ? Date.parse(sc.next_wake) : null;
     const rec = sc.recorded_at ? Date.parse(sc.recorded_at) : null;
-    return { next: next, cadence: sc.cadence || null, linked: sc.linked !== false, rec: rec };
+    return { next: next, cadence: sc.cadence || null, linked: sc.linked !== false, rec: rec, grace: Number(sc.grace_min) || 15 };
   }
 
   function silentSpan(ms) {
@@ -678,7 +678,7 @@
     if (!sch) return Object.assign(info, { tone: "nosched", label: "من غير جدولة" });
     if (lastAt && NOW - lastAt <= 2 * 3600 * 1000) return Object.assign(info, { tone: "active", label: "بيشتغل" });
     const freshRec = sch.rec && (NOW - sch.rec) <= 45 * 60000;
-    if (sch.next && sch.next < NOW && freshRec) return Object.assign(info, { tone: "late", label: "متأخر" });
+    if (sch.next && freshRec && NOW - sch.next > sch.grace * 60000) return Object.assign(info, { tone: "late", label: "متأخر" });
     if (lastAt) return Object.assign(info, { tone: "silent", label: "ساكت من " + silentSpan(NOW - lastAt) });
     return Object.assign(info, { tone: "none", label: "مفيش مخرج" });
   }
