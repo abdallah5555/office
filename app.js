@@ -771,7 +771,9 @@
         if (!t) continue;
         if (t > Date.now()) t = Date.now();   /* a future stamp is a typo, usually local time marked Z */
         const role = taskRole[tid] || null;
-        const r = role ? ROLE_BY_ID[role] : null;
+        /* an output nobody owns is not shown: the page would print «منتج مش مسجل» for it */
+        if (!role) continue;
+        const r = ROLE_BY_ID[role] || null;
         outs.push({
           by: role,
           title: taskById[tid] ? taskById[tid].title : tid,
