@@ -469,3 +469,7 @@ body{
 .res-bar.amber i{background:#d9a441}
 .res-bar.red i{background:#b23a2e}
 .res-when{font-size:9px;font-weight:700;color:#8a8272;text-align:left}
+
+/* decisions lists must span the card, not collapse to one word per line */
+.dec-card{align-items:stretch}
+.dec-card .dec-list,.dec-card .dec-sub,.dec-card .dec-none{width:100%}
