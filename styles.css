@@ -509,3 +509,11 @@ body{
 .bld-floor.recent .bf-meta{color:#8a6006}
 .bld-floor.stale .bf-meta{color:#a33126}
 .bld-floor.none .bf-meta{color:#5b6b83}
+
+/* readable card text: the final ة keeps its dots at phone size */
+.p-line{font-size:12px;line-height:1.75}
+.p-head{font-size:11.5px;line-height:1.7}
+.p-wait{font-size:12px;line-height:1.75}
+.p-wait-list{margin:6px 0 0;padding-inline-start:16px;display:flex;flex-direction:column;gap:6px}
+.p-wait-list li{line-height:1.7}
+.m-chip{font-size:11px}

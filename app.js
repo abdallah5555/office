@@ -627,8 +627,6 @@
       const ds = deptState(d);
       const st = ds.tone === "working" ? "working" : ds.tone === "recent" ? "waiting" : ds.tone === "stale" ? "unknown" : "idle";
       const fresh = ds.tone === "working";
-      const prog = Math.max(0, Math.min(100, Number(d.progress) || 0));
-      const hasProg = fresh && d.progress !== null && d.progress !== undefined;
       const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
@@ -643,10 +641,8 @@
           <span class="c-state ${ds.tone}">${esc(ds.label)}</span>
         </div>
         <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
-        ${fresh && d.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(d.now)}</div>` : ""}
-        ${hasProg ? `<div class="p-bar ${st}"><i style="width:${prog}%"></i></div>
-        <div class="p-meta"><span>${AR(prog)}%</span>${needsProof(d) ? `<span class="unv">غير مؤكد</span>` : ""}</div>` : ""}
-        ${(fresh && d.waiting && d.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${d.waiting.map(esc).join(" · ")}</div>` : ""}
+        ${fresh && d.now ? `<div class="p-line">${esc(d.now)}</div>` : ""}
+        ${(fresh && d.waiting && d.waiting.length) ? `<div class="p-wait"><b>مستني قرار عبدالله في ${AR(d.waiting.length)} حاجات:</b><ul class="p-wait-list">${d.waiting.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${members ? `<div class="p-members">${members}</div>` : ""}
       </div>`;
     }).join("");
