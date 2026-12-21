@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:44:39Z",
+ "updated_at": "2026-12-21T03:47:07Z",
  "roles": {
   "builder": {
    "status": "working",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "الصفحة اتنشرت على جيت هوب، بختبرها من الموبايل",
-   "progress": 80,
-   "eta_minutes": 12,
+   "detail": "بختبر الشكل على مقاس موبايل",
+   "progress": 90,
+   "eta_minutes": 8,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:44:39Z"
+   "updated_at": "2026-12-21T03:47:07Z"
   },
   "content": {
    "status": "idle",
@@ -65,10 +65,10 @@
    "role": "builder",
    "kind": "progress",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "الصفحة اتنشرت على جيت هوب، بختبرها من الموبايل",
-   "progress": 80,
-   "eta_minutes": 12,
-   "at": "2026-12-21T03:44:39Z"
+   "detail": "بختبر الشكل على مقاس موبايل",
+   "progress": 90,
+   "eta_minutes": 8,
+   "at": "2026-12-21T03:47:07Z"
   }
  ]
 }
