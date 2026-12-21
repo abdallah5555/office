@@ -120,9 +120,8 @@
     const [dx, dy] = role.desk;
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
-    const own = roleOwn(role.id);
-    const fresh = own && (NOW - own.t) < 3600000;
-    const status = !role.live ? "coming" : fresh ? "working" : "idle";
+    const act = roleActivity(role.id);
+    const status = !role.live ? "coming" : act.tone === "working" ? "working" : "idle";
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
     let extra = "";
@@ -569,9 +568,23 @@
       if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش ${own} ${span(g)}`;
       return `${AR(g.n)} ${word} مفيش ${own} متسجل`;
     });
-    document.getElementById("summary").textContent = parts.length ? parts.join(" · ") : "مفيش أقسام متسجلة";
-    const workingDeps = [...groups.values()].filter(g => g.tone === "working").reduce((n, g) => n + g.n, 0);
-    document.title = workingDeps ? `(${AR(workingDeps)}) مكتب الشركة` : "مكتب الشركة";
+    let working = 0, silent = 0, none = 0;
+    const stamps = {};
+    for (const r of ROLES) {
+      if (!r.live) continue;
+      const act = roleActivity(r.id);
+      if (act.tone === "working") working++;
+      else if (act.tone === "silent") silent++;
+      else if (act.tone === "none") none++;
+      if (act.at) stamps[act.at] = (stamps[act.at] || 0) + 1;
+    }
+    const bits = [`${AR(working)} شغال`, `${AR(silent)} ساكت`, `${AR(none)} مفيش حدث`];
+    const stampList = Object.keys(stamps).map(Number).sort((x, y) => y - x);
+    if (stampList.length && stamps[stampList[0]] >= 6) {
+      bits.push(`آخر حدث مسجل لمعظمهم ${whenAr(new Date(stampList[0]).toISOString())}`);
+    }
+    document.getElementById("summary").textContent = bits.join(" · ");
+    document.title = working ? `(${AR(working)}) مكتب الشركة` : "مكتب الشركة";
   }
 
 
@@ -607,6 +620,38 @@
     const t = deptLastAt(dep);
     if (!t) return { tone: "none", label: "مفيش إنتاج متسجل لسه", phrase: "", lastAt: null };
     return stateFromTime(t);
+  }
+
+  function roleLastEvent(id) {
+    const evs = (currentState.events || []).filter(e => e && e.role === id && e.at);
+    if (!evs.length) return null;
+    return evs.reduce((best, e) => (Date.parse(e.at) > Date.parse(best.at) ? e : best), evs[0]);
+  }
+
+  const EVENT_AR = { start: "بدأ", progress: "شغال على", done: "خلّص", wait: "مستني", note: "ملاحظة", idle: "وقف", deliverable: "سلّم" };
+
+  /* a role is "working" only when a real event says so within the hour */
+  function roleActivity(id) {
+    const ev = roleLastEvent(id);
+    const out = roleOuts(id);
+    let lastAt = ev ? Date.parse(ev.at) : 0;
+    let lastKind = ev ? ev.kind : null;
+    if (out.length) {
+      const dAt = Date.parse(out[0].at);
+      if (dAt > lastAt) { lastAt = dAt; lastKind = "deliverable"; }
+    }
+    if (!lastAt) return { tone: "none", label: "مفيش حدث مسجل", kind: null, at: null };
+    const mins = Math.max(0, Math.round((NOW - lastAt) / 60000));
+    const info = { kind: lastKind, at: lastAt, mins };
+    if (lastKind === "done" || lastKind === "idle") return Object.assign(info, { tone: "idle", label: "خلّص آخر شغلانة" });
+    if (mins <= 60) return Object.assign(info, { tone: "working", label: "شغال" });
+    return Object.assign(info, { tone: "silent", label: "ساكت " + agoAr(lastAt) });
+  }
+
+  function eventLine(act) {
+    if (!act.at) return "مفيش حدث مسجل باسمه";
+    const k = EVENT_AR[act.kind] || "حدث";
+    return `${k} · ${whenAr(new Date(act.at).toISOString())} · ${agoAr(act.at)}`;
   }
 
   function roleOuts(id) {
@@ -732,7 +777,8 @@
     host.innerHTML = ROLES.map(r => {
       const st = (currentState.roles || {})[r.id] || {};
       const outs = roleOuts(r.id);
-      const count = dataUnknown() ? "مش معروف"
+      const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
+      const count = dataUnknown() ? "مخارج باسمه: مش معروف"
         : outs.length === 0 ? "مخارج باسمه: ٠"
         : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
       return `<div class="card" data-role="${r.id}">
@@ -741,9 +787,10 @@
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-role">${esc(ROLE_DOES[r.id] || r.title)}</div>
           <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
-          ${outs.length ? `<div class="c-task">آخر إنتاج باسمه: ${esc(outs[0].title)} · ${esc(whenAr(outs[0].at))}</div>` : ""}
+          <div class="c-when">${esc(dataUnknown() ? "آخر حدث: مش معروف" : eventLine(act))}</div>
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
+        <span class="c-state ${act.tone}">${esc(act.label)}</span>
       </div>`;
     }).join("");
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
@@ -910,15 +957,16 @@
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
       const raw = (currentState.roles || {})[r.id] || {};
       const outs = roleOuts(r.id);
-      const count = dataUnknown() ? "مش معروف"
+      const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
+      const count = dataUnknown() ? "مخارج باسمه: مش معروف"
         : outs.length === 0 ? "مخارج باسمه: ٠"
         : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
-      return `<div class="desk-card">
-        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span></div>
+      return `<div class="desk-card ${act.tone}">
+        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${act.tone}">${esc(act.label)}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(ROLE_DOES[r.id] || r.title)}</div>
         <div class="dc-task">${esc(count)}</div>
-        ${outs.length ? `<div class="c-when">آخر إنتاج: ${esc(outs[0].title)}</div>` : ""}
+        <div class="c-when">${esc(dataUnknown() ? "" : eventLine(act))}</div>
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;

@@ -546,3 +546,8 @@ body{
 .o-access.open{background:rgba(47,158,107,.12);color:#22764f}
 .o-access.login{background:rgba(18,33,58,.08);color:#3f4d63}
 .o-access.temp{background:rgba(178,58,46,.12);color:#a33126}
+
+/* a role is working only with a recent event that says so */
+.card .c-state.silent,.desk-card .c-state.silent{background:rgba(178,58,46,.12);color:#a33126}
+.card .c-state.none,.desk-card .c-state.none{background:rgba(152,162,179,.16);color:#5b6b83}
+.card .c-when{font-size:9px;font-weight:700;color:#8a8272;margin-top:2px}
