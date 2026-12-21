@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:27:19Z",
+ "updated_at": "2026-12-21T05:27:20Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -60,6 +60,11 @@
    "eta_minutes": null,
    "progress": 0,
    "updated_at": "2026-12-21T05:03:14Z"
+  },
+  "analyst": {
+   "status": "idle",
+   "growth": "بيظبط دقة الأرقام",
+   "updated_at": "2026-12-21T05:27:20Z"
   }
  },
  "events": [
