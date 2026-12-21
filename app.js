@@ -570,15 +570,16 @@
       if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش ${own} ${span(g)}`;
       return `${AR(g.n)} ${word} مفيش ${own} متسجل`;
     });
-    let produced = 0, silent = 0, nosched = 0, late = 0, none = 0, lastOut = 0;
+    let produced = 0, silent = 0, nosched = 0, late = 0, waiting = 0, none = 0, lastOut = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
       const act = roleActivity(r.id);
       if (act.tone === "active") produced++;
+      else if (act.tone === "waiting") waiting++;
       else if (act.tone === "silent") silent++;
       else if (act.tone === "nosched") nosched++;
       else if (act.tone === "late") late++;
-      else none++;
+      else if (act.tone === "none") none++;
       if (act.at && act.at > lastOut) lastOut = act.at;
     }
     const delivAll = allOutputs().filter(x => x && x.at && Date.parse(x.at));
@@ -588,8 +589,11 @@
       : produced === 1 ? "دور واحد بيشتغل"
       : produced === 2 ? "دورين بيشتغلوا"
       : `${AR(produced)} أدوار بتشتغل`;
-    const bits = [prodBit, `${AR(silent)} ساكت`, `${AR(nosched)} من غير جدولة`];
+    const bits = [prodBit];
+    if (waiting) bits.push(`${AR(waiting)} مستني معاده`);
     if (late) bits.push(`${AR(late)} متأخر`);
+    if (silent) bits.push(`${AR(silent)} ساكت`);
+    if (nosched) bits.push(`${AR(nosched)} من غير جدولة`);
     if (none) bits.push(`${AR(none)} مفيش مخرج`);
     if (todayN) bits.push(`${AR(todayN)} مخرج النهاردة`);
     if (lastOut) bits.push(`آخر مخرج ${stampShort(lastOut)}`);
