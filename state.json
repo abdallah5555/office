@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:52:36Z",
+ "updated_at": "2026-12-21T04:52:37Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -37,11 +37,11 @@
   "teacher": {
    "status": "idle",
    "task": "دفتر القواعد — النسخة النهائية",
-   "progress": 100,
+   "progress": 0,
    "eta_minutes": null,
    "started_at": null,
    "detail": "الدفتر اترفع",
-   "updated_at": "2026-12-21T04:52:36Z"
+   "updated_at": "2026-12-21T04:52:37Z"
   },
   "coordinator": {
    "status": "working",
@@ -287,6 +287,15 @@
    "progress": 100,
    "eta_minutes": null,
    "at": "2026-12-21T04:52:36Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "idle",
+   "task": "دفتر القواعد — النسخة النهائية",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:37Z"
   }
  ],
  "meeting": null
