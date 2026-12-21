@@ -71,7 +71,7 @@
            `<polygon points="${top}" fill="${cols.top}"/>`;
   }
 
-  function desk(role, index) {
+  function desk(role, index, numeric) {
     const [x, y] = role.desk;
     let g = `<g class="desk-group">`;
     g += `<ellipse cx="${pt(x + 1.0, y + 0.55).x.toFixed(2)}" cy="${pt(x + 1.0, y + 0.55).y.toFixed(2)}" rx="0.52" ry="0.3" fill="rgba(0,0,0,.14)"/>`;
@@ -88,9 +88,14 @@
     // papers + mug
     g += box(x + 0.22, y + 0.95, 0.3, 0.24, 0.05, { top: "#f7f1e7", right: "#ded4c3", left: "#cfc4b1" });
     g += box(x + 1.02, y + 1.02, 0.15, 0.15, 0.13, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
-    // name plaque on the front edge
+    // front edge: a number in the big room (names live in the list under it), the name in a small room
     const pl = pt(x + 1.0, y + 2.25, 0.02);
-    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.46" font-weight="800" fill="#4a3a26" opacity=".8" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    if (numeric) {
+      g += `<circle cx="${pl.x.toFixed(2)}" cy="${(pl.y - 0.18).toFixed(2)}" r="0.3" fill="#f7f1e7" stroke="#b9a887" stroke-width="0.04"/>`;
+      g += `<text x="${pl.x.toFixed(2)}" y="${(pl.y - 0.07).toFixed(2)}" text-anchor="middle" font-size="0.4" font-weight="800" fill="#4a3a26" font-family="Cairo,sans-serif">${index + 1}</text>`;
+    } else {
+      g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.46" font-weight="800" fill="#4a3a26" opacity=".85" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    }
     g += `</g>`;
     return g;
   }
@@ -172,7 +177,7 @@
     const stateMap = currentState.roles || {};
     for (const it of items) {
       const st = stateMap[it.role.id] || {};
-      parts.push(desk(it.role, it.i));
+      parts.push(desk(it.role, it.i, true));
       const inMeeting = currentState.meeting && (currentState.meeting.roles || []).includes(it.role.id);
       const comingBack = !inMeeting && returningRoles.includes(it.role.id);
       parts.push(person(it.role, it.role.live ? st : { status: "coming" }, inMeeting, comingBack));
@@ -608,6 +613,15 @@
     }).join("");
   }
 
+  function renderRoster() {
+    const host = document.getElementById("roster");
+    if (!host) return;
+    host.innerHTML = ROLES.map((r, i) => {
+      const shown = displayStatus(r.id);
+      return `<span class="r-chip ${shown}"><b>${i + 1}</b>${esc(r.name)}</span>`;
+    }).join("");
+  }
+
   function renderTeam() {
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
@@ -966,6 +980,7 @@
     animateReturn();
     renderBubbles();
     renderHeader();
+    renderRoster();
     renderTeam();
     renderDepartments();
     renderDecisions();
