@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T06:05:03Z",
+  "updated_at": "2026-12-21T09:14:00Z",
   "roles": {
     "builder": {
       "status": "working",
@@ -450,13 +450,6 @@
   ],
   "resources": [
     {
-      "name": "Gemini",
-      "used": "١٠ في اليوم",
-      "limit": "",
-      "percent": 480,
-      "note": "بايبلاين الإعلانات"
-    },
-    {
       "name": "GitHub Actions",
       "used": "٤٣ دقيقة",
       "limit": "",
@@ -486,10 +479,10 @@
     },
     {
       "name": "Supabase",
-      "used": "",
+      "used": "مش مقاس",
       "limit": "",
       "percent": null,
-      "note": "داتابيز · خروج · تخزين · دوال"
+      "note": "داتابيز · خروج · تخزين · دوال — محتاج قياس"
     },
     {
       "name": "Expo EAS",
@@ -534,6 +527,199 @@
       "title": "دفتر الدروس lessons.md — قواعد الشغل المتعلمة",
       "at": "2026-12-21T06:52:00+02:00",
       "link": "https://github.com/abdallah5555/office/blob/main/lessons.md"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "خصم الكابتن اتسجل في مايغريشن",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0397_captain_cut_trigger.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "نسبة القائد بقت اقتراح والأوبس بس بيكتب النافذة",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0398_captain_rate_is_ops_only.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "صفحة الفريق + قاعدة الحالة بدليل",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0399_team_work_items.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "صفحة الفريق شغالة على الموقع الحي",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://zewoo.pages.dev/admin/team",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "حارس النشر + سطور أرباح المندوب",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/b7dde6c",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "تصحيح حالات الشغل بدليل ظاهر على الكارت",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/822f821",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "الشهادة مربوطة في البناء",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/app.config.js",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "النشر بقى fail-closed",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/ota-publish.yml",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "publish-public اتنقل للريبو العام",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/publish-public.yml",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "طلب بناء APK 0.4.38",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/553c38e",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "صور المحلات والمنتجات اتضغطت ٨٦٪",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://jgodjcugfzwrxhunvwof.supabase.co/storage/v1/object/public/shop-media/ca7b666f-fe3a-4563-b9fc-2bbc907cba6a/items/demo-mahshi.jpg",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "قياس استهلاك سوبابيز بالأرقام",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://api.instinct.com/-/api/r/01MABN2BR1T29RY3AFZR0QSYEK/cloud-browser-20261221-063648.png?e=1797921409&s=416fea366e0967b282b41925b225e8d2",
+      "access": "temp",
+      "expires": "2026-12-22T08:36:00+02:00"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "سبب وقف النشر منع فواتير في جيت هوب مش كود",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/actions/runs/50754734640",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "استهلاك جيت هوب ديسمبر (المبلغ في office-private) ومفيش وسيلة دفع",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/settings/billing/usage",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "بوابة الفحوص من ٥ فشل من ١١ لآخر ١٢ نجاح",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/actions/workflows/regression.yml",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "archivist",
+      "title": "بوت أرشيف الشركة شغال",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://t.me/archive_company_bot",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "تصحيح رقم الدعم على صفحة الخصوصية",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://zewoo.pages.dev/privacy",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "الاختبارات على main واقفة بسبب الفواتير",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/actions/runs/50740704279",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "تعارضات القرارات — ١ مفتوح · ١١ مقفول",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/conflicts.md",
+      "access": "open"
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "رصد النواقص — خط الأساس ومقياس الاكتشاف",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/company-dev/gaps-baseline.md",
+      "access": "open"
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "سجل تنفيذ اقتراحات قسم تطوير الشركة",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/company-dev/tracker.md",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "archivist",
+      "title": "أرشيف الشركة — الدليل والفهرس الكامل (١٧٩ ملف)",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/archive/ARCHIVE.md",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "فحص علامة «زيو / Zewoo» التجارية في مصر",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/research/trademark-check.md",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "قياس زمن أول تحميل (السبلايش) — ٢١ ديسمبر ٢٠٢٦",
+      "at": "2026-12-21T11:16:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/zewoo/splash-timing.md",
+      "access": "open"
     }
   ]
 }

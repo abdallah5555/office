@@ -540,3 +540,9 @@ body{
 .team > .card,.team > .card .c-main{min-width:0}
 .team > .card{width:100%}
 .card .c-task{max-width:100%}
+
+/* how a proof link opens */
+.o-access{display:inline-block;font-size:8.5px;font-weight:800;padding:2px 6px;border-radius:999px;margin-top:3px}
+.o-access.open{background:rgba(47,158,107,.12);color:#22764f}
+.o-access.login{background:rgba(18,33,58,.08);color:#3f4d63}
+.o-access.temp{background:rgba(178,58,46,.12);color:#a33126}

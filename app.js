@@ -787,6 +787,13 @@
     return `${whenAr(iso)} · ${agoAr(t)}`;
   }
 
+  function accessBadge(x) {
+    if (x.access === "login") return `<span class="o-access login">بيفتح بحساب عبدالله</span>`;
+    if (x.access === "temp") return `<span class="o-access temp">مؤقت — ينتهي ${esc(x.expires ? whenAr(x.expires) : "")}</span>`;
+    if (x.access === "open") return `<span class="o-access open">دليل مفتوح</span>`;
+    return "";
+  }
+
   function renderOutputs() {
     const host = document.getElementById("outputs");
     if (!host) return;
@@ -802,7 +809,7 @@
         const t = x.link
           ? `<a class="o-what" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`
           : `<span class="o-what">${esc(x.title)}</span>`;
-        return `<li>${t}<span class="o-meta">${esc(who)} · ${esc(fmtWhen(x.at))}</span></li>`;
+        return `<li>${t}<span class="o-meta">${esc(who)} · ${esc(fmtWhen(x.at))}</span>${accessBadge(x)}</li>`;
       }).join("");
       let fromLog = false;
       if (!rows) {
