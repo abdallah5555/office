@@ -428,9 +428,9 @@
     g += `<polygon points="${Q(0.45, 0, 1.0)} ${Q(3.55, 0, 1.0)} ${Q(3.55, 0, 2.35)} ${Q(0.45, 0, 2.35)}" fill="#16253c"/>`;
     g += `<polygon points="${Q(0.52, 0, 1.06)} ${Q(3.48, 0, 1.06)} ${Q(3.48, 0, 2.29)} ${Q(0.52, 0, 2.29)}" fill="#f7f1e7"/>`;
     const topic = (meeting && meeting.topic) || "مفيش اجتماع";
-    const short = topic;
+    const short = topic.length > 24 ? topic.slice(0, 23) + "…" : topic;
     const wb = q(2.0, 0, 1.85);
-    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.125" font-weight="700" fill="#12213a" textLength="2.3" lengthAdjust="spacingAndGlyphs" font-family="Cairo,sans-serif">${esc(short)}</text>`;
+    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.115" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc(short)}</text>`;
     const wb2 = q(2.0, 0, 1.5);
     g += `<text x="${wb2.x.toFixed(2)}" y="${wb2.y.toFixed(2)}" text-anchor="middle" font-size="0.14" font-weight="600" fill="#5b6b83" font-family="Cairo,sans-serif">${esc(meeting ? "بدأ " + relAr(meeting.started_at) : "")}</text>`;
     // table
