@@ -444,6 +444,7 @@
       const st = (currentState.roles || {})[r.id] || {};
       /* only the people actually doing something get a tag: 13 tags in one room is noise */
       if (status !== "working" && status !== "waiting") continue;
+      if (isStale(st)) continue;
       const [dx, dy] = r.desk;
       const [bx, by, bz] = r.bub || [1.0, 0.75, 2.75];
       const a = pct(pt(dx + bx, dy + by, bz));
