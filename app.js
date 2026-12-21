@@ -231,12 +231,15 @@
   let DATA_FRESH = false;   // true only when the API answered just now
   let BACKLOG = { agents: {}, queues: {} };
   let backlogAt = 0;
+  let ISSUE_OUTS = [];
+  let issuesAt = 0;
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
   const BACKLOG_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/backlog.json";
+  const ISSUES_API = "https://api.github.com/repos/abdallah5555/office/issues?state=all&per_page=100";
   const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
@@ -577,7 +580,7 @@
       else none++;
       if (act.at && act.at > lastOut) lastOut = act.at;
     }
-    const delivAll = (currentState.deliverables || []).filter(x => x && x.at && Date.parse(x.at));
+    const delivAll = allOutputs().filter(x => x && x.at && Date.parse(x.at));
     const day0 = new Date(NOW); day0.setHours(0, 0, 0, 0);
     const todayN = delivAll.filter(x => Date.parse(x.at) >= day0.getTime()).length;
     const prodBit = produced === 0 ? "مفيش دور بيشتغل"
@@ -596,7 +599,7 @@
 
   /* a department's state is computed from its last recorded production, never typed */
   function deptLastAt(dep) {
-    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const deliv = allOutputs();
     let best = 0;
     for (const x of deliv) {
       if (!x || x.dept !== dep.id || !x.at) continue;
@@ -713,15 +716,69 @@
     return whenAr(new Date(t).toISOString());
   }
 
+  /* every recorded output: the repo issues first, then state.json, deduped by link */
+  function allOutputs() {
+    const base = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const seen = new Set();
+    const out = [];
+    for (const x of ISSUE_OUTS.concat(base)) {
+      if (!x || !x.at) continue;
+      const k = (x.link || "") + "|" + (x.title || "");
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(x);
+    }
+    return out;
+  }
+
+  async function loadIssues() {
+    if (issuesAt && Date.now() - issuesAt < 5 * 60000) return;
+    try {
+      const res = await fetch(ISSUES_API + "&t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("bad");
+      const list = await res.json();
+      const taskRole = {};
+      const taskById = {};
+      for (const agent of Object.keys(BACKLOG.queues || {})) {
+        for (const t of BACKLOG.queues[agent] || []) {
+          taskRole[t.id] = BACKLOG.agents[agent];
+          taskById[t.id] = t;
+        }
+      }
+      const outs = [];
+      for (const it of list) {
+        if (!it || it.pull_request) continue;
+        const m = /^\s*done\s*\|\s*([^|]+?)\s*\|\s*(\S+)\s*\|\s*(.+?)\s*$/i.exec(it.title || "");
+        if (!m) continue;
+        const tid = m[1].trim(), link = m[2].trim(), when = m[3].trim();
+        const t = Date.parse(when.replace(" ", "T"));
+        if (!t) continue;
+        const role = taskRole[tid] || null;
+        const r = role ? ROLE_BY_ID[role] : null;
+        outs.push({
+          by: role,
+          title: taskById[tid] ? taskById[tid].title : tid,
+          at: new Date(t).toISOString(),
+          link: link,
+          dept: r ? r.dept : "main",
+          access: /files\.instinct\.com/.test(link) ? "login" : "open",
+          issue: it.number
+        });
+      }
+      ISSUE_OUTS = outs;
+      issuesAt = Date.now();
+    } catch (e) { /* keep what we have */ }
+  }
+
   function roleOuts(id) {
-    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const deliv = allOutputs();
     return deliv.filter(x => x && x.by === id && x.at)
       .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0));
   }
 
   /* a person's record: only what is produced under that person's name */
   function roleOwn(id) {
-    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const deliv = allOutputs();
     let best = null;
     for (const x of deliv) {
       if (!x || x.by !== id || !x.at) continue;
@@ -930,7 +987,7 @@
     if (!host) return;
     const deps = (currentState.departments || []).filter(d => d && d.name);
     if (!deps.length) { host.innerHTML = ""; return; }
-    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const deliv = allOutputs();
     const events = Array.isArray(currentState.events) ? currentState.events : [];
     const cards = deps.map(dep => {
       const mine = deliv.filter(x => x && x.dept === dep.id && x.title)
@@ -1338,6 +1395,7 @@
   async function tick() {
     try {
       await loadBacklog();
+      await loadIssues();
       const got = await fetchState();
       const data = got.data;
       const prevMeeting = currentState.meeting;
