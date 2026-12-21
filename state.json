@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:52:33Z",
+ "updated_at": "2026-12-21T04:52:35Z",
  "roles": {
   "builder": {
    "status": "working",
    "task": "التعديلات الجديدة وصفحتي السرعة",
    "detail": "النسخة الحالية على abdallah5555.github.io/office",
-   "progress": 0,
-   "eta_minutes": 45,
+   "progress": 25,
+   "eta_minutes": 35,
    "started_at": "2026-12-21T04:47:29Z",
-   "updated_at": "2026-12-21T04:47:29Z"
+   "updated_at": "2026-12-21T04:52:35Z"
   },
   "content": {
    "status": "idle",
@@ -269,6 +269,15 @@
    "progress": 0,
    "eta_minutes": null,
    "at": "2026-12-21T04:52:33Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "التعديلات الجديدة وصفحتي السرعة",
+   "detail": null,
+   "progress": 25,
+   "eta_minutes": 35,
+   "at": "2026-12-21T04:52:35Z"
   }
  ],
  "meeting": null
