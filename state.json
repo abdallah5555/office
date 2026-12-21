@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:58:43Z",
+ "updated_at": "2026-12-21T04:00:35Z",
  "roles": {
   "builder": {
    "status": "waiting",
@@ -78,23 +78,7 @@
    "progress": 70,
    "eta_minutes": 8,
    "at": "2026-12-21T03:55:07Z"
-  },
-  {
-   "role": "meeting",
-   "kind": "note",
-   "task": "مراجعة خطة الإطلاق",
-   "detail": "اجتماع مع: builder, content, monitor, researcher",
-   "at": "2026-12-21T03:58:43Z"
   }
  ],
- "meeting": {
-  "topic": "مراجعة خطة الإطلاق",
-  "roles": [
-   "builder",
-   "content",
-   "monitor",
-   "researcher"
-  ],
-  "started_at": "2026-12-21T03:58:43Z"
- }
+ "meeting": null
 }
