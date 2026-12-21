@@ -390,6 +390,57 @@
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
   }
 
+  /* ---------------- meeting room ---------------- */
+  function buildMeetingRoom(meeting) {
+    const M = { C: Math.cos(Math.PI / 6), S: Math.sin(Math.PI / 6) };
+    const q = (x, y, z = 0) => ({ x: (x - y) * M.C, y: (x + y) * M.S - z });
+    const Q = (x, y, z = 0) => { const p = q(x, y, z); return `${p.x.toFixed(2)},${p.y.toFixed(2)}`; };
+    const bx = (x, y, w, d, h, cols) => {
+      const top = [Q(x, y, h), Q(x + w, y, h), Q(x + w, y + d, h), Q(x, y + d, h)].join(" ");
+      const right = [Q(x + w, y, 0), Q(x + w, y + d, 0), Q(x + w, y + d, h), Q(x + w, y, h)].join(" ");
+      const left = [Q(x, y + d, 0), Q(x + w, y + d, 0), Q(x + w, y + d, h), Q(x, y + d, h)].join(" ");
+      return `<polygon points="${left}" fill="${cols.left}"/><polygon points="${right}" fill="${cols.right}"/><polygon points="${top}" fill="${cols.top}"/>`;
+    };
+    const seats = [[1.1, 1.1], [2.9, 1.1], [1.1, 2.9], [2.9, 2.9], [2.0, 0.75], [2.0, 3.25]];
+    const who = (meeting && meeting.roles) || [];
+    let g = `<polygon points="${Q(0, 0)} ${Q(4, 0)} ${Q(4, 4)} ${Q(0, 4)}" fill="#efe3d1"/>`;
+    // whiteboard on the back wall
+    g += `<polygon points="${Q(0, 0, 0)} ${Q(4, 0, 0)} ${Q(4, 0, 2.6)} ${Q(0, 0, 2.6)}" fill="#22364f"/>`;
+    g += `<polygon points="${Q(0.3, 0, 1.1)} ${Q(3.7, 0, 1.1)} ${Q(3.7, 0, 2.3)} ${Q(0.3, 0, 2.3)}" fill="#f7f1e7" opacity=".95"/>`;
+    const wb = q(2.0, 0, 1.7);
+    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.26" font-weight="700" fill="#12213a" font-family="Cairo,sans-serif">${esc((meeting && meeting.topic) || "مفيش اجتماع")}</text>`;
+    // table
+    g += bx(1.0, 1.0, 2.0, 2.0, 0.5, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
+    // seats
+    seats.forEach(([sx, sy], i) => {
+      const p = q(sx, sy, 0);
+      const roleId = who[i];
+      const r = roleId ? ROLE_BY_ID[roleId] : null;
+      g += `<ellipse cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" rx="0.34" ry="0.18" fill="rgba(0,0,0,.16)"/>`;
+      if (r) {
+        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.42).toFixed(2)}" rx="0.26" ry="0.32" fill="${r.shirt}"/>`;
+        g += `<circle cx="${p.x.toFixed(2)}" cy="${(p.y - 0.86).toFixed(2)}" r="0.19" fill="${r.skin}"/>`;
+        g += `<text x="${p.x.toFixed(2)}" y="${(p.y + 0.34).toFixed(2)}" text-anchor="middle" font-size="0.2" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
+      } else {
+        g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.22" ry="0.26" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
+      }
+    });
+    return g;
+  }
+
+  function renderMeetingRoom() {
+    const host = document.getElementById("meeting-room");
+    if (!host) return;
+    const m = currentState.meeting || null;
+    host.innerHTML = `<svg viewBox="-4.6 -3.2 9.2 7" preserveAspectRatio="xMidYMid meet" aria-label="غرفة الاجتماعات">${buildMeetingRoom(m)}</svg>`;
+    const cap = document.getElementById("meeting-caption");
+    if (cap) {
+      cap.textContent = m
+        ? "اجتماع شغال: " + m.topic + " · بدأ " + relAr(m.started_at)
+        : "مفيش اجتماع شغال — لما يتنادى اجتماع هتلاقي اللي حاضرين قاعدين هنا";
+    }
+  }
+
   /* ---------------- feed ---------------- */
   function renderFeed() {
     const host = document.getElementById("feed");
@@ -484,6 +535,7 @@
     renderHeader();
     renderTeam();
     renderFeed();
+    renderMeetingRoom();
     const stamp = document.getElementById("stamp");
     stamp.textContent = currentState.updated_at ? "آخر تحديث " + relAr(currentState.updated_at) : "مفيش تحديث";
     if (focusId) renderFocusCard();
@@ -496,6 +548,7 @@
       currentState = {
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
+        meeting: data.meeting || null,
         updated_at: data.updated_at || null
       };
       lastGood = Date.now();

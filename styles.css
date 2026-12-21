@@ -303,3 +303,17 @@ body{
 
 .person.is-working .ring{animation:ringPulse 2.8s ease-in-out infinite}
 @keyframes ringPulse{0%,100%{opacity:.95}50%{opacity:.4}}
+
+/* ---------- meeting room ---------- */
+.meeting-room-wrap{
+  background:radial-gradient(120% 90% at 50% 0%, #20365a 0%, #16253f 55%, #101c31 100%);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.06);
+  padding:10px 10px 6px;margin-bottom:10px;
+}
+.meeting-room{width:100%;aspect-ratio:9.2/7}
+.meeting-room svg{display:block;width:100%;height:100%}
+.meeting-caption{
+  margin:4px 2px 4px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.8);
+  text-align:center;line-height:1.5;
+}

@@ -97,7 +97,7 @@ def now_iso():
 
 def main():
     ap = argparse.ArgumentParser(description="update the company office state")
-    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "show"])
+    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "meeting", "meeting-end", "show"])
     ap.add_argument("role", nargs="?", help="role id: " + ", ".join(ROLES))
     ap.add_argument("task", nargs="?", help="what is being worked on (for start)")
     ap.add_argument("--progress", type=int, default=None)
@@ -107,6 +107,32 @@ def main():
     args = ap.parse_args()
 
     state, sha = read_state()
+
+    if args.action in ("meeting", "meeting-end"):
+        at = now_iso()
+        if args.action == "meeting-end":
+            state["meeting"] = None
+            state["updated_at"] = at
+            msg = "office: meeting ended"
+        else:
+            who = [w.strip() for w in (args.detail or "").split(",") if w.strip() in ROLES]
+            state["meeting"] = {"topic": args.task or args.task_text or "اجتماع", "roles": who, "started_at": at}
+            state["events"].append({"role": "meeting", "kind": "note", "task": state["meeting"]["topic"],
+                                    "detail": "اجتماع مع: " + (", ".join(who) if who else "الفريق"), "at": at})
+            state["events"] = state["events"][-MAX_EVENTS:]
+            state["updated_at"] = at
+            msg = "office: meeting " + state["meeting"]["topic"]
+        for attempt in range(4):
+            try:
+                write_state(state, sha, msg)
+                print("✓ " + msg)
+                return
+            except urllib.error.HTTPError as e:
+                if e.code in (409, 422) and attempt < 3:
+                    time.sleep(1.2 * (attempt + 1))
+                    state, sha = read_state()
+                    continue
+                raise
 
     if args.action == "show":
         print(json.dumps(state, ensure_ascii=False, indent=2))
