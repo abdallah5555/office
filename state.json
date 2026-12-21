@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T20:34:35Z",
+  "updated_at": "2026-12-21T20:34:45Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -1006,6 +1006,87 @@
       "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view",
       "access": "open",
       "issue": 14
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "verify-todays-fixes",
+      "at": "2026-12-21T22:28:00+02:00",
+      "link": "https://files.instinct.com/062mpxoy9k4d",
+      "access": "login",
+      "issue": 44
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "cart-flow-check",
+      "at": "2026-12-21T22:21:00+02:00",
+      "link": "https://files.instinct.com/o52vitm1cvej",
+      "access": "login",
+      "issue": 42
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "register-open-items-audit",
+      "at": "2026-12-21T22:20:00+02:00",
+      "link": "https://files.instinct.com/khn9n3t80udh",
+      "access": "login",
+      "issue": 40
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-barriers-2026-12-21",
+      "at": "2026-12-21T22:20:00+02:00",
+      "link": "https://files.instinct.com/edvwz65f2gy2",
+      "access": "login",
+      "issue": 39
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "courier-social-protection",
+      "at": "2026-12-21T22:19:39+02:00",
+      "link": "https://files.instinct.com/v8xzn0zlp09b",
+      "access": "login",
+      "issue": 38
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "content-terminology-talab-not-order",
+      "at": "2026-12-21T22:19:34+02:00",
+      "link": "https://files.instinct.com/c25v3y6hdopn",
+      "access": "login",
+      "issue": 37
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-defect-ledger-2026-12-21",
+      "at": "2026-12-21T22:19:00+02:00",
+      "link": "https://files.instinct.com/lwt1ngdv5im9",
+      "access": "login",
+      "issue": 36
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "competitor-salakawy",
+      "at": "2026-12-21T22:34:45.066325+02:00",
+      "link": "https://files.instinct.com/drcczs2hfasn",
+      "access": "login",
+      "issue": 35
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-post-pipeline-v3",
+      "at": "2026-12-21T22:15:43+02:00",
+      "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 33
     }
   ]
 }
