@@ -686,6 +686,7 @@
     if (lastAt && NOW - lastAt <= 2 * 3600 * 1000) return Object.assign(info, { tone: "active", label: "بيشتغل" });
     const freshRec = sch.rec && (NOW - sch.rec) <= 45 * 60000;
     if (sch.next && freshRec && NOW - sch.next > sch.grace * 60000) return Object.assign(info, { tone: "late", label: "متأخر" });
+    if (sch.next) return Object.assign(info, { tone: "waiting", label: "مستني معاده " + stampShort(sch.next) });
     if (lastAt) return Object.assign(info, { tone: "silent", label: "ساكت من " + silentSpan(NOW - lastAt) });
     return Object.assign(info, { tone: "none", label: "مفيش مخرج" });
   }

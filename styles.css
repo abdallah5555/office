@@ -569,3 +569,4 @@ body{
 .card .c-task,.desk-card .c-task{font-size:11px;font-weight:800;color:#12213a;margin-top:3px}
 .card .c-task.is-empty,.desk-card .c-task.is-empty{color:#a33126}
 .card .c-task-next,.desk-card .c-task-next{font-size:10.5px;font-weight:600;color:#5b6b83;margin-top:1px}
+.card .c-state.waiting,.desk-card .c-state.waiting,.sh-state.waiting{background:rgba(224,160,40,.18);color:#8a6006}
