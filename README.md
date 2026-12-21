@@ -1,0 +1,48 @@
+# مكتب الشركة
+
+الصفحة اللي عبدالله بيفتحها من موبايله ويشوف فيها الفريق شغال: أوضة أيزومترك، مكتب لكل دور، فقاعة فوق كل شخص فيها الشغل الحالي وشريط تقدم والوقت المتوقع، والضغط على أي شخص بيفتح تاريخه ونتايجه.
+
+- الصفحة: https://abdallah5555.github.io/office/
+- الحالة: [`state.json`](state.json) — المصدر الوحيد للحقيقة.
+- الريبو ده خاص بالشركة، منفصل تمامًا عن ريبو التطبيق، ومش بيستخدم قاعدة بيانات التطبيق ولا أي حاجة بتاعتها.
+
+## الأدوار
+
+| id | الدور |
+|---|---|
+| `builder` | البنّاء |
+| `content` | المحتوى |
+| `monitor` | المراقب |
+| `researcher` | الباحث |
+| `analyst` | المحلل (قادم) |
+| `teacher` | المعلّم (قادم) |
+
+## إزاي أي وكيل يحدّث حالته
+
+الأمر بيقرا `state.json` من الريبو، بيعدّله، وبيحفظه. محتاج توكن كتابة على الريبو ده بس (`OFFICE_TOKEN` أو ملف `.gh_token` جنب السكربت).
+
+```bash
+python3 tools/office.py start builder "بناء صفحة الموظف" --eta 30 --progress 0
+python3 tools/office.py progress builder --progress 60 --eta 15 --detail "الشخصيات خلصت"
+python3 tools/office.py done builder --detail "الصفحة اتنشرت"
+python3 tools/office.py wait builder "مستني موافقة عبدالله على التصميم"
+python3 tools/office.py note monitor "الموقع رجع 200"
+python3 tools/office.py idle builder
+python3 tools/office.py show
+```
+
+قواعد:
+
+- `start` = بدأ مهمة (الحالة خضرا).
+- `wait` = مستني حد، واكتب في التفصيل مستني إيه بالظبط (الحالة صفرا).
+- `done` / `idle` = خلص أو فاضي (الحالة رمادي).
+- كل أمر بيتسجل في `events`، والصفحة بتعرضه في تاريخ الشخص وفي سبورة الاجتماعات.
+- متسجلش حاجة مش حقيقية: الفقاعة بتاعة عبدالله لازم تعكس شغل فعلًا بيحصل.
+
+## الشغل
+
+- `index.html` + `styles.css` + `app.js` — الصفحة (من غير أي build خطوة، static على GitHub Pages).
+- `state.json` — الحالة.
+- `tools/office.py` — أداة الكتابة.
+
+الصفحة بتقرا `state.json` كل ١٥ ثانية.

@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "updated_at": "2026-12-21T03:43:16Z",
+ "roles": {
+  "builder": {
+   "status": "working",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "المرحلة ١: جدول الحالات + أول نسخة من المكتب",
+   "progress": 65,
+   "eta_minutes": 25,
+   "started_at": "2026-12-21T03:15:16Z",
+   "updated_at": "2026-12-21T03:43:16Z"
+  },
+  "content": {
+   "status": "idle",
+   "task": "",
+   "progress": 0,
+   "eta_minutes": null,
+   "updated_at": "2026-12-21T01:43:16Z"
+  },
+  "monitor": {
+   "status": "idle",
+   "task": "",
+   "progress": 0,
+   "eta_minutes": null,
+   "updated_at": "2026-12-21T01:43:16Z"
+  },
+  "researcher": {
+   "status": "idle",
+   "task": "",
+   "progress": 0,
+   "eta_minutes": null,
+   "updated_at": "2026-12-21T01:43:16Z"
+  }
+ },
+ "events": [
+  {
+   "role": "builder",
+   "kind": "start",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "المرحلة ١: جدول حالات حقيقي لكل وكيل",
+   "progress": 0,
+   "eta_minutes": 40,
+   "at": "2026-12-21T03:15:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "الجدول والأمر اللي أي وكيل يكتب بيه حالته",
+   "progress": 35,
+   "eta_minutes": 35,
+   "at": "2026-12-21T03:25:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "أوضة أيزومترك + شخصيات + فقاعات",
+   "progress": 65,
+   "eta_minutes": 25,
+   "at": "2026-12-21T03:43:16Z"
+  }
+ ]
+}

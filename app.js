@@ -1,0 +1,479 @@
+/* مكتب الشركة — isometric office driven by state.json */
+(() => {
+  "use strict";
+
+  /* ---------------- roles ---------------- */
+  const ROLES = [
+    { id: "builder",    name: "البنّاء",   title: "بيكتب ويبني الكود",     emoji: "🛠️", desk: [1.6, 1.4], shirt: "#b23a2e", skin: "#e8b48a", live: true  },
+    { id: "content",    name: "المحتوى",   title: "فيديو وصور وكلام",      emoji: "🎬", desk: [4.9, 1.4], shirt: "#2f6f9e", skin: "#d9a074", live: true  },
+    { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true  },
+    { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true  },
+    { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false },
+    { id: "teacher",    name: "المعلّم",   title: "بيشرح وبيعلّم",          emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: false }
+  ];
+  const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
+
+  const STATUS_AR = { working: "شغال", waiting: "مستني حد", idle: "فاضي", coming: "قادم" };
+  const KIND_AR = { start: "بدأ", progress: "شغّال", done: "خلص", blocked: "متوقف", note: "ملاحظة", idle: "فضي" };
+
+  /* ---------------- geometry ---------------- */
+  const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
+  const W = 10, D = 7, WALL = 3.2;
+  const SCENE_W = 760, SCENE_H = 560, UNIT = SCENE_W / 19, VB_Y = -4;
+
+  const pt = (x, y, z = 0) => ({ x: (x - y) * C, y: (x + y) * S - z });
+  const toPx = p => ({ x: (p.x + 9.5) * UNIT, y: (p.y - VB_Y) * UNIT });
+  const P = (x, y, z = 0) => { const p = pt(x, y, z); return `${p.x.toFixed(3)},${p.y.toFixed(3)}`; };
+
+  const esc = s => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  /* ---------------- scene ---------------- */
+  function box(x, y, w, d, h, cols) {
+    const top = [P(x, y, h), P(x + w, y, h), P(x + w, y + d, h), P(x, y + d, h)].join(" ");
+    const right = [P(x + w, y, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x + w, y, h)].join(" ");
+    const left = [P(x, y + d, 0), P(x + w, y + d, 0), P(x + w, y + d, h), P(x, y + d, h)].join(" ");
+    return `<polygon points="${left}" fill="${cols.left}"/>` +
+           `<polygon points="${right}" fill="${cols.right}"/>` +
+           `<polygon points="${top}" fill="${cols.top}"/>`;
+  }
+
+  function desk(role, index) {
+    const [dx, dy] = role.desk;
+    const x = dx, y = dy;
+    let g = `<g class="desk-group">`;
+    // chair
+    g += `<ellipse cx="${pt(x + 1.0, y + 0.55).x}" cy="${pt(x + 1.0, y + 0.55).y}" rx="0.46" ry="0.26" fill="rgba(0,0,0,.16)"/>`;
+    g += box(x + 0.62, y + 0.18, 0.62, 0.5, 0.42, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" });
+    // desk top + legs
+    g += box(x, y + 0.55, 2.0, 1.05, 0.78, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
+    g += box(x + 0.05, y + 0.62, 0.12, 0.12, 0.78, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
+    g += box(x + 1.83, y + 0.62, 0.12, 0.12, 0.78, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
+    // monitor
+    g += box(x + 0.72, y + 0.72, 0.72, 0.2, 0.95, { top: "#243349", right: "#182437", left: "#101a2a" });
+    const mTop = pt(x + 0.72, y + 0.72, 1.5), mBot = pt(x + 1.44, y + 0.92, 0.78);
+    g += `<polygon points="${P(x + 0.72, y + 0.72, 1.5)} ${P(x + 1.44, y + 0.72, 1.5)} ${P(x + 1.44, y + 0.72, 0.8)} ${P(x + 0.72, y + 0.72, 0.8)}" fill="#0d1826" opacity=".9"/>`;
+    g += `<polygon points="${P(x + 0.8, y + 0.72, 1.42)} ${P(x + 1.36, y + 0.72, 1.42)} ${P(x + 1.36, y + 0.72, 0.9)} ${P(x + 0.8, y + 0.72, 0.9)}" fill="#2f9e6b" opacity=".75"/>`;
+    // papers + mug
+    g += box(x + 1.52, y + 1.05, 0.3, 0.24, 0.06, { top: "#f7f1e7", right: "#ded4c3", left: "#cfc4b1" });
+    g += box(x + 0.18, y + 1.0, 0.16, 0.16, 0.14, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
+    // name plaque
+    const pl = pt(x + 1.0, y + 1.6, 0.44);
+    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="700" fill="#fff6e8" opacity=".92" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    g += `</g>`;
+    return g;
+  }
+
+  function person(role, st) {
+    const [dx, dy] = role.desk;
+    const cx = dx + 1.0, cy = dy + 0.62;
+    const base = pt(cx, cy, 0);
+    const status = st.status || (role.live ? "idle" : "coming");
+    const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
+    let g = `<g class="person ${status === "working" ? "is-working" : ""}" data-role="${role.id}">`;
+    g += `<ellipse class="ring" cx="${base.x.toFixed(2)}" cy="${base.y.toFixed(2)}" rx="0.78" ry="0.4" fill="none" stroke="${ringColor}" stroke-width="0.075" opacity="${status === "working" ? ".95" : ".55"}"/>`;
+    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${base.y.toFixed(2)}" rx="0.5" ry="0.24" fill="rgba(0,0,0,.18)"/>`;
+    if (status === "coming") {
+      g += `<ellipse cx="${base.x.toFixed(2)}" cy="${(base.y - 0.55).toFixed(2)}" rx="0.3" ry="0.16" fill="#7a6650" opacity=".45"/>`;
+      g += `<text x="${base.x.toFixed(2)}" y="${(base.y - 0.85).toFixed(2)}" text-anchor="middle" font-size="0.3" font-weight="700" fill="#d9cdbb" opacity=".8" font-family="Cairo,sans-serif">قادم</text>`;
+      g += `</g>`;
+      return g;
+    }
+    const bodyY = base.y - 0.62;
+    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${bodyY.toFixed(2)}" rx="0.4" ry="0.46" fill="${role.shirt}"/>`;
+    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${(bodyY - 0.42).toFixed(2)}" rx="0.17" ry="0.12" fill="${role.skin}"/>`;
+    g += `<circle cx="${base.x.toFixed(2)}" cy="${(bodyY - 0.6).toFixed(2)}" r="0.28" fill="${role.skin}"/>`;
+    g += `<path d="M${(base.x - 0.29).toFixed(2)},${(bodyY - 0.66).toFixed(2)} a0.29,0.29 0 0 1 0.58,0 z" fill="#2a2118" opacity=".85"/>`;
+    g += `</g>`;
+    return g;
+  }
+
+  function buildScene() {
+    const parts = [];
+    // floor
+    parts.push(`<polygon points="${P(0, 0)} ${P(W, 0)} ${P(W, D)} ${P(0, D)}" fill="#efe3d1"/>`);
+    for (let i = 1; i < W; i++) parts.push(`<line x1="${pt(i, 0).x}" y1="${pt(i, 0).y}" x2="${pt(i, D).x}" y2="${pt(i, D).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
+    for (let j = 1; j < D; j++) parts.push(`<line x1="${pt(0, j).x}" y1="${pt(0, j).y}" x2="${pt(W, j).x}" y2="${pt(W, j).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
+    // rug
+    parts.push(`<polygon points="${P(2.2, 3.0)} ${P(8.6, 3.0)} ${P(8.6, 6.4)} ${P(2.2, 6.4)}" fill="#e2cbb0" opacity=".55"/>`);
+    // walls
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(W, 0, 0)} ${P(W, 0, WALL)} ${P(0, 0, WALL)}" fill="#22364f"/>`);
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(0, D, 0)} ${P(0, D, WALL)} ${P(0, 0, WALL)}" fill="#1b2c47"/>`);
+    // wall trim
+    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(W, 0, WALL)}" fill="none" stroke="#3c5478" stroke-width="0.06"/>`);
+    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(0, D, WALL)}" fill="none" stroke="#31486a" stroke-width="0.06"/>`);
+    // windows on right wall (y=0)
+    for (const wx of [1.6, 5.0]) {
+      parts.push(`<polygon points="${P(wx, 0, 1.5)} ${P(wx + 2.2, 0, 1.5)} ${P(wx + 2.2, 0, 2.7)} ${P(wx, 0, 2.7)}" fill="#8fc7e8" opacity=".85"/>`);
+      parts.push(`<polygon points="${P(wx, 0, 1.5)} ${P(wx + 2.2, 0, 1.5)} ${P(wx + 2.2, 0, 2.7)} ${P(wx, 0, 2.7)}" fill="none" stroke="#16253c" stroke-width="0.06"/>`);
+      parts.push(`<line x1="${pt(wx + 1.1, 0, 1.5).x}" y1="${pt(wx + 1.1, 0, 1.5).y}" x2="${pt(wx + 1.1, 0, 2.7).x}" y2="${pt(wx + 1.1, 0, 2.7).y}" stroke="#16253c" stroke-width="0.05"/>`);
+    }
+    // clock on left wall (x=0)
+    const clk = pt(0, 2.6, 2.3);
+    parts.push(`<circle cx="${clk.x.toFixed(2)}" cy="${clk.y.toFixed(2)}" r="0.42" fill="#f7f1e7" stroke="#16253c" stroke-width="0.05"/>`);
+    parts.push(`<line x1="${clk.x.toFixed(2)}" y1="${clk.y.toFixed(2)}" x2="${(clk.x + 0.02).toFixed(2)}" y2="${(clk.y - 0.3).toFixed(2)}" stroke="#12213a" stroke-width="0.05"/>`);
+    parts.push(`<line x1="${clk.x.toFixed(2)}" y1="${clk.y.toFixed(2)}" x2="${(clk.x - 0.18).toFixed(2)}" y2="${(clk.y + 0.04).toFixed(2)}" stroke="#12213a" stroke-width="0.05"/>`);
+    // board on left wall
+    parts.push(`<polygon points="${P(0, 4.0, 1.2)} ${P(0, 6.4, 1.2)} ${P(0, 6.4, 2.5)} ${P(0, 4.0, 2.5)}" fill="#f7f1e7" opacity=".9"/>`);
+    parts.push(`<polygon points="${P(0, 4.0, 1.2)} ${P(0, 6.4, 1.2)} ${P(0, 6.4, 2.5)} ${P(0, 4.0, 2.5)}" fill="none" stroke="#16253c" stroke-width="0.05"/>`);
+
+    // props behind desks
+    // shelf on right wall
+    parts.push(box(8.9, 0.15, 0.9, 0.5, 1.7, { top: "#8d5730", right: "#6a4023", left: "#5c371d" }));
+    parts.push(box(8.95, 0.2, 0.8, 0.4, 0.12, { top: "#d79a68", right: "#b0713f", left: "#8d5730" }));
+
+    // desks + people, sorted by depth
+    const items = ROLES.map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
+    items.sort((a, b) => a.depth - b.depth);
+    const stateMap = currentState.roles || {};
+    for (const it of items) {
+      const st = stateMap[it.role.id] || {};
+      if (!it.role.live) {
+        parts.push(desk(it.role, it.i));
+        parts.push(person(it.role, { status: "coming" }));
+      } else {
+        parts.push(person(it.role, st));
+        parts.push(desk(it.role, it.i));
+      }
+    }
+
+    // plants
+    const plant = (px0, py0) => {
+      const b = pt(px0, py0, 0);
+      return `<g><ellipse cx="${b.x.toFixed(2)}" cy="${b.y.toFixed(2)}" rx="0.42" ry="0.2" fill="rgba(0,0,0,.15)"/>` +
+        `<polygon points="${P(px0 - 0.28, py0 - 0.28, 0)} ${P(px0 + 0.28, py0 - 0.28, 0)} ${P(px0 + 0.28, py0 + 0.28, 0)} ${P(px0 - 0.28, py0 + 0.28, 0)}" fill="#a8552f"/>` +
+        `<ellipse cx="${b.x.toFixed(2)}" cy="${(b.y - 0.45).toFixed(2)}" rx="0.4" ry="0.34" fill="#3f8f5f"/>` +
+        `<ellipse cx="${(b.x - 0.22).toFixed(2)}" cy="${(b.y - 0.62).toFixed(2)}" rx="0.26" ry="0.2" fill="#4ea36e"/>` +
+        `<ellipse cx="${(b.x + 0.24).toFixed(2)}" cy="${(b.y - 0.66).toFixed(2)}" rx="0.24" ry="0.18" fill="#357a52"/></g>`;
+    };
+    parts.push(plant(0.55, 6.4));
+    parts.push(plant(9.4, 6.5));
+    parts.push(plant(0.55, 0.6));
+
+    // coffee corner
+    parts.push(box(6.4, 6.2, 1.1, 0.6, 0.7, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" }));
+    parts.push(box(6.55, 6.3, 0.3, 0.3, 0.2, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" }));
+
+    return parts.join("");
+  }
+
+  /* ---------------- state ---------------- */
+  let currentState = { roles: {}, events: [], updated_at: null };
+  let lastGood = 0;
+
+  const STATE_URL = "state.json";
+
+  async function fetchState() {
+    const res = await fetch(STATE_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data || typeof data !== "object") throw new Error("bad state");
+    return data;
+  }
+
+  function roleStatus(id) {
+    const r = ROLE_BY_ID[id];
+    if (!r) return "idle";
+    if (!r.live) return "coming";
+    const st = (currentState.roles || {})[id];
+    if (!st || !st.status) return "idle";
+    return st.status;
+  }
+
+  /* ---------------- bubbles ---------------- */
+  const BW = 142, BH = 74, GAP = 8;
+
+  function anchorPx(role) {
+    const [dx, dy] = role.desk;
+    const p = pt(dx + 1.0, dy + 0.62, 1.95);
+    return toPx(p);
+  }
+
+  function overlaps(a, b) {
+    return !(a.x + a.w + GAP <= b.x || b.x + b.w + GAP <= a.x ||
+             a.y + a.h + GAP <= b.y || b.y + b.h + GAP <= a.y);
+  }
+
+  function layout(items) {
+    const placed = [];
+    for (const it of items) {
+      const a = anchorPx(it.role);
+      let w = BW, h = BH;
+      let x = Math.max(8, Math.min(SCENE_W - w - 8, a.x - w / 2));
+      let y = a.y - h - 12;
+      let tries = 0;
+      let box = { x, y, w, h };
+      while (placed.some(p => overlaps(box, p)) && tries < 30) {
+        tries++;
+        if (tries <= 8) { y -= 14; }
+        else {
+          y = a.y - h - 12 - Math.floor((tries - 9) / 2) * 18;
+          x += (tries % 2 === 0 ? 34 : -34);
+          x = Math.max(8, Math.min(SCENE_W - w - 8, x));
+        }
+        box = { x, y, w, h };
+      }
+      box.y = Math.max(6, box.y);
+      placed.push(box);
+      it.box = box;
+    }
+    return items;
+  }
+
+  function etaText(min) {
+    if (min == null) return "";
+    if (min <= 0) return "الآن";
+    if (min < 60) return "باقي ~" + min + "د";
+    const h = Math.floor(min / 60), m = min % 60;
+    return "باقي ~" + h + "س" + (m ? " " + m + "د" : "");
+  }
+
+  function renderBubbles() {
+    const host = document.getElementById("bubbles");
+    const full = [], mini = [];
+    for (const r of ROLES) {
+      const st = (currentState.roles || {})[r.id] || {};
+      const status = roleStatus(r.id);
+      if (status === "coming") continue;
+      if (status === "idle") { mini.push({ role: r, st }); continue; }
+      full.push({ role: r, st });
+    }
+    layout(full);
+    let html = "";
+    for (const it of full) {
+      const { role, st, box } = it;
+      const status = roleStatus(role.id);
+      const task = status === "waiting"
+        ? (st.detail || st.task || "مستني حد")
+        : (st.task || "—");
+      const prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
+      html += `<div class="bubble" data-status="${status}" data-role="${role.id}" style="left:${box.x.toFixed(0)}px;top:${box.y.toFixed(0)}px">
+        <div class="b-top"><span class="b-dot"></span><span class="b-role">${esc(role.name)}</span></div>
+        <div class="b-task">${esc(task)}</div>
+        <div class="b-bar"><i style="width:${prog}%"></i></div>
+        <div class="b-foot"><span>${status === "waiting" ? "مستني" : prog + "%"}</span><span class="b-eta">${esc(etaText(st.eta_minutes))}</span></div>
+      </div>`;
+    }
+    for (const it of mini) {
+      const a = anchorPx(it.role);
+      const x = Math.max(8, Math.min(SCENE_W - 70, a.x - 34));
+      const y = a.y - 34;
+      html += `<div class="bubble mini" data-status="idle" data-role="${it.role.id}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">
+        <div class="b-top"><span class="b-dot"></span><span class="b-role">${esc(it.role.name)}</span></div>
+      </div>`;
+    }
+    host.innerHTML = html;
+    host.querySelectorAll(".bubble").forEach(el => {
+      el.addEventListener("click", () => openSheet(el.dataset.role));
+    });
+  }
+
+  /* ---------------- header + team ---------------- */
+  function timeAr(d) {
+    const h = d.getHours(), m = d.getMinutes();
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return (h < 12 ? "ص" : "م") === "ص" ? `${h12}:${String(m).padStart(2, "0")} ص` : `${h12}:${String(m).padStart(2, "0")} م`;
+  }
+
+  function relAr(iso) {
+    if (!iso) return "";
+    const t = new Date(iso).getTime();
+    if (!t) return "";
+    const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 60) return "الآن";
+    const m = Math.round(s / 60);
+    if (m < 60) return "من " + m + "د";
+    const h = Math.round(m / 60);
+    if (h < 24) return "من " + h + "س";
+    return "من " + Math.round(h / 24) + "ي";
+  }
+
+  function renderHeader() {
+    const counts = { working: 0, waiting: 0, idle: 0 };
+    for (const r of ROLES) {
+      if (!r.live) continue;
+      counts[roleStatus(r.id)]++;
+    }
+    const bits = [];
+    if (counts.working) bits.push(counts.working + " شغالين");
+    if (counts.waiting) bits.push(counts.waiting + " مستني حد");
+    if (counts.idle) bits.push(counts.idle + " فاضي");
+    document.getElementById("summary").textContent = bits.join(" · ") || "مفيش بيانات";
+    document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
+  }
+
+  function renderTeam() {
+    const host = document.getElementById("team");
+    host.innerHTML = ROLES.map(r => {
+      const st = (currentState.roles || {})[r.id] || {};
+      const status = roleStatus(r.id);
+      const task = status === "coming" ? r.title
+        : status === "idle" ? "مستني شغل"
+        : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "—"));
+      return `<div class="card" data-role="${r.id}">
+        <div class="avatar">${r.emoji}</div>
+        <div class="c-main">
+          <div class="c-name">${esc(r.name)}</div>
+          <div class="c-task">${esc(task)}</div>
+        </div>
+        <span class="c-state ${status}">${STATUS_AR[status]}</span>
+      </div>`;
+    }).join("");
+    host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
+  }
+
+  /* ---------------- feed ---------------- */
+  function renderFeed() {
+    const host = document.getElementById("feed");
+    const evs = (currentState.events || []).slice().reverse().slice(0, 60);
+    if (!evs.length) {
+      host.innerHTML = `<li class="empty">لسه مفيش حركة متسجّلة</li>`;
+      return;
+    }
+    host.innerHTML = evs.map(e => {
+      const r = ROLE_BY_ID[e.role] || { name: e.role || "—" };
+      const d = e.at ? new Date(e.at) : null;
+      const t = d && !isNaN(d) ? timeAr(d) : "";
+      const kind = e.kind || "note";
+      return `<li>
+        <span class="f-time">${esc(t)}</span>
+        <div class="f-body">
+          <div class="f-title"><span class="f-kind ${esc(kind)}">${esc(KIND_AR[kind] || kind)}</span>${esc(r.name)} — ${esc(e.task || "")}</div>
+          ${e.detail ? `<div class="f-detail">${esc(e.detail)}</div>` : ""}
+        </div>
+      </li>`;
+    }).join("");
+  }
+
+  /* ---------------- sheet ---------------- */
+  function openSheet(id) {
+    const role = ROLE_BY_ID[id];
+    if (!role) return;
+    const st = (currentState.roles || {})[id] || {};
+    const status = roleStatus(id);
+    const evs = (currentState.events || []).filter(e => e.role === id).slice().reverse();
+    const doneToday = evs.filter(e => e.kind === "done" && e.at && new Date(e.at).toDateString() === new Date().toDateString()).length;
+    const startedToday = evs.filter(e => e.kind === "start" && e.at && new Date(e.at).toDateString() === new Date().toDateString()).length;
+
+    const prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
+    const body = document.getElementById("sheet-body");
+    body.innerHTML = `
+      <div class="sh-head">
+        <div class="sh-avatar">${role.emoji}</div>
+        <div class="sh-titles">
+          <h2 class="sh-name" id="sheet-name">${esc(role.name)}</h2>
+          <p class="sh-role">${esc(role.title)}</p>
+        </div>
+        <button class="sh-close" id="sheet-close" aria-label="قفل">✕</button>
+      </div>
+      <span class="sh-state ${status}">${STATUS_AR[status]}</span>
+      <div class="sh-task">
+        <h3>${status === "waiting" ? "مستني إيه" : status === "coming" ? "الحالة" : "الشغل الحالي"}</h3>
+        <p>${esc(status === "coming" ? "الدور ده لسه مش مفتوح" : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "مفيش شغل حاليًا")))}</p>
+        ${st.detail && status === "working" ? `<div class="sh-detail">${esc(st.detail)}</div>` : ""}
+        ${status === "working" || status === "waiting" ? `
+          <div class="sh-progress ${status === "waiting" ? "is-waiting" : ""}"><i style="width:${prog}%"></i></div>
+          <div class="sh-meta"><span>${prog}%</span><span>${esc(etaText(st.eta_minutes))}</span></div>` : ""}
+      </div>
+      <div class="sh-stats">
+        <div class="stat"><b>${startedToday}</b><span>مهام بدأت النهاردة</span></div>
+        <div class="stat"><b>${doneToday}</b><span>خلصت النهاردة</span></div>
+        <div class="stat"><b>${st.updated_at ? esc(relAr(st.updated_at)) : "—"}</b><span>آخر تحديث</span></div>
+      </div>
+      <p class="sh-sub">تاريخ الشغل</p>
+      <ul class="timeline">
+        ${evs.length ? evs.slice(0, 25).map(e => {
+          const d = e.at ? new Date(e.at) : null;
+          const t = d && !isNaN(d) ? timeAr(d) : "";
+          return `<li class="k-${esc(e.kind || "note")}">
+            <div class="tl-time">${esc(t)} · ${esc(KIND_AR[e.kind] || e.kind || "")}</div>
+            <div class="tl-title">${esc(e.task || "")}</div>
+            ${e.detail ? `<div class="tl-detail">${esc(e.detail)}</div>` : ""}
+          </li>`;
+        }).join("") : `<li><div class="tl-title" style="color:#7b8798;font-weight:600">لسه مفيش تاريخ</div></li>`}
+      </ul>`;
+    document.getElementById("sheet-close").addEventListener("click", closeSheet);
+    document.getElementById("backdrop").hidden = false;
+    const sheet = document.getElementById("sheet");
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSheet() {
+    const sheet = document.getElementById("sheet");
+    sheet.classList.remove("is-open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.getElementById("backdrop").hidden = true;
+  }
+
+  /* ---------------- loop ---------------- */
+  let sceneBuilt = false;
+
+  function renderAll() {
+    document.getElementById("scene").innerHTML = buildScene();
+    sceneBuilt = true;
+    renderBubbles();
+    renderHeader();
+    renderTeam();
+    renderFeed();
+    const stamp = document.getElementById("stamp");
+    stamp.textContent = currentState.updated_at ? "آخر تحديث " + relAr(currentState.updated_at) : "مفيش تحديث";
+  }
+
+  async function tick() {
+    const live = document.getElementById("live");
+    try {
+      const data = await fetchState();
+      currentState = {
+        roles: data.roles || {},
+        events: Array.isArray(data.events) ? data.events : [],
+        updated_at: data.updated_at || null
+      };
+      lastGood = Date.now();
+      live.classList.remove("is-error", "is-stale");
+      document.getElementById("live-label").textContent = "لايف";
+      renderAll();
+    } catch (err) {
+      if (!lastGood) {
+        live.classList.add("is-error");
+        document.getElementById("live-label").textContent = "مش متاح";
+        document.getElementById("summary").textContent = "مش قادر أقرا حالة المكتب";
+      } else if (Date.now() - lastGood > 45000) {
+        live.classList.add("is-stale");
+        document.getElementById("live-label").textContent = "قديم";
+      }
+    }
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => {
+          x.classList.toggle("is-active", x === t);
+          x.setAttribute("aria-selected", x === t ? "true" : "false");
+        });
+        const v = t.dataset.view;
+        document.getElementById("view-office").classList.toggle("is-active", v === "office");
+        document.getElementById("view-meeting").classList.toggle("is-active", v === "meeting");
+      });
+    });
+    document.getElementById("backdrop").addEventListener("click", closeSheet);
+
+    const scroller = document.getElementById("room-scroll");
+    const hint = document.getElementById("swipe-hint");
+    const hideHint = () => { hint.classList.add("is-hidden"); scroller.removeEventListener("scroll", hideHint); };
+    scroller.addEventListener("scroll", hideHint, { passive: true });
+    setTimeout(hideHint, 6000);
+
+    renderAll();
+    tick();
+    setInterval(tick, 15000);
+    setInterval(() => {
+      if (currentState.updated_at) document.getElementById("stamp").textContent = "آخر تحديث " + relAr(currentState.updated_at);
+    }, 20000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

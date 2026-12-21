@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتب الشركة</title>
+<meta name="theme-color" content="#12213a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="المكتب">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><path d="M6 22V11l10-5 10 5v11l-10 5z" fill="#b23a2e"/><path d="M6 11l10 5 10-5" fill="none" stroke="#f6efe6" stroke-width="2" stroke-linejoin="round"/><path d="M16 16v10" stroke="#f6efe6" stroke-width="2"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>مكتب الشركة</h1>
+      <p id="summary">بيحمّل…</p>
+    </div>
+  </div>
+  <div class="live" id="live" title="حالة الاتصال">
+    <span class="live-dot"></span>
+    <span id="live-label">تحديث</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab is-active" data-view="office" role="tab" aria-selected="true">المكتب</button>
+  <button class="tab" data-view="meeting" role="tab" aria-selected="false">غرفة الاجتماعات</button>
+</nav>
+
+<main>
+  <section id="view-office" class="view is-active">
+    <div class="room-shell">
+      <div class="room-scroll" id="room-scroll">
+        <div class="room" id="room">
+          <svg id="scene" viewBox="-9.5 -4 19 14" preserveAspectRatio="xMidYMid meet" aria-label="مكتب الشركة"></svg>
+          <div class="bubbles" id="bubbles"></div>
+        </div>
+      </div>
+      <div class="swipe-hint" id="swipe-hint">اسحب لتشوف باقي المكتب ↔</div>
+    </div>
+
+    <div class="legend">
+      <span class="lg"><i class="d working"></i>شغال</span>
+      <span class="lg"><i class="d waiting"></i>مستني حد</span>
+      <span class="lg"><i class="d idle"></i>فاضي</span>
+      <span class="lg"><i class="d coming"></i>قادم</span>
+    </div>
+
+    <div class="team" id="team"></div>
+  </section>
+
+  <section id="view-meeting" class="view">
+    <div class="board">
+      <div class="board-head">
+        <h2>سبورة الاجتماعات</h2>
+        <p>كل اللي حصل في المكتب، الأحدث الأول</p>
+      </div>
+      <ol class="feed" id="feed"></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="stamp">—</span>
+  <span class="sep">·</span>
+  <span>بيتحدّث لوحده كل ١٥ ثانية</span>
+</footer>
+
+<div class="sheet-backdrop" id="backdrop" hidden></div>
+<section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+  <div class="sheet-grip" id="sheet-grip"></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
