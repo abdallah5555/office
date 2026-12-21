@@ -396,6 +396,31 @@
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
   }
 
+  function renderProjects() {
+    const host = document.getElementById("projects");
+    if (!host) return;
+    const list = (currentState.projects || []).filter(p => p && p.name);
+    if (!list.length) {
+      host.innerHTML = `<div class="p-empty">مفيش مشاريع متسجلة لسه</div>`;
+      return;
+    }
+    host.innerHTML = list.map(p => {
+      const st = p.status || "idle";
+      const prog = Math.max(0, Math.min(100, Number(p.progress) || 0));
+      const hasProg = p.progress !== null && p.progress !== undefined;
+      return `<div class="card p-card">
+        <div class="p-top">
+          <span class="p-name">${esc(p.name)}</span>
+          <span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span>
+        </div>
+        ${p.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(p.now)}</div>` : ""}
+        ${hasProg ? `<div class="p-bar ${st}"><i style="width:${prog}%"></i></div>
+        <div class="p-meta"><span>${AR(prog)}%</span>${p.decision ? `<span class="p-dec">مستني قرار: ${esc(p.decision)}</span>` : ""}</div>`
+        : (p.decision ? `<div class="p-meta"><span class="p-dec">مستني قرار: ${esc(p.decision)}</span></div>` : "")}
+      </div>`;
+    }).join("");
+  }
+
   function renderTeam() {
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
@@ -409,6 +434,7 @@
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-task">${esc(task)}</div>
+          ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
         <span class="c-state ${status}">${STATUS_AR[status]}</span>
       </div>`;
@@ -647,6 +673,7 @@
     renderBubbles();
     renderHeader();
     renderTeam();
+    renderProjects();
     renderFeed();
     renderMeetingRoom();
     const stamp = document.getElementById("stamp");
