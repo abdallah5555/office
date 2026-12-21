@@ -215,6 +215,7 @@
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
+  const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
   const POLL_MS = 120000;
@@ -545,12 +546,21 @@
     if (!hosts.length) return;
     let txt = "";
     try {
-      const res = await fetch(DECISIONS_RAW + "?t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch(DECISIONS_API + "&t=" + Date.now(), {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw" }
+      });
       if (!res.ok) throw new Error("bad");
       txt = await res.text();
     } catch (e) {
-      hosts.forEach(h => { h.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`; });
-      return;
+      try {
+        const res2 = await fetch(DECISIONS_RAW + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res2.ok) throw new Error("bad");
+        txt = await res2.text();
+      } catch (e2) {
+        hosts.forEach(h => { h.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`; });
+        return;
+      }
     }
     const sections = [];
     let cur = null;
