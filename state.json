@@ -432,5 +432,56 @@
    "head": "dev"
   }
  ],
- "resources": []
+ "resources": [
+  {
+   "name": "Gemini",
+   "used": "١٠ في اليوم",
+   "limit": "",
+   "percent": 480,
+   "note": "بايبلاين الإعلانات"
+  },
+  {
+   "name": "GitHub Actions",
+   "used": "٤٣ دقيقة",
+   "limit": "",
+   "percent": null,
+   "note": "مجاني (ريبو عام) · ٣٢ تشغيل"
+  },
+  {
+   "name": "Cloudflare Pages — zewoo",
+   "used": "٣٣",
+   "limit": "٥٠٠",
+   "percent": 7,
+   "note": ""
+  },
+  {
+   "name": "Cloudflare Pages — delivery",
+   "used": "٣٣",
+   "limit": "٥٠٠",
+   "percent": 7,
+   "note": ""
+  },
+  {
+   "name": "Cloudflare Pages — delivery-updates",
+   "used": "٣٢",
+   "limit": "٥٠٠",
+   "percent": 6,
+   "note": ""
+  },
+  {
+   "name": "Supabase",
+   "used": "",
+   "limit": "",
+   "percent": null,
+   "note": "داتابيز · خروج · تخزين · دوال"
+  },
+  {
+   "name": "Expo EAS",
+   "used": "١٥",
+   "limit": "١٥",
+   "percent": 100,
+   "note": "بناء Expo لحد ١ يناير"
+  }
+ ],
+ "resources_at": "٢١ ديسمبر ٧:٥٠"
 }

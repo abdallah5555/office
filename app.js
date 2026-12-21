@@ -19,7 +19,7 @@
     { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" }
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
-  (function autoDesks() {
+  function layoutRoster() {
     const n = ROLES.length;
     const cols = n <= 2 ? 2 : n <= 4 ? 2 : n <= 6 ? 3 : 4;
     const rows = Math.ceil(n / cols);
@@ -31,7 +31,7 @@
       const off = (cols - inRow) * 1.35;
       r.desk = [1.1 + off + col * 2.7, 1.1 + row * 2.5];
     });
-  })();
+  }
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
@@ -132,6 +132,7 @@
   }
 
   function buildScene() {
+    layoutRoster();
     const parts = [];
     // floor
     parts.push(`<polygon points="${P(0, 0)} ${P(W, 0)} ${P(W, D)} ${P(0, D)}" fill="#efe3d1"/>`);
@@ -633,6 +634,28 @@
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
   }
 
+
+  /* ---------------- free-tier limits ---------------- */
+  function renderResources() {
+    const host = document.getElementById("resources");
+    if (!host) return;
+    const list = currentState.resources || [];
+    if (!list.length) { host.innerHTML = ""; return; }
+    const items = list.map(r => {
+      const pctv = r.percent === null || r.percent === undefined ? null : Number(r.percent);
+      const tone = pctv === null ? "none" : pctv > 100 ? "red" : pctv > 70 ? "amber" : "green";
+      const bar = pctv === null ? "" : `<div class="res-bar ${tone}"><i style="width:${Math.min(100, Math.max(2, pctv))}%"></i></div>`;
+      const num = pctv === null ? "مش مقاس" : `${AR(Math.round(pctv))}٪`;
+      return `<div class="res-row">
+        <div class="res-top"><span class="res-name">${esc(r.name)}</span><span class="res-pct ${tone}">${num}</span></div>
+        ${r.used ? `<div class="res-use">${esc(r.used)}${r.limit ? " من " + esc(r.limit) : ""}${r.note ? " · " + esc(r.note) : ""}</div>` : (r.note ? `<div class="res-use">${esc(r.note)}</div>` : "")}
+        ${bar}
+      </div>`;
+    }).join("");
+    host.innerHTML = `<h2 class="block-title">الخدمات المجانية</h2>
+      <div class="card res-card">${items}${currentState.resources_at ? `<div class="res-when">آخر قياس ${esc(currentState.resources_at)}</div>` : ""}</div>`;
+  }
+
   /* ---------------- building ---------------- */
   let openDept = null;
 
@@ -944,6 +967,7 @@
     renderTeam();
     renderDepartments();
     renderDecisions();
+    renderResources();
     renderBuilding();
     if (openDept) openFloor(openDept);
     renderFeed();
@@ -979,6 +1003,8 @@
         events: Array.isArray(data.events) ? data.events : [],
         meeting: data.meeting || null,
         departments: Array.isArray(data.departments) ? data.departments : [],
+        resources: Array.isArray(data.resources) ? data.resources : [],
+        resources_at: data.resources_at || null,
         updated_at: data.updated_at || null
       };
       writeCache(currentState);
