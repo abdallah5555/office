@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:33:43Z",
+ "updated_at": "2026-12-21T05:33:45Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -382,6 +382,14 @@
     "content"
    ],
    "updated_at": "2026-12-21T05:33:43Z"
+  },
+  {
+   "id": "company-dev",
+   "name": "تطوير الشركة",
+   "status": "idle",
+   "now": "بيحسّن القواعد والتقارير وسرعة الشغل",
+   "members": [],
+   "updated_at": "2026-12-21T05:33:45Z"
   }
  ]
 }
