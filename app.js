@@ -396,27 +396,36 @@
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
   }
 
-  function renderProjects() {
-    const host = document.getElementById("projects");
+  function renderDepartments() {
+    const host = document.getElementById("departments");
     if (!host) return;
-    const list = (currentState.projects || []).filter(p => p && p.name);
+    const list = (currentState.departments || []).filter(d => d && d.name);
     if (!list.length) {
-      host.innerHTML = `<div class="p-empty">مفيش مشاريع متسجلة لسه</div>`;
+      host.innerHTML = `<div class="p-empty">مفيش أقسام متسجلة لسه</div>`;
       return;
     }
-    host.innerHTML = list.map(p => {
-      const st = p.status || "idle";
-      const prog = Math.max(0, Math.min(100, Number(p.progress) || 0));
-      const hasProg = p.progress !== null && p.progress !== undefined;
+    host.innerHTML = list.map(d => {
+      const st = d.status || "idle";
+      const prog = Math.max(0, Math.min(100, Number(d.progress) || 0));
+      const hasProg = d.progress !== null && d.progress !== undefined;
+      const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
+      const members = (d.members || []).map(id => {
+        const r = ROLE_BY_ID[id];
+        if (!r) return "";
+        const ms = roleStatus(id);
+        return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
+      }).join("");
       return `<div class="card p-card">
         <div class="p-top">
-          <span class="p-name">${esc(p.name)}</span>
+          <span class="p-name">${esc(d.name)}</span>
           <span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span>
         </div>
-        ${p.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(p.now)}</div>` : ""}
+        <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
+        ${d.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(d.now)}</div>` : ""}
         ${hasProg ? `<div class="p-bar ${st}"><i style="width:${prog}%"></i></div>
         <div class="p-meta"><span>${AR(prog)}%</span></div>` : ""}
-        ${(p.waiting && p.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${p.waiting.map(esc).join(" · ")}</div>` : ""}
+        ${(d.waiting && d.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${d.waiting.map(esc).join(" · ")}</div>` : ""}
+        ${members ? `<div class="p-members">${members}</div>` : ""}
       </div>`;
     }).join("");
   }
@@ -673,7 +682,7 @@
     renderBubbles();
     renderHeader();
     renderTeam();
-    renderProjects();
+    renderDepartments();
     renderFeed();
     renderMeetingRoom();
     const stamp = document.getElementById("stamp");
@@ -706,7 +715,7 @@
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
         meeting: data.meeting || null,
-        projects: Array.isArray(data.projects) ? data.projects : [],
+        departments: Array.isArray(data.departments) ? data.departments : [],
         updated_at: data.updated_at || null
       };
       writeCache(currentState);
