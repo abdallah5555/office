@@ -1,15 +1,9 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T16:28:11Z",
+  "updated_at": "2026-12-21T16:40:08Z",
   "roles": {
     "builder": {
-      "status": "working",
-      "task": "تعديلات الطلب والسرعة",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
         "next_wake": "2026-12-21T16:28:08Z",
@@ -22,23 +16,11 @@
       }
     },
     "content": {
-      "status": "working",
-      "task": "إعادة إعلانات المناديب",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيحسّن جودة الكتابة"
     },
     "monitor": {
-      "status": "working",
-      "task": "حدود الخدمات",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيقلل الإنذارات الكدابة",
       "schedule": {
         "next_wake": "2026-12-22T06:00:00Z",
@@ -51,13 +33,7 @@
       }
     },
     "researcher": {
-      "status": "working",
-      "task": "بحث يومي",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيوسّع مصادره",
       "schedule": {
         "next_wake": "2026-12-28T08:00:00Z",
@@ -70,13 +46,7 @@
       }
     },
     "teacher": {
-      "status": "working",
-      "task": "مراجعة القواعد اليومية",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيحوّل الغلطات لقواعد أسرع",
       "schedule": {
         "next_wake": "2026-12-21T20:00:00Z",
@@ -89,13 +59,7 @@
       }
     },
     "coordinator": {
-      "status": "working",
-      "task": "فحص التعارضات",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيقلل الوقت الضايع بين المشاريع",
       "schedule": {
         "next_wake": "2026-12-21T16:33:36Z",
@@ -108,13 +72,7 @@
       }
     },
     "archivist": {
-      "status": "working",
-      "task": "أرشيف الشركة",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "growth": "بيرتّب الملفات أسرع",
       "schedule": {
         "next_wake": "2026-12-21T16:25:00Z",
@@ -133,13 +91,7 @@
       "dept": "main"
     },
     "auditor": {
-      "status": "working",
-      "task": "مراجعة القرارات",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
         "next_wake": "2026-12-22T07:00:00Z",
         "cadence": "كل ساعة",
@@ -151,13 +103,7 @@
       }
     },
     "checker": {
-      "status": "working",
-      "task": "فحص التسليمات",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
         "next_wake": "2026-12-21T17:18:34Z",
         "cadence": "كل ساعتين",
@@ -169,13 +115,7 @@
       }
     },
     "dev": {
-      "status": "working",
-      "task": "تقرير يومي",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
         "next_wake": "2026-12-21T16:31:51Z",
         "cadence": "كل يوم ٧ الصبح",
@@ -187,13 +127,7 @@
       }
     },
     "gapwatch": {
-      "status": "working",
-      "task": "رصد النواقص",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
         "next_wake": "2026-12-21T16:48:11Z",
         "cadence": "كل ٣ ساعات",
@@ -205,13 +139,7 @@
       }
     },
     "rival": {
-      "status": "working",
-      "task": "منافس اليوم",
       "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
       "schedule": {
         "next_wake": "2026-12-22T09:00:00Z",
         "cadence": "كل يوم ١١ الصبح",
@@ -602,7 +530,9 @@
     {
       "dept": "company-dev",
       "title": "دفتر القرارات المفتوحة — decisions.md",
-      "at": "2026-12-21T08:02:00+02:00"
+      "at": "2026-12-21T08:02:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/decisions.md",
+      "access": "open"
     },
     {
       "dept": "zewoo",
@@ -613,12 +543,16 @@
     {
       "dept": "main",
       "title": "قايمة الموظفين الـ١٣ وتقسيمهم على ٣ أقسام",
-      "at": "2026-12-21T07:05:00+02:00"
+      "at": "2026-12-21T07:05:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/team.md",
+      "access": "open"
     },
     {
       "dept": "main",
       "title": "جدول الخدمات المجانية للشركة (استضافة، قاعدة بيانات، صور)",
-      "at": "2026-12-21T06:50:00+02:00"
+      "at": "2026-12-21T06:50:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/free-services.md",
+      "access": "open"
     },
     {
       "dept": "zewoo",

@@ -22,13 +22,14 @@ import sys
 import time
 
 TEXT_EXT = {".md", ".txt", ".json", ".html", ".js", ".css", ".svg", ".srt",
-            ".vtt", ".csv", ".yml", ".yaml", ".jsonl", ".ts", ".tsx", ".jsx"}
+            ".vtt", ".csv", ".yml", ".yaml", ".jsonl", ".ts", ".tsx", ".jsx",
+            ".py", ".mjs", ".sql", ".sh"}
 
 # اسم البراند: «زيو دليفي» من غير راء. بنقبل «زيو دليفري» بس.
 BRAND_BAD = re.compile(r"زيو\s*دليفي(?!\s*ر)")
 
 # نص مكسور: شرطة أو واصلة ملزوقة في كلمة عربية (زي «باقي -قد»).
-BROKEN_DASH = re.compile(r"[\u0600-\u06FF][ \t]*-[\u0600-\u06FF]")
+BROKEN_DASH = re.compile(r"[\u0600-\u06FF][ \t]+-[^\s]")
 
 # تِلدة أو «~» ملزوقة في رقم (زي «~12د»).
 TILDE_NUM = re.compile(r"[~≈]\s*\d")
@@ -40,7 +41,7 @@ DOUBLE_SPACE = re.compile(r"[^\n] {2,}[^\n]")
 LONE_BULLET = re.compile(r"^\s*[•·]\s*$", re.M)
 
 # أرقام عربية وإنجليزي في نفس الرقم.
-MIXED_DIGITS = re.compile(r"(?:\d[\u0660-\u0669]|[\u0660-\u0669]\d)")
+MIXED_DIGITS = re.compile(r"(?:[0-9][\u0660-\u0669]|[\u0660-\u0669][0-9])")
 
 FAIL_RULES = [
     (BRAND_BAD, "اسم البراند مكتوب غلط: «زيو دليفي» ناقصة الراء"),
@@ -74,6 +75,14 @@ def load_ledger(path):
                     except ValueError:
                         pass
     return rows
+
+
+QUOTED = re.compile(r"«[^»]*»")
+
+
+def strip_examples(text):
+    """الغلط اللي بين «» مثال على الغلط، مش غلطة."""
+    return QUOTED.sub("«»", text)
 
 
 def read_text(path):
@@ -121,6 +130,7 @@ def main():
 
         text = read_text(path)
         if text is not None:
+            text = strip_examples(text)
             for rx, why in FAIL_RULES:
                 m = rx.search(text)
                 if m:
