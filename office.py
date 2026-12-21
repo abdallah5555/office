@@ -125,6 +125,7 @@ def main():
     ap.add_argument("--detail", default=None)
     ap.add_argument("--task-text", default=None, help="override the task text")
     ap.add_argument("--link", default=None, help="proof link for a deliverable (commit, file, page)")
+    ap.add_argument("--access", default=None, choices=["open", "login", "temp"], help="who can open the link: open (public), login (needs عبدالله account), temp (expires)")
     args = ap.parse_args()
 
     state, sha = read_state()
@@ -153,6 +154,8 @@ def main():
                 "at": at,
                 "link": args.link,
             })
+            if args.access:
+                deliv[-1]["access"] = args.access
             state["updated_at"] = at
             try:
                 write_state(state, sha, "office: deliverable " + args.role + " — " + args.task[:60])
