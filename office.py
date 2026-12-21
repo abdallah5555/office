@@ -8,6 +8,7 @@ Any agent reports what it is doing with one command. No other setup needed.
   python3 office.py done builder --detail "الصفحة اتنشرت"
   python3 office.py wait builder "مستني موافقة عبدالله على التصميم"
   python3 office.py note monitor "الموقع رجع 200"
+  python3 office.py deliverable builder "تسريع أول تحميل" --link https://github.com/.../commit/abc
   python3 office.py idle builder
   python3 office.py show
 
@@ -31,7 +32,16 @@ PATH = "state.json"
 API = "https://api.github.com"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/{PATH}"
 
-ROLES = ["builder", "content", "monitor", "researcher", "analyst", "teacher"]
+ROLES = ["builder", "content", "monitor", "researcher", "analyst", "teacher",
+         "coordinator", "archivist", "auditor", "checker", "rival", "dev", "gapwatch"]
+
+# which department each role belongs to (kept in step with state.json departments)
+DEPT_OF = {
+    "builder": "zewoo", "content": "zewoo", "auditor": "zewoo", "checker": "zewoo", "rival": "zewoo",
+    "coordinator": "main", "teacher": "main", "researcher": "main", "monitor": "main",
+    "archivist": "main", "analyst": "main",
+    "dev": "company-dev", "gapwatch": "company-dev",
+}
 MAX_EVENTS = 400
 
 
@@ -97,13 +107,14 @@ def now_iso():
 
 def main():
     ap = argparse.ArgumentParser(description="update the company office state")
-    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "show"])
+    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "deliverable", "show"])
     ap.add_argument("role", nargs="?", help="role id: " + ", ".join(ROLES))
     ap.add_argument("task", nargs="?", help="what is being worked on (for start)")
     ap.add_argument("--progress", type=int, default=None)
     ap.add_argument("--eta", type=int, default=None, help="minutes left")
     ap.add_argument("--detail", default=None)
     ap.add_argument("--task-text", default=None, help="override the task text")
+    ap.add_argument("--link", default=None, help="proof link for a deliverable (commit, file, page)")
     args = ap.parse_args()
 
     state, sha = read_state()
@@ -116,6 +127,33 @@ def main():
         sys.exit("missing role")
     if args.role not in ROLES:
         sys.exit(f"unknown role '{args.role}'. use one of: {', '.join(ROLES)}")
+
+    if args.action == "deliverable":
+        if not args.task:
+            sys.exit("deliverable needs a title")
+        if not args.link:
+            sys.exit("deliverable needs --link so the page can point at the proof")
+        at = now_iso()
+        for attempt in range(4):
+            deliv = state.setdefault("deliverables", [])
+            deliv.append({
+                "dept": DEPT_OF.get(args.role, ""),
+                "by": args.role,
+                "title": args.task,
+                "at": at,
+                "link": args.link,
+            })
+            state["updated_at"] = at
+            try:
+                write_state(state, sha, "office: deliverable " + args.role + " — " + args.task[:60])
+                print("deliverable recorded: " + args.role + " — " + args.task)
+                return
+            except urllib.error.HTTPError as e:
+                if e.code in (409, 422) and attempt < 3:
+                    time.sleep(1.2 * (attempt + 1))
+                    state, sha = read_state()
+                    continue
+                raise
 
     roles = state.setdefault("roles", {})
     events = state.setdefault("events", [])
