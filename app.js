@@ -1454,7 +1454,7 @@
       if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
         returningRoles = (prevMeeting.roles || []).slice();
       }
-      const sig = JSON.stringify({ r: data.roles || {}, m: nextMeeting, e: (data.events || []).length });
+      const sig = JSON.stringify({ r: data.roles || {}, m: nextMeeting, e: (data.events || []).length, i: ISSUE_OUTS.length, d: (currentState.deliverables || []).length });
       if (sig !== lastSig) { lastSig = sig; renderAll(); }
       else { renderHeader(); }
     } catch (err) {
