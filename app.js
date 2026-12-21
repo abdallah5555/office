@@ -673,11 +673,18 @@
     const cards = deps.map(dep => {
       const mine = deliv.filter(x => x && x.dept === dep.id && x.title)
         .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 3);
-      let rows = mine.map(x => `<li><span class="o-what">${esc(x.title)}</span><span class="o-when">${esc(fmtWhen(x.at))}</span></li>`).join("");
+      let rows = mine.map(x => {
+        const t = x.link
+          ? `<a class="o-what" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`
+          : `<span class="o-what">${esc(x.title)}</span>`;
+        return `<li>${t}<span class="o-when">${esc(fmtWhen(x.at))}</span></li>`;
+      }).join("");
       let fromLog = false;
       if (!rows) {
         const ids = deptMembers(dep).map(r => r.id);
-        const last = events.filter(e => ids.includes(e.role) && (e.detail || e.task))
+        const mineAll = events.filter(e => ids.includes(e.role) && (e.detail || e.task));
+        const doneOnly = mineAll.filter(e => e.kind === "done");
+        const last = (doneOnly.length ? doneOnly : mineAll)
           .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 2);
         rows = last.map(e => `<li><span class="o-what">${esc(e.detail || e.task)}</span><span class="o-when">${esc(fmtWhen(e.at))}</span></li>`).join("");
         fromLog = !!rows;

@@ -493,7 +493,7 @@ body{
 .o-card{padding:11px 13px}
 .o-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .o-list li{display:flex;flex-direction:column;gap:2px;border-inline-start:3px solid #e2cbb0;padding-inline-start:8px}
-.o-what{font-size:11px;font-weight:800;color:#12213a;line-height:1.5}
+.o-what{font-size:11px;font-weight:800;color:#12213a;line-height:1.75;display:block;text-decoration:none;overflow:visible}
 .o-when{font-size:9px;font-weight:700;color:#8a8272}
 .o-none{font-size:10.5px;font-weight:700;color:#8a8272;margin-top:6px}
 .o-src{font-size:8.5px;font-weight:700;color:#9a927f;margin-top:6px}
