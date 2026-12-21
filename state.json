@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:30:44Z",
+ "updated_at": "2026-12-21T05:30:46Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -52,10 +52,10 @@
    "status": "working",
    "eta_minutes": 1,
    "progress": 100,
-   "updated_at": "2026-12-21T05:27:24Z",
+   "updated_at": "2026-12-21T05:30:46Z",
    "task": "فحص التعارضات",
    "started_at": "2026-12-21T04:47:35Z",
-   "growth": "بيقلل تعارض الشغل بين المشاريع"
+   "growth": "بيقلل الوقت الضايع بين المشاريع"
   },
   "archivist": {
    "status": "idle",
