@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T16:40:08Z",
+  "updated_at": "2026-12-21T16:41:48Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -794,6 +794,87 @@
       "at": "2026-12-21T11:01:21Z",
       "link": "https://files.instinct.com/9ik7himpa3vl",
       "access": "login"
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "dev-post-pipeline-v1",
+      "at": "2026-12-21T18:41:01+02:00",
+      "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 14
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "تشغيل check_delivery.py على كل مخرجات النهاردة",
+      "at": "2026-12-21T18:40:00+02:00",
+      "link": "https://files.instinct.com/lwzh96hyengu",
+      "access": "login",
+      "issue": 13
+    },
+    {
+      "dept": "main",
+      "by": "teacher",
+      "title": "القواعد اللي بتتكسر مرتين يبقى ليها فحص ميكانيكي",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/ddq96ph27b6c",
+      "access": "login",
+      "issue": 12
+    },
+    {
+      "dept": "main",
+      "by": "weeklypost",
+      "title": "بوست الأسبوع لزيو",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view",
+      "access": "open",
+      "issue": 11
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "Make a one-page checklist for organizing and checking the approved posts",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/8q0ztztuo7sb",
+      "access": "login",
+      "issue": 9
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "قياس حدود الخدمات المجانية كل يوم وتنبيه قبل السقف",
+      "at": "2026-12-21T18:40:00+02:00",
+      "link": "https://files.instinct.com/3e5b4lla8gc5",
+      "access": "login",
+      "issue": 7
+    },
+    {
+      "dept": "main",
+      "by": "gapwatch",
+      "title": "المحتوى من غير جدولة — تسجيل وتبليغ",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/b3cf4nt0j989",
+      "access": "login",
+      "issue": 5
+    },
+    {
+      "dept": "main",
+      "by": "dev",
+      "title": "رسالة واحدة كاملة لكل وكيل بدل تعليمات مقطّعة",
+      "at": "2026-12-21T18:38:00+02:00",
+      "link": "https://files.instinct.com/1kgf9mxs65ga",
+      "access": "login",
+      "issue": 2
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "منافس واحد بالتفصيل كل يوم",
+      "at": "2026-12-21T15:51:00+02:00",
+      "link": "https://files.instinct.com/p2pwprhxuhkx",
+      "access": "login",
+      "issue": 1
     }
   ]
 }
