@@ -300,6 +300,45 @@
     return { x: ((p.x + 9.5) / 19) * 100, y: ((p.y - VB_Y) / 14) * 100 };
   }
 
+  /* keeps every name tag readable: nudges a tag up or sideways until it stops touching another one */
+  function layoutPills(host) {
+    const pills = [...host.querySelectorAll(".pill")];
+    if (!pills.length) return;
+    const W = host.clientWidth, H = host.clientHeight;
+    const GAP = 4;
+    const placed = [];
+    const hits = (b) => placed.some(p =>
+      b.x < p.x + p.w + GAP && b.x + b.w + GAP > p.x &&
+      b.y < p.y + p.h + GAP && b.y + b.h + GAP > p.y);
+    for (const el of pills) {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const ax = el.offsetLeft, ay = el.offsetTop;
+      const cands = [];
+      for (let row = 0; row < 5; row++) {
+        for (const sx of [0, -0.62, 0.62, -1.15, 1.15]) {
+          const dy = -row * (h + GAP);
+          cands.push([sx * w, dy, Math.abs(dy) * 1.4 + Math.abs(sx * w)]);
+        }
+      }
+      cands.sort((p, q) => p[2] - q[2]);
+      let box = null;
+      for (const [dx, dy] of cands) {
+        const x = Math.max(2, Math.min(ax + dx - w / 2, W - w - 2));
+        const y = Math.max(2, Math.min(ay + dy - h, H - h - 2));
+        const b = { x, y, w, h };
+        if (!hits(b)) { box = b; break; }
+      }
+      if (!box) {
+        const x = Math.max(2, Math.min(ax - w / 2, W - w - 2));
+        const y = Math.max(2, Math.min(ay - h, H - h - 2));
+        box = { x, y, w, h };
+      }
+      placed.push(box);
+      el.style.left = (box.x + w / 2) + "px";
+      el.style.top = (box.y + h) + "px";
+    }
+  }
+
   function renderBubbles() {
     const host = document.getElementById("bubbles");
     if (focusId) { host.innerHTML = ""; return; }
@@ -318,6 +357,7 @@
       </button>`;
     }
     host.innerHTML = html;
+    layoutPills(host);
     host.querySelectorAll(".pill").forEach(el => el.addEventListener("click", e => {
       e.stopPropagation();
       setFocus(el.dataset.role);
