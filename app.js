@@ -281,7 +281,7 @@
       const st = (currentState.roles || {})[r.id] || {};
       if (status === "coming") continue;
       const [dx, dy] = r.desk;
-      const a = pct(pt(dx + 1.0, dy + 0.75, 2.05));
+      const a = pct(pt(dx + 1.0, dy + 0.75, 2.75));
       const secs = leftSeconds(st);
       const left = status === "working" ? fmtLeft(secs) : status === "waiting" ? "مستني" : "";
       html += `<button class="pill ${status}" data-role="${r.id}" style="left:${a.x.toFixed(2)}%;top:${a.y.toFixed(2)}%">
