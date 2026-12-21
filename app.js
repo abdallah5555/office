@@ -10,10 +10,10 @@
     { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false, dept: "main" },
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
-    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [8.4, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
-    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [1.4, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" },
-    { id: "auditor",    name: "مدقّق القرارات", title: "بيراجع القرارات قبل البناء", emoji: "🔍", desk: [3.8, 6.7], shirt: "#4a6b8a", skin: "#d9a074", live: true, dept: "main" },
-    { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", desk: [6.2, 6.7], shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "main" }
+    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
+    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" },
+    { id: "auditor",    name: "مدقّق القرارات", title: "بيراجع القرارات قبل البناء", emoji: "🔍", desk: [3.8, 6.7], shirt: "#4a6b8a", skin: "#d9a074", live: true, dept: "zewoo", scene: false },
+    { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", desk: [6.2, 6.7], shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "zewoo", scene: false }
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
@@ -22,7 +22,7 @@
 
   /* ---------------- geometry ---------------- */
   const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
-  const W = 10.4, D = 9.2, WALL = 3.2;
+  const W = 10, D = 9.2, WALL = 3.2;
   const SCENE_W = 760, SCENE_H = 560, UNIT = SCENE_W / 19, VB_Y = -4;
 
   const pt = (x, y, z = 0) => ({ x: (x - y) * C, y: (x + y) * S - z });
@@ -137,7 +137,7 @@
     parts.push(box(8.95, 0.2, 0.8, 0.4, 0.12, { top: "#d79a68", right: "#b0713f", left: "#8d5730" }));
 
     // desks + people, sorted by depth
-    const items = ROLES.map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
+    const items = ROLES.filter(r => r.scene !== false).map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
     items.sort((a, b) => a.depth - b.depth);
     const stateMap = currentState.roles || {};
     for (const it of items) {
@@ -307,7 +307,7 @@
     for (const r of ROLES) {
       const status = roleStatus(r.id);
       const st = (currentState.roles || {})[r.id] || {};
-      if (status === "coming") continue;
+      if (status === "coming" || r.scene === false) continue;
       const [dx, dy] = r.desk;
       const [bx, by, bz] = r.bub || [1.0, 0.75, 2.75];
       const a = pct(pt(dx + bx, dy + by, bz));
