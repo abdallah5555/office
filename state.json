@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:50:06Z",
+ "updated_at": "2026-12-21T04:52:32Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -12,12 +12,13 @@
    "updated_at": "2026-12-21T04:47:29Z"
   },
   "content": {
-   "status": "working",
+   "status": "idle",
    "task": "خطة الشهر الأول وتسليم الطابور",
-   "progress": 0,
-   "eta_minutes": 30,
-   "updated_at": "2026-12-21T04:47:31Z",
-   "started_at": "2026-12-21T04:47:31Z"
+   "progress": 100,
+   "eta_minutes": null,
+   "updated_at": "2026-12-21T04:52:32Z",
+   "started_at": null,
+   "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر"
   },
   "monitor": {
    "status": "idle",
@@ -250,6 +251,15 @@
    "task": "توزيع مهام النهاردة",
    "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
    "at": "2026-12-21T04:47:38Z"
+  },
+  {
+   "role": "content",
+   "kind": "done",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
+   "progress": 100,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:32Z"
   }
  ],
  "meeting": null
