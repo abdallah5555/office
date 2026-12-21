@@ -400,6 +400,8 @@
   }
 
   function needsProof(o) {
+    const st = o.status || "idle";
+    if (st !== "working" && st !== "waiting") return false;
     const hasNum = (o.progress !== null && o.progress !== undefined) || (o.eta_minutes !== null && o.eta_minutes !== undefined);
     return hasNum && !o.evidence;
   }
