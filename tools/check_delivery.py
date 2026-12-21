@@ -9,7 +9,8 @@
     python3 check_delivery.py FILE [FILE ...] [--ledger PATH] [--force]
 
 - بيطبع PASS أو FAIL مع السبب، وبيرجع كود ٠ لو عدّى و١ لو فشل.
-- الملف اللي بيعدّي بيتسجل في الليدجر (افتراضيًا: check_delivery_ledger.jsonl جنب السكربت).
+- الفحص بيقرا الليدجر بس ومش بيكتب فيه. لما تبعت الملف فعلًا، شغّله بـ--record
+  عشان يتسجل، وأي مرة تانية بنفس البايتات تتفشل (افتراضيًا: check_delivery_ledger.jsonl جنب السكربت).
 - الفحص ده مش بديل عن عينك: النقطة الرابعة (اللقطة بتوري اللي بتدّعي عليه)
   والبُعد الرابع (الشكل على الموبايل) لسه بالعين.
 """
@@ -53,6 +54,30 @@ WARN_RULES = [
     (DOUBLE_SPACE, "مسافة زيادة جوه سطر"),
     (LONE_BULLET, "نقطة فاضية لوحدها في سطر"),
 ]
+
+
+
+# كلمات بتقول إن السطر بيحكي عن الغلطة نفسها، مش بيعملها
+EXEMPT_WORDS = ("غلط", "غلطة", "اتصلح", "اتصحح", "تصحيح", "خطأ", "مش صح", "مثال", "الصح")
+
+BRAND_AND_DASH = {"اسم البراند مكتوب غلط: «زيو دليفي» ناقصة الراء",
+                  "نص مكسور: شرطة ملزوقة بين كلمتين عربيتين"}
+
+
+def scan_lines(text):
+    """بترجع قائمة المشاكل. السطر اللي بيشرح الغلطة بيتخطى في فحص البراند والشرطة."""
+    found = []
+    for line in text.splitlines():
+        explained = any(w in line for w in EXEMPT_WORDS) or line.strip().startswith(">")
+        clean = strip_examples(line)
+        for rx, why in FAIL_RULES:
+            m = rx.search(clean)
+            if not m:
+                continue
+            if why in BRAND_AND_DASH and explained:
+                continue
+            found.append(f"{why} — «{m.group(0).strip()}»")
+    return found
 
 
 def sha256(path):
@@ -103,8 +128,9 @@ def main():
         os.path.dirname(os.path.abspath(__file__)), "check_delivery_ledger.jsonl"))
     ap.add_argument("--force", action="store_true",
                     help="عدّي حتى لو الملف اتبعت قبل كده (لازم تقول السبب للرئيس)")
-    ap.add_argument("--no-record", action="store_true",
-                    help="ماتسجلش الملف في الليدجر (للفحص بس)")
+    ap.add_argument("--record", action="store_true",
+                    help="سجّل الملف في الليدجر: يعني ده التسليم الفعلي مش فحص")
+    ap.add_argument("--no-record", action="store_true", help="متسجلش (ده الافتراضي)")
     args = ap.parse_args()
 
     ledger = load_ledger(args.ledger)
@@ -130,11 +156,8 @@ def main():
 
         text = read_text(path)
         if text is not None:
-            text = strip_examples(text)
-            for rx, why in FAIL_RULES:
-                m = rx.search(text)
-                if m:
-                    problems.append(f"{why} — «{m.group(0).strip()}»")
+            for why in scan_lines(text):
+                problems.append(why)
             for rx, why in WARN_RULES:
                 if rx.search(text):
                     warnings.append(why)
@@ -151,7 +174,7 @@ def main():
         for w in warnings:
             print(f"      ! {w}")
 
-        if not problems and not args.no_record:
+        if not problems and args.record:
             with open(args.ledger, "a", encoding="utf-8") as f:
                 f.write(json.dumps({
                     "sha256": digest,
