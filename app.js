@@ -10,7 +10,8 @@
     { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true  },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false },
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6] },
-    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true }
+    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true },
+    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true }
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
