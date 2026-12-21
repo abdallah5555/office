@@ -706,6 +706,7 @@
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
         meeting: data.meeting || null,
+        projects: Array.isArray(data.projects) ? data.projects : [],
         updated_at: data.updated_at || null
       };
       writeCache(currentState);
