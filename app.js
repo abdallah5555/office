@@ -682,7 +682,7 @@
         hideBar();
       } else {
         setLive("قديم", "is-stale");
-        showBar("البيانات ممكن تكون متأخرة — بقرا من نسخة احتياطية. آخر تحديث: " + relAr(lastGoodAt));
+        showBar("البيانات ممكن تكون متأخرة — بقرا من نسخة قديمة. آخر تحديث: " + relAr(lastGoodAt));
       }
       const nextMeeting = data.meeting || null;
       if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
@@ -692,7 +692,7 @@
       if (sig !== lastSig) { lastSig = sig; renderAll(); }
       else { renderHeader(); }
     } catch (err) {
-      if (lastGood) {
+      if (lastGood || lastGoodAt) {
         setLive("مش متاح", "is-error");
         showBar("مش قادر أجيب الحالة دلوقتي — اللي قدامك آخر نسخة محفوظة (" + relAr(lastGoodAt) + ")");
       } else {
