@@ -234,9 +234,13 @@
     return items;
   }
 
-  function etaText(min) {
+  function etaText(min, sinceIso) {
     if (min == null) return "";
-    if (min <= 0) return "الآن";
+    if (sinceIso) {
+      const since = new Date(sinceIso).getTime();
+      if (since) min = Math.round(min - (Date.now() - since) / 60000);
+    }
+    if (min <= 0) return "قرب يخلص";
     if (min < 60) return "باقي ~" + min + "د";
     const h = Math.floor(min / 60), m = min % 60;
     return "باقي ~" + h + "س" + (m ? " " + m + "د" : "");
@@ -265,7 +269,7 @@
         <div class="b-top"><span class="b-dot"></span><span class="b-role">${esc(role.name)}</span></div>
         <div class="b-task">${esc(task)}</div>
         <div class="b-bar"><i style="width:${prog}%"></i></div>
-        <div class="b-foot"><span>${status === "waiting" ? "مستني" : prog + "%"}</span><span class="b-eta">${esc(etaText(st.eta_minutes))}</span></div>
+        <div class="b-foot"><span>${status === "waiting" ? "مستني" : prog + "%"}</span><span class="b-eta">${esc(etaText(st.eta_minutes, st.updated_at))}</span></div>
       </div>`;
     }
     for (const it of mini) {
@@ -387,7 +391,7 @@
         ${st.detail && status === "working" ? `<div class="sh-detail">${esc(st.detail)}</div>` : ""}
         ${status === "working" || status === "waiting" ? `
           <div class="sh-progress ${status === "waiting" ? "is-waiting" : ""}"><i style="width:${prog}%"></i></div>
-          <div class="sh-meta"><span>${prog}%</span><span>${esc(etaText(st.eta_minutes))}</span></div>` : ""}
+          <div class="sh-meta"><span>${prog}%</span><span>${esc(etaText(st.eta_minutes, st.updated_at))}</span></div>` : ""}
       </div>
       <div class="sh-stats">
         <div class="stat"><b>${startedToday}</b><span>مهام بدأت النهاردة</span></div>
