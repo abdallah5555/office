@@ -250,24 +250,7 @@
    "task": "توزيع مهام النهاردة",
    "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
    "at": "2026-12-21T04:47:38Z"
-  },
-  {
-   "role": "meeting",
-   "kind": "meeting",
-   "task": "توزيع مهام النهاردة",
-   "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
-   "at": "2026-12-21T04:50:06Z"
   }
  ],
- "meeting": {
-  "topic": "توزيع مهام النهاردة",
-  "roles": [
-   "builder",
-   "content",
-   "researcher",
-   "teacher",
-   "coordinator"
-  ],
-  "started_at": "2026-12-21T04:50:06Z"
- }
+ "meeting": null
 }
