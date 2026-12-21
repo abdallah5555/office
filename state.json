@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:43:16Z",
+ "updated_at": "2026-12-21T03:44:39Z",
  "roles": {
   "builder": {
    "status": "working",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "المرحلة ١: جدول الحالات + أول نسخة من المكتب",
-   "progress": 65,
-   "eta_minutes": 25,
+   "detail": "الصفحة اتنشرت على جيت هوب، بختبرها من الموبايل",
+   "progress": 80,
+   "eta_minutes": 12,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:43:16Z"
+   "updated_at": "2026-12-21T03:44:39Z"
   },
   "content": {
    "status": "idle",
@@ -60,6 +60,15 @@
    "progress": 65,
    "eta_minutes": 25,
    "at": "2026-12-21T03:43:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "الصفحة اتنشرت على جيت هوب، بختبرها من الموبايل",
+   "progress": 80,
+   "eta_minutes": 12,
+   "at": "2026-12-21T03:44:39Z"
   }
  ]
 }
