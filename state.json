@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T19:53:24Z",
+  "updated_at": "2026-12-21T20:03:23Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -988,6 +988,24 @@
       "link": "https://files.instinct.com/1pjie9b5gknd",
       "access": "login",
       "issue": 25
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "خط أساس لحمولة الشاشات (٦ شاشات)",
+      "at": "2026-12-21T20:22:00+02:00",
+      "link": "https://files.instinct.com/cgl15qe93tzn",
+      "access": "login",
+      "issue": 24
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "خط إنتاج بوست الأسبوع: render.py + check_post.py",
+      "at": "2026-12-21T18:41:01+02:00",
+      "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view",
+      "access": "open",
+      "issue": 14
     }
   ]
 }
