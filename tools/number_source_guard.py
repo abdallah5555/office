@@ -21,9 +21,7 @@ import argparse
 import re
 import sys
 
-# الملفات اللي بتتفحص: نثر بس. الماركب (.html) والداتا (.json) مش نثر —
-# أرقامها أرقام كود وداتا، والفحص عليها بيطلع عيوب وهمية (charset=utf-8، viewBox، ?v=91).
-TEXT_EXT = {".md", ".txt", ".csv", ".yml", ".yaml"}
+TEXT_EXT = {".md", ".txt"}  # ملفات الداتا و.html خارج النطاق: أرقامها بيانات مش كلام
 
 # علامات إن الرقم له سند في نفس السطر أو اللي بعده
 SOURCE_MARKERS = (
@@ -36,7 +34,8 @@ SOURCE_MARKERS = (
 EXEMPT_PATTERNS = [
     re.compile(r"https?://\S+"),
     re.compile(r"\b\d{4}-\d{2}-\d{2}(T[\d:+.Z-]+)?\b"),          # ISO date/time
-    re.compile(r"\b\d{1,2}:\d{2}(:\d{2})?\b"),                    # ساعة
+    re.compile(r"\d{1,2}:\d{2}(:\d{2})?"),                       # ساعة، من غير حدود كلمة
+    re.compile(r"\d{1,2}\s*(الصبح|بالليل|مساءً|مساء|العصر|الفجر|الظهر|ظهرًا|صباحًا|صباحا|بعد الظهر)"),
     re.compile(r"\bv?\d+\.\d+(\.\d+)+\b"),                        # إصدار
     re.compile(r"\b[0-9a-f]{7,40}\b"),                            # commit sha
     re.compile(r"\+\d{10,15}\b"),                                 # تليفون
