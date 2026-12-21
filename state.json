@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:01:07Z",
+ "updated_at": "2026-12-21T04:01:13Z",
  "roles": {
   "builder": {
-   "status": "waiting",
-   "task": "بناء مكتب الشركة الافتراضي",
+   "status": "working",
+   "task": "الاختبار الشامل — تغطية الأدوار السبعة",
    "detail": "النسخة الحالية على abdallah5555.github.io/office",
-   "progress": 70,
-   "eta_minutes": 8,
-   "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:55:07Z"
+   "progress": 0,
+   "eta_minutes": 45,
+   "started_at": "2026-12-21T04:01:13Z",
+   "updated_at": "2026-12-21T04:01:13Z"
   },
   "content": {
    "status": "idle",
@@ -87,6 +87,15 @@
    "progress": 0,
    "eta_minutes": null,
    "at": "2026-12-21T04:01:07Z"
+  },
+  {
+   "role": "builder",
+   "kind": "start",
+   "task": "الاختبار الشامل — تغطية الأدوار السبعة",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 45,
+   "at": "2026-12-21T04:01:13Z"
   }
  ]
 }
