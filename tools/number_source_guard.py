@@ -21,7 +21,9 @@ import argparse
 import re
 import sys
 
-TEXT_EXT = {".md", ".txt", ".json", ".csv", ".yml", ".yaml", ".html"}
+# الملفات اللي بتتفحص: نثر بس. الماركب (.html) والداتا (.json) مش نثر —
+# أرقامها أرقام كود وداتا، والفحص عليها بيطلع عيوب وهمية (charset=utf-8، viewBox، ?v=91).
+TEXT_EXT = {".md", ".txt", ".csv", ".yml", ".yaml"}
 
 # علامات إن الرقم له سند في نفس السطر أو اللي بعده
 SOURCE_MARKERS = (

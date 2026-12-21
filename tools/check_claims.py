@@ -14,7 +14,9 @@ import argparse
 import re
 import sys
 
-TEXT_EXT = {".md", ".txt", ".json", ".html", ".js", ".ts", ".tsx", ".jsx", ".csv", ".srt", ".vtt"}
+# .json خارج النطاق: ملفات داتا (issues.json/backlog.json) بتعيد كلام الوكلاء نفسه،
+# فادعاء جوه عنوان issue مش ادعاء في كلام للسوق.
+TEXT_EXT = {".md", ".txt", ".html", ".js", ".ts", ".tsx", ".jsx", ".csv", ".srt", ".vtt"}
 
 CLAIMS = [
     (re.compile(r"أول\s+(تطبيق|واحد|شركة|منصة|حد|موقع)"), "ادعاء «أول»"),
