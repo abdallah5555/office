@@ -363,8 +363,8 @@
       counts[roleStatus(r.id)]++;
     }
     const bits = [];
-    if (counts.working) bits.push(counts.working + " شغالين");
-    if (counts.waiting) bits.push(counts.waiting + " مستني حد");
+    if (counts.working) bits.push(counts.working === 1 ? "1 شغال" : counts.working + " شغالين");
+    if (counts.waiting) bits.push(counts.waiting === 1 ? "1 مستني حد" : counts.waiting + " مستنيين حد");
     if (counts.idle) bits.push(counts.idle + " فاضي");
     document.getElementById("summary").textContent = bits.join(" · ") || "مفيش بيانات";
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
