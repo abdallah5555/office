@@ -157,7 +157,7 @@ body{
 /* ---------- team list ---------- */
 .team{display:grid;gap:8px;margin:12px 0 4px}
 .card{
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   background:#fff;border:1px solid var(--line);border-radius:14px;
   padding:10px 12px;box-shadow:0 2px 8px rgba(18,33,58,.05);
   cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
@@ -167,7 +167,7 @@ body{
   width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
   font-size:16px;background:var(--paper-2);
 }
-.card .c-main{flex:1;min-width:0}
+.card .c-main{flex:1 1 150px;min-width:0}
 .card .c-name{font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
 .card .c-task{
   font-size:11.5px;color:#5b6b83;font-weight:600;margin-top:1px;
