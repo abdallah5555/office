@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:57:02Z",
+ "updated_at": "2026-12-21T03:57:27Z",
  "roles": {
   "builder": {
    "status": "waiting",
@@ -9,7 +9,7 @@
    "progress": 70,
    "eta_minutes": 8,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:57:02Z"
+   "updated_at": "2026-12-21T03:55:07Z"
   },
   "content": {
    "status": "idle",
@@ -80,13 +80,21 @@
    "at": "2026-12-21T03:55:07Z"
   },
   {
-   "role": "builder",
-   "kind": "wait",
-   "task": "المرحلة ١+٢ متسلّمة ومتصلحة — المرحلة ٣ (المشي وغرفة الاجتماعات) في الجولة الجاية",
-   "detail": "النسخة الحالية على abdallah5555.github.io/office",
-   "progress": 70,
-   "eta_minutes": 8,
-   "at": "2026-12-21T03:57:02Z"
+   "role": "meeting",
+   "kind": "note",
+   "task": "اجتماع",
+   "detail": "اجتماع مع: builder, content, monitor, researcher",
+   "at": "2026-12-21T03:57:27Z"
   }
- ]
+ ],
+ "meeting": {
+  "topic": "اجتماع",
+  "roles": [
+   "builder",
+   "content",
+   "monitor",
+   "researcher"
+  ],
+  "started_at": "2026-12-21T03:57:27Z"
+ }
 }
