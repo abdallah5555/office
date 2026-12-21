@@ -35,6 +35,11 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--state", default=None, help="مسار state.json لفحص صفحة المكتب")
     ap.add_argument("--ledger", default=None, help="ليدجر check_delivery")
+    ap.add_argument("--issue-title", default=None, help="عنوان الـissue اللي هيتفتح")
+    ap.add_argument("--issue-body", default=None, help="ملف جسم الـissue")
+    ap.add_argument("--url", default=None, help="لينك الصفحة لفحص النص المقطوع")
+    ap.add_argument("--number-context", type=int, default=1,
+                    help="عدد السطور اللي بعد الرقم اللي بيتدور فيها على سنده")
     args = ap.parse_args()
 
     failures = []
@@ -47,12 +52,42 @@ def main():
             failures.append("التسليم (check_delivery)")
         if run("check_claims.py", list(args.files)) != 0:
             failures.append("ادعاءات السوق (check_claims)")
+        number_args = list(args.files) + ["--context", str(args.number_context)]
+        if run("number_source_guard.py", number_args) != 0:
+            failures.append("أرقام من غير سند (number_source_guard)")
     else:
         print("مفيش ملفات للتسليم، اتخطى فحص الملفات.")
 
     if args.state:
         if run("check_state.py", [args.state]) != 0:
             failures.append("صفحة المكتب (check_state)")
+
+    if args.url:
+        scanner = None
+        for name in ("visual_check.mjs", "visual-check.mjs", "visual_check.py"):
+            cand = os.path.join(HERE, name)
+            if os.path.exists(cand):
+                scanner = cand
+                break
+        print("\n--- الفحص البصري ---")
+        if scanner is None:
+            print("تحذير: الفحص البصري مش متاح — مفيش سكربت جنب check_all. "
+                  "النص المقطوع على 320 و390 مش بيتفحص لحد ما يتحط.")
+        else:
+            cmd = ([sys.executable, scanner] if scanner.endswith(".py") else ["node", scanner])
+            res = subprocess.run(cmd + ["--url", args.url, "--widths", "320,390"],
+                                 text=True, capture_output=True)
+            print((res.stdout or "").strip())
+            if res.returncode != 0:
+                failures.append("النص المقطوع (الفحص البصري)")
+
+    if args.issue_title or args.issue_body:
+        if not (args.issue_title and args.issue_body):
+            print("\n--- check_issue.py ---")
+            print("FAIL  لازم --issue-title و--issue-body مع بعض")
+            failures.append("صيغة الـissue (check_issue)")
+        elif run("check_issue.py", ["--title", args.issue_title, "--body-file", args.issue_body]) != 0:
+            failures.append("صيغة الـissue (check_issue)")
 
     print("\n" + "=" * 40)
     if failures:
