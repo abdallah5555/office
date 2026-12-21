@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T18:19:04Z",
+  "updated_at": "2026-12-21T18:19:07Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -875,6 +875,69 @@
       "link": "https://files.instinct.com/p2pwprhxuhkx",
       "access": "login",
       "issue": 1
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "competitor-khda-w-hat",
+      "at": "2026-12-21T18:12:00+02:00",
+      "link": "https://files.instinct.com/6xfeu4g7p4z8",
+      "access": "login",
+      "issue": 23
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "static-rules-scanner",
+      "at": "2026-12-21T20:11:00+02:00",
+      "link": "https://files.instinct.com/du4u4nq3top1",
+      "access": "login",
+      "issue": 22
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-split-messages-diagnosis",
+      "at": "2026-12-21T20:09:00+02:00",
+      "link": "https://files.instinct.com/jxvampa5bqzj",
+      "access": "login",
+      "issue": 21
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-exec-check-2000",
+      "at": "2026-12-21T20:06:00+02:00",
+      "link": "https://files.instinct.com/d38paklr4ct6",
+      "access": "login",
+      "issue": 20
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "dev-post-pipeline-v2",
+      "at": "2026-12-21T20:04:44+02:00",
+      "link": "https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 19
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "إعادة تشغيل ١٣ خطوة e2e للحجز والتحويل",
+      "at": "2026-12-21T18:46:00+02:00",
+      "link": "https://files.instinct.com/s5dj012qk0ne",
+      "access": "login",
+      "issue": 17
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "كل كلمة «مجاني» في أي مستند ليها مصدر من صفحة الخدمة",
+      "at": "2026-12-21T18:42:00+02:00",
+      "link": "https://files.instinct.com/0gk5njtm5d6s",
+      "access": "login",
+      "issue": 15
     }
   ]
 }
