@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:52:37Z",
+ "updated_at": "2026-12-21T04:52:39Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -45,9 +45,9 @@
   },
   "coordinator": {
    "status": "working",
-   "eta_minutes": 5,
-   "progress": 0,
-   "updated_at": "2026-12-21T04:47:35Z",
+   "eta_minutes": 1,
+   "progress": 100,
+   "updated_at": "2026-12-21T04:52:39Z",
    "task": "فحص التعارضات",
    "started_at": "2026-12-21T04:47:35Z"
   }
@@ -296,6 +296,15 @@
    "progress": 0,
    "eta_minutes": null,
    "at": "2026-12-21T04:52:37Z"
+  },
+  {
+   "role": "coordinator",
+   "kind": "progress",
+   "task": "فحص التعارضات",
+   "detail": null,
+   "progress": 100,
+   "eta_minutes": 1,
+   "at": "2026-12-21T04:52:39Z"
   }
  ],
  "meeting": null
