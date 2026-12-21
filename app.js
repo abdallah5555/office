@@ -229,6 +229,7 @@
   let lastGood = 0;
   let lastGoodAt = null;
   let NOW = Date.now();
+  let DATA_FRESH = false;   // true only when the API answered just now
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
@@ -539,6 +540,13 @@
   }
 
   function renderHeader() {
+    if (dataUnknown()) {
+      document.getElementById("summary").textContent = currentState.updated_at
+        ? "البيانات مش محدّثة — آخر تحديث " + whenAr(currentState.updated_at)
+        : "البيانات مش محدّثة";
+      document.title = "مكتب الشركة";
+      return;
+    }
     const deps = (currentState.departments || []).filter(d => d && d.name);
     const groups = new Map();
     for (const d of deps) {
@@ -585,6 +593,8 @@
     return `من ${AR(hours)} ساعات`;
   }
 
+  function dataUnknown() { return !DATA_FRESH; }
+
   function stateFromTime(t) {
     const mins = Math.max(0, Math.round((NOW - t) / 60000));
     if (mins < 60) return { tone: "working", label: "شغال", phrase: mins < 2 ? "دلوقتي" : `من ${AR(mins)} دقيقة`, hours: 0, lastAt: t };
@@ -597,6 +607,12 @@
     const t = deptLastAt(dep);
     if (!t) return { tone: "none", label: "مفيش إنتاج متسجل لسه", phrase: "", lastAt: null };
     return stateFromTime(t);
+  }
+
+  function roleOuts(id) {
+    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    return deliv.filter(x => x && x.by === id && x.at)
+      .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0));
   }
 
   /* a person's record: only what is produced under that person's name */
@@ -679,7 +695,7 @@
       return;
     }
     host.innerHTML = list.map(d => {
-      const ds = deptState(d);
+      const ds = dataUnknown() ? { tone: "none", label: "مش معروف", phrase: "" } : deptState(d);
       const st = ds.tone === "working" ? "working" : ds.tone === "recent" ? "waiting" : ds.tone === "stale" ? "unknown" : "idle";
       const fresh = ds.tone === "working";
       const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
@@ -715,13 +731,17 @@
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
       const st = (currentState.roles || {})[r.id] || {};
-      const own = roleOwn(r.id);
+      const outs = roleOuts(r.id);
+      const count = dataUnknown() ? "مش معروف"
+        : outs.length === 0 ? "مخارج باسمه: ٠"
+        : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-role">${esc(ROLE_DOES[r.id] || r.title)}</div>
-          ${own ? `<div class="c-task">آخر إنتاج باسمه: ${esc(own.title)} · ${esc(whenAr(own.at))}</div>` : ""}
+          <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
+          ${outs.length ? `<div class="c-task">آخر إنتاج باسمه: ${esc(outs[0].title)} · ${esc(whenAr(outs[0].at))}</div>` : ""}
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
       </div>`;
@@ -778,10 +798,11 @@
       const mine = deliv.filter(x => x && x.dept === dep.id && x.title)
         .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 3);
       let rows = mine.map(x => {
+        const who = x.by && ROLE_BY_ID[x.by] ? ROLE_BY_ID[x.by].name : "منتج مش مسجل";
         const t = x.link
           ? `<a class="o-what" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`
           : `<span class="o-what">${esc(x.title)}</span>`;
-        return `<li>${t}<span class="o-when">${esc(fmtWhen(x.at))}</span></li>`;
+        return `<li>${t}<span class="o-meta">${esc(who)} · ${esc(fmtWhen(x.at))}</span></li>`;
       }).join("");
       let fromLog = false;
       if (!rows) {
@@ -793,7 +814,9 @@
         rows = last.map(e => `<li><span class="o-what">${esc(e.detail || e.task)}</span><span class="o-when">${esc(fmtWhen(e.at))}</span></li>`).join("");
         fromLog = !!rows;
       }
-      const body = rows
+      const body = dataUnknown()
+        ? `<div class="o-none">مش معروف — البيانات مش محدّثة</div>`
+        : rows
         ? `<ul class="o-list">${rows}</ul>${fromLog ? `<div class="o-src">من سجل الأحداث</div>` : ""}`
         : `<div class="o-none">مفيش إنتاج متسجل لسه</div>`;
       return `<div class="card o-card">
@@ -879,12 +902,16 @@
     if (sceneHost) sceneHost.innerHTML = members.length ? miniRoom(members) : "";
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
       const raw = (currentState.roles || {})[r.id] || {};
-      const own = roleOwn(r.id);
+      const outs = roleOuts(r.id);
+      const count = dataUnknown() ? "مش معروف"
+        : outs.length === 0 ? "مخارج باسمه: ٠"
+        : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
       return `<div class="desk-card">
         <div class="dc-top"><span class="dc-emoji">${r.emoji}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(ROLE_DOES[r.id] || r.title)}</div>
-        ${own ? `<div class="dc-task">آخر إنتاج باسمه: ${esc(own.title)} · ${esc(whenAr(own.at))}</div>` : ""}
+        <div class="dc-task">${esc(count)}</div>
+        ${outs.length ? `<div class="c-when">آخر إنتاج: ${esc(outs[0].title)}</div>` : ""}
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
@@ -1167,6 +1194,7 @@
       const got = await fetchState();
       const data = got.data;
       const prevMeeting = currentState.meeting;
+      DATA_FRESH = (got.via === "api");
       currentState = {
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
@@ -1195,6 +1223,8 @@
       if (sig !== lastSig) { lastSig = sig; renderAll(); }
       else { renderHeader(); }
     } catch (err) {
+      DATA_FRESH = false;
+      renderAll();
       if (lastGood || lastGoodAt) {
         setLive("مش متاح", "is-error");
         showBar("مش قادر أجيب الحالة دلوقتي — اللي قدامك آخر نسخة محفوظة (" + relAr(lastGoodAt) + ")");
