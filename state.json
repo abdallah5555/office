@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:50:51Z",
+ "updated_at": "2026-12-21T03:52:07Z",
  "roles": {
   "builder": {
-   "status": "working",
+   "status": "waiting",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "بظبط الوقت المتبقي والتاريخ",
+   "detail": "أول نسخة اتنشرت على abdallah5555.github.io/office",
    "progress": 96,
-   "eta_minutes": 5,
+   "eta_minutes": 8,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:50:51Z"
+   "updated_at": "2026-12-21T03:52:07Z"
   },
   "content": {
    "status": "idle",
@@ -72,12 +72,12 @@
   },
   {
    "role": "builder",
-   "kind": "progress",
-   "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "بظبط الوقت المتبقي والتاريخ",
+   "kind": "wait",
+   "task": "المرحلة ١ (جدول الحالات) والمرحلة ٢ (المكتب) شغالين — فاضل الحركة وغرفة الاجتماعات",
+   "detail": "أول نسخة اتنشرت على abdallah5555.github.io/office",
    "progress": 96,
-   "eta_minutes": 5,
-   "at": "2026-12-21T03:50:51Z"
+   "eta_minutes": 8,
+   "at": "2026-12-21T03:52:07Z"
   }
  ]
 }
