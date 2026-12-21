@@ -415,8 +415,8 @@
         </div>
         ${p.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(p.now)}</div>` : ""}
         ${hasProg ? `<div class="p-bar ${st}"><i style="width:${prog}%"></i></div>
-        <div class="p-meta"><span>${AR(prog)}%</span>${p.decision ? `<span class="p-dec">مستني قرار: ${esc(p.decision)}</span>` : ""}</div>`
-        : (p.decision ? `<div class="p-meta"><span class="p-dec">مستني قرار: ${esc(p.decision)}</span></div>` : "")}
+        <div class="p-meta"><span>${AR(prog)}%</span></div>` : ""}
+        ${(p.waiting && p.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${p.waiting.map(esc).join(" · ")}</div>` : ""}
       </div>`;
     }).join("");
   }
