@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T18:31:20Z",
+  "updated_at": "2026-12-21T18:31:36Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -954,9 +954,9 @@
       "issue": 30
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "competitor-watch-snapshot",
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "لقطة أسبوعية لسبعة منافسين محليين (تنزيل، تغطية، سعر مندوب، ميزات)",
       "at": "2026-12-21T20:21:44+02:00",
       "link": "https://files.instinct.com/nenl8whsqxsg",
       "access": "login",
