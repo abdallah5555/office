@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:42:05Z",
+ "updated_at": "2026-12-21T04:46:00Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -41,6 +41,12 @@
    "started_at": "2026-12-21T04:42:05Z",
    "detail": "lessons.md في ريبو office",
    "updated_at": "2026-12-21T04:42:05Z"
+  },
+  "coordinator": {
+   "status": "idle",
+   "eta_minutes": null,
+   "progress": 0,
+   "updated_at": "2026-12-21T04:46:00Z"
   }
  },
  "events": [
@@ -181,6 +187,15 @@
    "progress": 0,
    "eta_minutes": 30,
    "at": "2026-12-21T04:42:05Z"
+  },
+  {
+   "role": "coordinator",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:46:00Z"
   }
  ],
  "meeting": null
