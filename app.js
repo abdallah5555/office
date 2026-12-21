@@ -9,7 +9,7 @@
     { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true  },
     { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true  },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false },
-    { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true }
+    { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6] }
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
@@ -304,7 +304,8 @@
       const st = (currentState.roles || {})[r.id] || {};
       if (status === "coming") continue;
       const [dx, dy] = r.desk;
-      const a = pct(pt(dx + 1.0, dy + 0.75, 2.75));
+      const [bx, by, bz] = r.bub || [1.0, 0.75, 2.75];
+      const a = pct(pt(dx + bx, dy + by, bz));
       const secs = leftSeconds(st);
       const left = status === "working" ? fmtLeft(secs) : status === "waiting" ? "مستني" : "";
       html += `<button class="pill ${status}" data-role="${r.id}" style="left:${a.x.toFixed(2)}%;top:${a.y.toFixed(2)}%">
