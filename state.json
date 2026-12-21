@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:04:15Z",
+ "updated_at": "2026-12-21T04:05:06Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -151,14 +151,5 @@
    "at": "2026-12-21T04:04:15Z"
   }
  ],
- "meeting": {
-  "topic": "خطة الأسبوع الجاي",
-  "roles": [
-   "builder",
-   "content",
-   "monitor",
-   "researcher"
-  ],
-  "started_at": "2026-12-21T04:02:51Z"
- }
+ "meeting": null
 }
