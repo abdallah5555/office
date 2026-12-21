@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:00:35Z",
+ "updated_at": "2026-12-21T04:00:36Z",
  "roles": {
   "builder": {
    "status": "waiting",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "النسخة الحالية على abdallah5555.github.io/office",
-   "progress": 70,
+   "detail": "المرحلة ٣ بدأت: أوضة الاجتماعات جاهزة",
+   "progress": 78,
    "eta_minutes": 8,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:55:07Z"
+   "updated_at": "2026-12-21T04:00:36Z"
   },
   "content": {
    "status": "idle",
@@ -78,7 +78,15 @@
    "progress": 70,
    "eta_minutes": 8,
    "at": "2026-12-21T03:55:07Z"
+  },
+  {
+   "role": "builder",
+   "kind": "wait",
+   "task": "غرفة الاجتماعات اترسمت — فاضل المشي من المكتب للغرفة",
+   "detail": "المرحلة ٣ بدأت: أوضة الاجتماعات جاهزة",
+   "progress": 78,
+   "eta_minutes": 8,
+   "at": "2026-12-21T04:00:36Z"
   }
- ],
- "meeting": null
+ ]
 }
