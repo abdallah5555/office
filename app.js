@@ -229,11 +229,14 @@
   let lastGoodAt = null;
   let NOW = Date.now();
   let DATA_FRESH = false;   // true only when the API answered just now
+  let BACKLOG = { agents: {}, queues: {} };
+  let backlogAt = 0;
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
+  const BACKLOG_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/backlog.json";
   const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
@@ -828,6 +831,29 @@
     }).join("");
   }
 
+  function backlogQueue(roleId) {
+    const agent = Object.keys(BACKLOG.agents || {}).find(a => BACKLOG.agents[a] === roleId);
+    if (!agent) return [];
+    return (BACKLOG.queues && BACKLOG.queues[agent]) || [];
+  }
+
+  function roleTask(roleId) {
+    const q = backlogQueue(roleId).filter(t => t && t.status !== "done");
+    if (!q.length) return { now: null, next: null };
+    return { now: q[0], next: q[1] || null };
+  }
+
+  async function loadBacklog() {
+    if (backlogAt && Date.now() - backlogAt < 10 * 60000) return;
+    try {
+      const res = await fetch(BACKLOG_RAW + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("bad");
+      const d = await res.json();
+      BACKLOG = { agents: d.agents || {}, queues: d.queues || {} };
+      backlogAt = Date.now();
+    } catch (e) { /* keep what we have */ }
+  }
+
   function renderTeam() {
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
@@ -835,6 +861,7 @@
       const outs = roleOuts(r.id);
       const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
       const count = dataUnknown() ? "آخر مخرج: مش معروف" : outLine(r.id);
+      const task = roleTask(r.id);
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
         <div class="c-main">
@@ -842,6 +869,8 @@
           <div class="c-role">${esc(ROLE_DOES[r.id] || r.title)}</div>
           <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
           <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "الجدولة الجاية: مش معروف" : schedLine(r.id).text)}</div>
+          <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
+          <div class="c-task-next">${esc(task.next ? "اللي بعده: " + task.next.title : "")}</div>
           <div class="c-when">${esc(dataUnknown() ? "آخر حدث: مش معروف" : eventLine(act))}</div>
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
@@ -1014,12 +1043,14 @@
       const outs = roleOuts(r.id);
       const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
       const count = dataUnknown() ? "آخر مخرج: مش معروف" : outLine(r.id);
+      const task = roleTask(r.id);
       return `<div class="desk-card ${act.tone}">
         <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${act.tone}">${esc(act.label)}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(ROLE_DOES[r.id] || r.title)}</div>
         <div class="dc-task">${esc(count)}</div>
         <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "" : schedLine(r.id).text)}</div>
+        <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
         <div class="c-when">${esc(dataUnknown() ? "" : eventLine(act))}</div>
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
@@ -1193,6 +1224,13 @@
         <div class="stat"><b>${doneToday}</b><span>خلصت النهاردة</span></div>
         <div class="stat"><b>${st.updated_at ? esc(relAr(st.updated_at)) : "—"}</b><span>آخر تحديث</span></div>
       </div>
+      <p class="sh-sub">الطابور</p>
+      <ul class="timeline">
+        ${(role.live ? backlogQueue(id).filter(t => t && t.status !== "done").slice(0, 4) : []).map(t => `<li>
+          <div class="tl-title">${esc(t.title)}</div>
+          ${(t.acceptance || []).length ? `<div class="tl-detail">${esc((t.acceptance || []).slice(0, 2).join(" · "))}</div>` : ""}
+        </li>`).join("") || `<li><div class="tl-title" style="color:#7b8798;font-weight:600">مفيش مهمة في الطابور</div></li>`}
+      </ul>
       <p class="sh-sub">تاريخ الشغل</p>
       <ul class="timeline">
         ${evs.length ? evs.slice(0, 25).map(e => {
@@ -1299,6 +1337,7 @@
 
   async function tick() {
     try {
+      await loadBacklog();
       const got = await fetchState();
       const data = got.data;
       const prevMeeting = currentState.meeting;
