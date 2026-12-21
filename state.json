@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:47:38Z",
+ "updated_at": "2026-12-21T04:48:13Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -252,15 +252,5 @@
    "at": "2026-12-21T04:47:38Z"
   }
  ],
- "meeting": {
-  "topic": "توزيع مهام النهاردة",
-  "roles": [
-   "builder",
-   "content",
-   "researcher",
-   "teacher",
-   "coordinator"
-  ],
-  "started_at": "2026-12-21T04:47:38Z"
- }
+ "meeting": null
 }
