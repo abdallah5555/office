@@ -76,6 +76,14 @@
    "growth": "بيظبط دقة الأرقام",
    "updated_at": "2026-12-21T05:27:20Z",
    "dept": "main"
+  },
+  "auditor": {
+   "status": "idle",
+   "dept": "main"
+  },
+  "checker": {
+   "status": "idle",
+   "dept": "main"
   }
  },
  "events": [
@@ -356,6 +364,8 @@
     "researcher",
     "monitor",
     "archivist",
+    "auditor",
+    "checker",
     "analyst"
    ],
    "updated_at": "2026-12-21T05:33:42Z",
