@@ -15,6 +15,7 @@
  *   --click SEL      دوس على عنصر بالسلكتور قبل الفحص (يتكرر)
  *   --click-text TXT دوس على زرار نصه فيه TXT قبل الفحص (يتكرر)
  *   --wait-text TXT  استنى لحد ما النص يظهر؛ لو مظهرش الفحص يفشل بكود 2
+ *   --local-storage FILE  ملف JSON فيه مفاتيح localStorage تتحط قبل التحميل (جلسة/حالة)
  *   --chrome PATH    مسار كروم (أو متغير البيئة CHROME_PATH)
  *   --json           اطبع النتيجة JSON بدل سطور
  *   --quiet          اطبع العيوب بس، من غير ملخص
@@ -28,6 +29,8 @@
  * (بيجرّبهم بالترتيب). لو مفيش متصفح مثبّت، مرّر --chrome أو حط CHROME_PATH.
  */
 
+import { readFileSync } from 'node:fs';
+
 const RULES = {
     'brand-spelling': 'الاسم مكتوب «زيو دليفي» ناقص حرف',
     'retired-number': 'الرقم القديم 01110663570',
@@ -37,7 +40,7 @@ const RULES = {
 };
 
 function parseArgs(argv) {
-    const out = { url: '', width: 390, height: 844, settle: 1800, tolerance: 2, timeout: 20000, chrome: process.env.CHROME_PATH || '', json: false, quiet: false, clicks: [], clickTexts: [], waitText: '' };
+    const out = { url: '', width: 390, height: 844, settle: 1800, tolerance: 2, timeout: 20000, chrome: process.env.CHROME_PATH || '', json: false, quiet: false, clicks: [], clickTexts: [], waitText: '', localStorage: '' };
     const positional = [];
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
@@ -52,6 +55,7 @@ function parseArgs(argv) {
         else if (a === '--click') out.clicks.push(next());
         else if (a === '--click-text') out.clickTexts.push(next());
         else if (a === '--wait-text') out.waitText = next();
+        else if (a === '--local-storage') out.localStorage = next();
         else if (a === '--json') out.json = true;
         else if (a === '--quiet') out.quiet = true;
         else if (a === '--help' || a === '-h') out.help = true;
@@ -233,9 +237,18 @@ async function prepare(page, opts) {
     }
 }
 
+function readStorageSeed(path) {
+    if (!path) return null;
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    const out = {};
+    for (const [k, v] of Object.entries(data)) out[k] = typeof v === 'string' ? v : JSON.stringify(v);
+    return out;
+}
+
 async function run(opts) {
     const driver = await loadDriver(opts.chrome);
     const viewport = { width: opts.width, height: opts.height };
+    const seed = readStorageSeed(opts.localStorage);
     let browser, page, close;
 
     if (driver.name.startsWith('playwright')) {
@@ -250,6 +263,7 @@ async function run(opts) {
         }
         page = await browser.newPage({ viewport, isMobile: opts.width < 600, deviceScaleFactor: 1 });
         close = () => browser.close();
+        if (seed) await page.addInitScript((entries) => { try { for (const k of Object.keys(entries)) localStorage.setItem(k, entries[k]); } catch (_) {} }, seed);
         await page.goto(opts.url, { waitUntil: 'networkidle', timeout: 30000 }).catch(async () => {
             await page.goto(opts.url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
         });
@@ -262,6 +276,7 @@ async function run(opts) {
         page = await browser.newPage();
         await page.setViewport({ ...viewport, isMobile: opts.width < 600, deviceScaleFactor: 1 });
         close = () => browser.close();
+        if (seed) await page.evaluateOnNewDocument((entries) => { try { for (const k of Object.keys(entries)) localStorage.setItem(k, entries[k]); } catch (_) {} }, seed);
         await page.goto(opts.url, { waitUntil: 'networkidle', timeout: 30000 }).catch(async () => {
             await page.goto(opts.url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
         });
@@ -286,7 +301,7 @@ async function run(opts) {
         process.exit(2);
     }
     if (opts.help || !opts.url) {
-        console.log('node visual_check.mjs <url> [width] [--height 844] [--settle 1800] [--tolerance 2] [--timeout 20000] [--click SEL] [--click-text TXT] [--wait-text TXT] [--chrome PATH] [--json] [--quiet]');
+        console.log('node visual_check.mjs <url> [width] [--height 844] [--settle 1800] [--tolerance 2] [--timeout 20000] [--click SEL] [--click-text TXT] [--wait-text TXT] [--local-storage FILE] [--chrome PATH] [--json] [--quiet]');
         process.exit(opts.help ? 0 : 2);
     }
     try {
