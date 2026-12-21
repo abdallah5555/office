@@ -56,8 +56,8 @@
     g += box(x + 0.22, y + 0.95, 0.3, 0.24, 0.05, { top: "#f7f1e7", right: "#ded4c3", left: "#cfc4b1" });
     g += box(x + 1.02, y + 1.02, 0.15, 0.15, 0.13, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
     // name plaque on the front edge
-    const pl = pt(x + 0.8, y + 1.62, 0.36);
-    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.36" font-weight="700" fill="#fff6e8" opacity=".95" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    const pl = pt(x + 1.0, y + 2.25, 0.02);
+    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="700" fill="#6b5a44" opacity=".8" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
     g += `</g>`;
     return g;
   }
@@ -234,56 +234,106 @@
     return items;
   }
 
-  function etaText(min, sinceIso) {
-    if (min == null) return "";
-    if (sinceIso) {
-      const since = new Date(sinceIso).getTime();
-      if (since) min = Math.round(min - (Date.now() - since) / 60000);
-    }
-    if (min <= 0) return "قرب يخلص";
-    if (min < 60) return "باقي ~" + min + "د";
-    const h = Math.floor(min / 60), m = min % 60;
-    return "باقي ~" + h + "س" + (m ? " " + m + "د" : "");
+  const AR = n => String(n);
+
+  function fmtLeft(seconds) {
+    if (seconds == null || isNaN(seconds)) return "";
+    if (seconds <= 0) return "قرب يخلص";
+    if (seconds < 90) return "باقي " + AR(Math.round(seconds)) + " ث";
+    const m = Math.round(seconds / 60);
+    if (m < 60) return "باقي " + AR(m) + " د";
+    const h = Math.floor(m / 60), r = m % 60;
+    return "باقي " + AR(h) + " س" + (r ? " و" + AR(r) + " د" : "");
+  }
+
+  function leftSeconds(st) {
+    if (st.eta_minutes == null) return null;
+    const since = st.updated_at ? new Date(st.updated_at).getTime() : 0;
+    const elapsed = since ? (Date.now() - since) / 1000 : 0;
+    return st.eta_minutes * 60 - elapsed;
+  }
+
+  function relAr(iso) {
+    if (!iso) return "—";
+    const t = new Date(iso).getTime();
+    if (!t) return "—";
+    const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 60) return "من " + AR(s) + " ث";
+    const m = Math.round(s / 60);
+    if (m < 60) return "من " + AR(m) + " د";
+    const h = Math.round(m / 60);
+    if (h < 24) return "من " + AR(h) + " س";
+    return "من " + AR(Math.round(h / 24)) + " ي";
+  }
+
+  let focusId = null;
+
+  function pct(p) {
+    return { x: ((p.x + 9.5) / 19) * 100, y: ((p.y - VB_Y) / 14) * 100 };
   }
 
   function renderBubbles() {
     const host = document.getElementById("bubbles");
-    const full = [], mini = [];
-    for (const r of ROLES) {
-      const st = (currentState.roles || {})[r.id] || {};
-      const status = roleStatus(r.id);
-      if (status === "coming") continue;
-      if (status === "idle") { mini.push({ role: r, st }); continue; }
-      full.push({ role: r, st });
-    }
-    layout(full);
+    if (focusId) { host.innerHTML = ""; return; }
     let html = "";
-    for (const it of full) {
-      const { role, st, box } = it;
-      const status = roleStatus(role.id);
-      const task = status === "waiting"
-        ? (st.detail || st.task || "مستني حد")
-        : (st.task || "—");
-      const prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
-      html += `<div class="bubble" data-status="${status}" data-role="${role.id}" style="left:${box.x.toFixed(0)}px;top:${box.y.toFixed(0)}px">
-        <div class="b-top"><span class="b-dot"></span><span class="b-role">${esc(role.name)}</span></div>
-        <div class="b-task">${esc(task)}</div>
-        <div class="b-bar"><i style="width:${prog}%"></i></div>
-        <div class="b-foot"><span>${status === "waiting" ? "مستني" : prog + "%"}</span><span class="b-eta">${esc(etaText(st.eta_minutes, st.updated_at))}</span></div>
-      </div>`;
-    }
-    for (const it of mini) {
-      const a = anchorPx(it.role);
-      const x = Math.max(8, Math.min(SCENE_W - 70, a.x - 34));
-      const y = a.y - 34;
-      html += `<div class="bubble mini" data-status="idle" data-role="${it.role.id}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">
-        <div class="b-top"><span class="b-dot"></span><span class="b-role">${esc(it.role.name)}</span></div>
-      </div>`;
+    for (const r of ROLES) {
+      const status = roleStatus(r.id);
+      const st = (currentState.roles || {})[r.id] || {};
+      if (status === "coming") continue;
+      const [dx, dy] = r.desk;
+      const a = pct(pt(dx + 1.0, dy + 0.75, 2.05));
+      const secs = leftSeconds(st);
+      const left = status === "working" ? fmtLeft(secs) : status === "waiting" ? "مستني" : "";
+      html += `<button class="pill ${status}" data-role="${r.id}" style="left:${a.x.toFixed(2)}%;top:${a.y.toFixed(2)}%">
+        <i></i><span class="p-name">${esc(r.name)}</span>${left ? `<span class="p-left">${esc(left)}</span>` : ""}
+      </button>`;
     }
     host.innerHTML = html;
-    host.querySelectorAll(".bubble").forEach(el => {
-      el.addEventListener("click", () => openSheet(el.dataset.role));
-    });
+    host.querySelectorAll(".pill").forEach(el => el.addEventListener("click", e => {
+      e.stopPropagation();
+      setFocus(el.dataset.role);
+    }));
+  }
+
+  function renderFocusCard() {
+    const card = document.getElementById("focus-card");
+    if (!focusId) { card.hidden = true; return; }
+    const r = ROLE_BY_ID[focusId];
+    const st = (currentState.roles || {})[focusId] || {};
+    const status = roleStatus(focusId);
+    const prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
+    const task = status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "مفيش شغل حاليًا");
+    card.innerHTML = `<div class="fc-top">
+        <span class="fc-dot ${status}"></span>
+        <span class="fc-name">${esc(r.name)}</span>
+        <span class="fc-state">${STATUS_AR[status]}</span>
+      </div>
+      <div class="fc-task">${esc(task)}</div>
+      ${status === "working" || status === "waiting" ? `<div class="fc-bar ${status}"><i style="width:${prog}%"></i></div>
+      <div class="fc-meta"><span>${AR(prog)}%</span><span>${esc(status === "waiting" ? "" : fmtLeft(leftSeconds(st)))}</span></div>` : ""}`;
+    card.hidden = false;
+  }
+
+  function setFocus(id) {
+    focusId = id;
+    const inner = document.getElementById("room-inner");
+    const card = document.getElementById("focus-card");
+    const reset = document.getElementById("reset-view");
+    if (!id) {
+      inner.style.transform = "";
+      card.hidden = true;
+      reset.hidden = true;
+      renderBubbles();
+      return;
+    }
+    const r = ROLE_BY_ID[id];
+    const [dx, dy] = r.desk;
+    const a = pct(pt(dx + 1.0, dy + 1.0, 0.9));
+    inner.style.transformOrigin = `${a.x.toFixed(2)}% ${a.y.toFixed(2)}%`;
+    inner.style.transform = "scale(2.05)";
+    reset.hidden = false;
+    renderBubbles();
+    renderFocusCard();
   }
 
   /* ---------------- header + team ---------------- */
@@ -436,6 +486,7 @@
     renderFeed();
     const stamp = document.getElementById("stamp");
     stamp.textContent = currentState.updated_at ? "آخر تحديث " + relAr(currentState.updated_at) : "مفيش تحديث";
+    if (focusId) renderFocusCard();
   }
 
   async function tick() {
@@ -478,19 +529,12 @@
     });
     document.getElementById("backdrop").addEventListener("click", closeSheet);
 
-    const scroller = document.getElementById("room-scroll");
-    const centre = () => {
-      const overflow = scroller.scrollWidth - scroller.clientWidth;
-      if (overflow > 0) {
-        const rtl = getComputedStyle(scroller).direction === "rtl";
-        scroller.scrollLeft = rtl ? -overflow * 0.62 : overflow * 0.62;
-      }
-    };
-    centre();
-    const hint = document.getElementById("swipe-hint");
-    const hideHint = () => { hint.classList.add("is-hidden"); scroller.removeEventListener("scroll", hideHint); };
-    scroller.addEventListener("scroll", hideHint, { passive: true });
-    setTimeout(hideHint, 6000);
+    document.getElementById("reset-view").addEventListener("click", () => setFocus(null));
+    document.getElementById("scene").addEventListener("click", ev => {
+      const g = ev.target.closest("g[data-role]");
+      if (g) setFocus(g.dataset.role);
+      else setFocus(null);
+    });
 
     renderAll();
     tick();

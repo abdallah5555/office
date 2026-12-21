@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -42,13 +42,14 @@
 <main>
   <section id="view-office" class="view is-active">
     <div class="room-shell">
-      <div class="room-scroll" id="room-scroll">
-        <div class="room" id="room">
+      <div class="room" id="room">
+        <div class="room-inner" id="room-inner">
           <svg id="scene" viewBox="-9.5 -4 19 14" preserveAspectRatio="xMidYMid meet" aria-label="مكتب الشركة"></svg>
           <div class="bubbles" id="bubbles"></div>
         </div>
+        <div class="focus-card" id="focus-card" hidden></div>
+        <button class="reset-view" id="reset-view" hidden>الفريق كله</button>
       </div>
-      <div class="swipe-hint" id="swipe-hint">اسحب لتشوف باقي المكتب ↔</div>
     </div>
 
     <div class="legend">
@@ -84,6 +85,6 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
