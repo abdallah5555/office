@@ -759,8 +759,9 @@
         const m = /^\s*done\s*\|\s*([^|]+?)\s*\|\s*(\S+)\s*\|\s*(.+?)\s*$/i.exec(it.title || "");
         if (!m) continue;
         const tid = m[1].trim(), link = m[2].trim(), when = m[3].trim();
-        const t = Date.parse(when.replace(" ", "T"));
+        let t = Date.parse(when.replace(" ", "T"));
         if (!t) continue;
+        if (t > Date.now()) t = Date.now();   /* a future stamp is a typo, usually local time marked Z */
         const role = taskRole[tid] || null;
         const r = role ? ROLE_BY_ID[role] : null;
         outs.push({
