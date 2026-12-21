@@ -104,7 +104,8 @@
     const [dx, dy] = role.desk;
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
-    const status = st.status || (role.live ? "idle" : "coming");
+    const rTone = roleState(role.id).tone;
+    const status = !role.live ? "coming" : rTone === "working" ? "working" : rTone === "recent" ? "waiting" : "idle";
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
     let extra = "";
@@ -523,10 +524,10 @@
     let working = 0, between = 0, unknown = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
-      const shown = displayStatus(r.id);
-      if (shown === "unknown") { unknown++; continue; }
-      if (shown === "working") working++;
-      else between++;
+      const tone = roleState(r.id).tone;
+      if (tone === "working") working++;
+      else if (tone === "recent") between++;
+      else unknown++;
     }
     const bits = [`شغال ${AR(working)}`, `مستني دورته ${AR(between)}`, `مش معروف ${AR(unknown)}`];
     document.getElementById("summary").textContent = bits.join(" · ");
@@ -553,15 +554,54 @@
     return `من ${AR(hours)} ساعات`;
   }
 
+  function stateFromTime(t) {
+    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 60) return { tone: "working", label: "شغال", phrase: "", lastAt: t };
+    const hours = Math.max(1, Math.round(mins / 60));
+    if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
+    return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
+  }
+
   function deptState(dep) {
     const t = deptLastAt(dep);
-    if (!t) return { tone: "none", label: "مفيش إنتاج متسجل لسه", lastAt: null };
-    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-    if (mins < 60) return { tone: "working", label: "شغال", lastAt: t };
-    const hours = Math.max(1, Math.round(mins / 60));
-    if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, lastAt: t };
-    return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, lastAt: t };
+    if (!t) return { tone: "none", label: "مفيش إنتاج متسجل لسه", phrase: "", lastAt: null };
+    return stateFromTime(t);
   }
+
+  function deptOfRole(id) {
+    const deps = (currentState.departments || []).filter(d => d && d.name);
+    return deps.find(d => (d.members || []).includes(id)) || null;
+  }
+
+  function roleProdAt(id) {
+    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    let best = 0;
+    for (const x of deliv) {
+      if (!x || x.by !== id || !x.at) continue;
+      const t = Date.parse(x.at);
+      if (t && t > best) best = t;
+    }
+    return best || null;
+  }
+
+  /* one rule for the whole page: own production first, otherwise the department's */
+  function roleState(id) {
+    const role = ROLE_BY_ID[id];
+    if (!role || !role.live) return { tone: "coming", label: "قادم", detail: "", lastAt: null };
+    const own = roleProdAt(id);
+    if (own) {
+      const s = stateFromTime(own);
+      return { tone: s.tone, label: s.label, detail: s.phrase ? `آخر إنتاج منه ${s.phrase}` : "", lastAt: own };
+    }
+    const dep = deptOfRole(id);
+    if (dep) {
+      const s = deptState(dep);
+      return { tone: s.tone, label: s.label, detail: s.phrase ? `آخر إنتاج القسم ${s.phrase}` : "مفيش إنتاج متسجل لسه", lastAt: s.lastAt };
+    }
+    return { tone: "none", label: "مفيش إنتاج متسجل لسه", detail: "مفيش إنتاج متسجل لسه", lastAt: null };
+  }
+
+  const CHIP_CLASS = { working: "working", recent: "waiting", stale: "unknown", none: "unknown", coming: "coming" };
 
   function waitHead(n) {
     if (n === 1) return "مستني قرار عبدالله في حاجة واحدة:";
@@ -638,8 +678,7 @@
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
         if (!r) return "";
-        const msr = roleStatus(id);
-        const ms = msr !== "coming" && isStale((currentState.roles || {})[id]) ? "idle" : msr;
+        const ms = CHIP_CLASS[roleState(id).tone] || "idle";
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
       return `<div class="card p-card dept-card">
@@ -659,8 +698,8 @@
     const host = document.getElementById("roster");
     if (!host) return;
     host.innerHTML = ROLES.map((r, i) => {
-      const shown = displayStatus(r.id);
-      return `<span class="r-chip ${shown}"><b>${i + 1}</b>${esc(r.name)}</span>`;
+      const cls = CHIP_CLASS[roleState(r.id).tone] || "idle";
+      return `<span class="r-chip ${cls}"><b>${i + 1}</b>${esc(r.name)}</span>`;
     }).join("");
   }
 
@@ -668,23 +707,17 @@
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
       const st = (currentState.roles || {})[r.id] || {};
-      const raw = roleStatus(r.id);
-      const stale = raw !== "coming" && isStale(st);
-      const status = displayStatus(r.id);
-      const task = status === "unknown" ? "مفيش حالة متسجلة"
-        : stale && raw !== "idle" ? "آخر مهمة: " + (st.task || "—")
-        : status === "coming" ? r.title
-        : status === "idle" ? "مستني دورته"
-        : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "—"));
+      const rs = roleState(r.id);
+      const task = rs.tone === "coming" ? r.title : (st.task ? "آخر مهمة: " + st.task : "مفيش مهمة مسجلة");
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-task">${esc(task)}</div>
-          ${!stale && needsProof(st) ? `<div class="c-unv">غير مؤكد</div>` : ""}
+          ${rs.detail ? `<div class="c-when">${esc(rs.detail)}</div>` : ""}
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
-        <span class="c-state ${status}">${STATUS_AR[status]}</span>
+        <span class="c-state ${rs.tone}">${esc(rs.label)}</span>
       </div>`;
     }).join("");
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
@@ -816,22 +849,16 @@
     const sceneHost = document.getElementById("floor-scene");
     if (sceneHost) sceneHost.innerHTML = members.length ? miniRoom(members) : "";
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
-      const rs = (currentState.roles || {})[r.id] || {};
-      const raw = roleStatus(r.id);
-      const stale = raw !== "coming" && isStale(rs);
-      const rst = displayStatus(r.id);
-      const task = rst === "unknown" ? "مفيش حالة متسجلة"
-        : stale && raw !== "idle" ? "آخر مهمة: " + (rs.task || "—")
-        : rst === "coming" ? r.title
-        : rst === "idle" ? "مستني دورته"
-        : (rst === "waiting" ? (rs.detail || rs.task || "مستني حد") : (rs.task || "—"));
-      return `<div class="desk-card ${rst}">
-        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${rst}">${STATUS_AR[rst]}</span></div>
+      const raw = (currentState.roles || {})[r.id] || {};
+      const rs = roleState(r.id);
+      const task = rs.tone === "coming" ? r.title : (raw.task ? "آخر مهمة: " + raw.task : "مفيش مهمة مسجلة");
+      return `<div class="desk-card ${rs.tone}">
+        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${rs.tone}">${esc(rs.label)}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(r.title)}</div>
         <div class="dc-task">${esc(task)}</div>
-        ${!stale && needsProof(rs) ? `<div class="c-unv">غير مؤكد</div>` : ""}
-        ${rs.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(rs.growth)}</div>` : ""}
+        ${rs.detail ? `<div class="c-when">${esc(rs.detail)}</div>` : ""}
+        ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
   }

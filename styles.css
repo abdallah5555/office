@@ -517,3 +517,9 @@ body{
 .p-wait-list{margin:6px 0 0;padding-inline-start:16px;display:flex;flex-direction:column;gap:6px}
 .p-wait-list li{line-height:1.7}
 .m-chip{font-size:11px}
+
+/* one state rule across the page */
+.c-when{font-size:9.5px;font-weight:700;color:#8a8272;margin-top:2px}
+.card .c-state.recent,.desk-card .c-state.recent{background:rgba(217,164,65,.18);color:#8a6006}
+.card .c-state.stale,.desk-card .c-state.stale{background:rgba(178,58,46,.14);color:#a33126}
+.card .c-state.none,.desk-card .c-state.none{background:rgba(152,162,179,.16);color:#5b6b83}
