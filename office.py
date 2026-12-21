@@ -12,9 +12,17 @@ Any agent reports what it is doing with one command. No other setup needed.
   python3 office.py idle builder
   python3 office.py show
 
-Roles: builder, content, monitor, researcher, analyst, teacher
+Roles (exactly these ids):
+  zewoo:       builder, content, auditor, checker, rival
+  main:        coordinator, teacher, researcher, monitor, archivist, analyst
+  company-dev: dev, gapwatch
 
-Token: OFFICE_TOKEN env var, or a file next to this script named .gh_token.
+A deliverable needs a title and --link (the proof: a commit, a file, or a page).
+Without --link the command refuses, so nothing lands on the page unsupported.
+
+Token: OFFICE_TOKEN env var, or .gh_token next to this script, or ~/.office_token.
+It needs write access to abdallah5555/office. Reading is done through the API and
+the command refuses to write anything if the read failed.
 """
 import argparse
 import json
