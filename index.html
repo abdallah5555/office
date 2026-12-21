@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -38,6 +38,11 @@
   <button class="tab is-active" data-view="office" role="tab" aria-selected="true">المكتب</button>
   <button class="tab" data-view="meeting" role="tab" aria-selected="false">غرفة الاجتماعات</button>
 </nav>
+
+<div class="stale-bar" id="stale-bar" hidden>
+  <span id="stale-text">—</span>
+  <button id="stale-refresh">حدّث</button>
+</div>
 
 <main>
   <section id="view-office" class="view is-active">
@@ -89,6 +94,6 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -170,29 +170,42 @@
   let returningRoles = [];
   const DOOR = { x: (10 - 7) * Math.cos(Math.PI / 6), y: (10 + 7) * Math.sin(Math.PI / 6) };
   let lastGood = 0;
+  let lastGoodAt = null;
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
+  const CACHE_KEY = "office.state.v1";
+  const POLL_MS = 120000;
+
+  function readCache() {
+    try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function writeCache(s) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); } catch (e) {}
+  }
 
   async function fetchState() {
-    try {
-      const res = await fetch(STATE_API + "&t=" + Date.now(), {
-        cache: "no-store",
-        headers: { Accept: "application/vnd.github.raw" }
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      if (!data || typeof data !== "object") throw new Error("bad state");
-      return data;
-    } catch (e) {
-      const res = await fetch(STATE_RAW + "?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw e;
-      const data = await res.json();
-      if (!data || typeof data !== "object") throw e;
-      return data;
+    const force = new URLSearchParams(location.search).get("force");
+    if (force === "fail") throw new Error("forced failure");
+    if (force !== "raw") {
+      try {
+        const res = await fetch(STATE_API + "&t=" + Date.now(), {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data || typeof data !== "object") throw new Error("bad state");
+        return { data: data, via: "api" };
+      } catch (e) { /* fall through to the cached copy */ }
     }
+    const res = await fetch(STATE_RAW + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data || typeof data !== "object") throw new Error("bad state");
+    return { data: data, via: "raw" };
   }
 
   function roleStatus(id) {
@@ -634,35 +647,58 @@
     if (focusId) renderFocusCard();
   }
 
-  async function tick() {
+  function setLive(label, cls) {
     const live = document.getElementById("live");
+    live.classList.remove("is-error", "is-stale");
+    if (cls) live.classList.add(cls);
+    document.getElementById("live-label").textContent = label;
+  }
+
+  function showBar(text) {
+    const bar = document.getElementById("stale-bar");
+    document.getElementById("stale-text").textContent = text;
+    bar.hidden = false;
+  }
+  function hideBar() {
+    document.getElementById("stale-bar").hidden = true;
+  }
+
+  async function tick() {
     try {
-      const data = await fetchState();
+      const got = await fetchState();
+      const data = got.data;
+      const prevMeeting = currentState.meeting;
       currentState = {
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
         meeting: data.meeting || null,
         updated_at: data.updated_at || null
       };
+      writeCache(currentState);
       lastGood = Date.now();
-      const prevMeeting = currentState.meeting;
+      lastGoodAt = currentState.updated_at;
+      if (got.via === "api") {
+        setLive("لايف", "");
+        hideBar();
+      } else {
+        setLive("قديم", "is-stale");
+        showBar("البيانات ممكن تكون متأخرة — بقرا من نسخة احتياطية. آخر تحديث: " + relAr(lastGoodAt));
+      }
       const nextMeeting = data.meeting || null;
       if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
         returningRoles = (prevMeeting.roles || []).slice();
       }
       const sig = JSON.stringify({ r: data.roles || {}, m: nextMeeting, e: (data.events || []).length });
-      live.classList.remove("is-error", "is-stale");
-      document.getElementById("live-label").textContent = "لايف";
       if (sig !== lastSig) { lastSig = sig; renderAll(); }
       else { renderHeader(); }
     } catch (err) {
-      if (!lastGood) {
-        live.classList.add("is-error");
-        document.getElementById("live-label").textContent = "مش متاح";
-        document.getElementById("summary").textContent = "مش قادر أقرا حالة المكتب";
-      } else if (Date.now() - lastGood > 45000) {
-        live.classList.add("is-stale");
-        document.getElementById("live-label").textContent = "قديم";
+      if (lastGood) {
+        setLive("مش متاح", "is-error");
+        showBar("مش قادر أجيب الحالة دلوقتي — اللي قدامك آخر نسخة محفوظة (" + relAr(lastGoodAt) + ")");
+      } else {
+        setLive("مش متاح", "is-error");
+        showBar("مش قادر أجيب حالة المكتب — دوس «حدّث» تاني");
+        document.getElementById("summary").textContent = "مفيش بيانات";
       }
     }
   }
@@ -689,15 +725,24 @@
       else setFocus(null);
     });
 
-    renderAll();
+    const cached = readCache();
+    if (cached) {
+      currentState = cached;
+      lastGoodAt = cached.updated_at || null;
+      renderAll();
+      showBar("بتعرض آخر نسخة محفوظة — بيتحدّث…");
+    } else {
+      renderAll();
+    }
     tick();
-    setInterval(tick, 60000);
+    setInterval(tick, POLL_MS);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Date.now() - lastGood > 20000) tick();
+      if (document.visibilityState === "visible" && Date.now() - lastGood > 30000) tick();
     });
     const live = document.getElementById("live");
     live.style.cursor = "pointer";
     live.addEventListener("click", tick);
+    document.getElementById("stale-refresh").addEventListener("click", tick);
     setInterval(() => {
       if (currentState.updated_at) document.getElementById("stamp").textContent = "آخر تحديث " + relAr(currentState.updated_at);
     }, 20000);
