@@ -430,7 +430,7 @@
     const topic = (meeting && meeting.topic) || "مفيش اجتماع";
     const short = topic;
     const wb = q(2.0, 0, 1.85);
-    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.16" font-weight="700" fill="#12213a" textLength="2.42" lengthAdjust="spacingAndGlyphs" font-family="Cairo,sans-serif">${esc(short)}</text>`;
+    g += `<text x="${wb.x.toFixed(2)}" y="${wb.y.toFixed(2)}" text-anchor="middle" font-size="0.125" font-weight="700" fill="#12213a" textLength="2.3" lengthAdjust="spacingAndGlyphs" font-family="Cairo,sans-serif">${esc(short)}</text>`;
     const wb2 = q(2.0, 0, 1.5);
     g += `<text x="${wb2.x.toFixed(2)}" y="${wb2.y.toFixed(2)}" text-anchor="middle" font-size="0.14" font-weight="600" fill="#5b6b83" font-family="Cairo,sans-serif">${esc(meeting ? "بدأ " + relAr(meeting.started_at) : "")}</text>`;
     // table
