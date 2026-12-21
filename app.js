@@ -4,14 +4,14 @@
 
   /* ---------------- roles ---------------- */
   const ROLES = [
-    { id: "builder",    name: "البنّاء",   title: "بيكتب ويبني الكود",     emoji: "🛠️", desk: [1.6, 1.4], shirt: "#b23a2e", skin: "#e8b48a", live: true  },
-    { id: "content",    name: "المحتوى",   title: "فيديو وصور وكلام",      emoji: "🎬", desk: [4.9, 1.4], shirt: "#2f6f9e", skin: "#d9a074", live: true  },
-    { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true  },
-    { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true  },
-    { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false },
-    { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6] },
-    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true },
-    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true }
+    { id: "builder",    name: "البنّاء",   title: "بيكتب ويبني الكود",     emoji: "🛠️", desk: [1.6, 1.4], shirt: "#b23a2e", skin: "#e8b48a", live: true , dept: "zewoo" },
+    { id: "content",    name: "المحتوى",   title: "فيديو وصور وكلام",      emoji: "🎬", desk: [4.9, 1.4], shirt: "#2f6f9e", skin: "#d9a074", live: true , dept: "zewoo" },
+    { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true , dept: "main" },
+    { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
+    { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false, dept: "main" },
+    { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
+    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
+    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" }
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
@@ -451,6 +451,76 @@
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
   }
 
+  /* ---------------- building ---------------- */
+  let openDept = null;
+
+  function deptMembers(dep) {
+    const ids = (dep.members && dep.members.length) ? dep.members
+      : ROLES.filter(r => r.dept === dep.id).map(r => r.id);
+    return ids.filter(id => ROLE_BY_ID[id]).map(id => ROLE_BY_ID[id]);
+  }
+
+  function renderBuilding() {
+    const host = document.getElementById("building");
+    if (!host) return;
+    const deps = (currentState.departments || []).filter(d => d && d.name);
+    const levels = [];
+    deps.forEach(d => (Array.isArray(d.floors) && d.floors.length ? d.floors : [0])
+      .forEach(f => levels.push({ level: Number(f) || 0, dep: d })));
+    levels.sort((x, y) => y.level - x.level);
+    if (!levels.length) { host.innerHTML = `<div class="p-empty">مفيش أقسام متسجلة لسه</div>`; return; }
+    host.innerHTML = `<div class="bld-roof"></div>` + levels.map(({ dep }) => {
+      const members = deptMembers(dep);
+      const st = dep.status || "idle";
+      const desks = members.slice(0, 6).map(() => `<i class="bdesk"></i>`).join("");
+      const head = dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "—";
+      return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
+        <span class="bf-desks">${desks || `<i class="bdesk ghost"></i>`}</span>
+        <span class="bf-info">
+          <b>${esc(dep.name)}</b>
+          <span class="bf-meta">${STATUS_AR[st] || STATUS_AR.idle} · ${AR(members.length)} موظف · الرئيس: ${esc(head)}</span>
+        </span>
+      </button>`;
+    }).join("") + `<div class="bld-base"><span class="bld-door"></span></div>`;
+    host.querySelectorAll(".bld-floor").forEach(el => el.addEventListener("click", () => openFloor(el.dataset.dept)));
+  }
+
+  function openFloor(id) {
+    const dep = (currentState.departments || []).find(d => d.id === id);
+    if (!dep) return;
+    openDept = id;
+    document.getElementById("building-wrap").hidden = true;
+    document.getElementById("floor-panel").hidden = false;
+    const head = dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد";
+    const st = dep.status || "idle";
+    document.getElementById("floor-head").innerHTML = `
+      <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span></div>
+      <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
+      ${dep.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(dep.now)}</div>` : ""}
+      ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${dep.waiting.map(esc).join(" · ")}</div>` : ""}`;
+    const members = deptMembers(dep);
+    document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
+      const rst = roleStatus(r.id);
+      const rs = (currentState.roles || {})[r.id] || {};
+      const task = rst === "coming" ? r.title
+        : rst === "idle" ? "مستني شغل"
+        : (rst === "waiting" ? (rs.detail || rs.task || "مستني حد") : (rs.task || "—"));
+      return `<div class="desk-card ${rst}">
+        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${rst}">${STATUS_AR[rst]}</span></div>
+        <div class="dc-name">${esc(r.name)}</div>
+        <div class="dc-title">${esc(r.title)}</div>
+        <div class="dc-task">${esc(task)}</div>
+        ${rs.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(rs.growth)}</div>` : ""}
+      </div>`;
+    }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
+  }
+
+  function closeFloor() {
+    openDept = null;
+    document.getElementById("floor-panel").hidden = true;
+    document.getElementById("building-wrap").hidden = false;
+  }
+
   /* ---------------- meeting room ---------------- */
   function buildMeetingRoom(meeting) {
     const M = { C: Math.cos(Math.PI / 6), S: Math.sin(Math.PI / 6) };
@@ -683,6 +753,8 @@
     renderHeader();
     renderTeam();
     renderDepartments();
+    renderBuilding();
+    if (openDept) openFloor(openDept);
     renderFeed();
     renderMeetingRoom();
     const stamp = document.getElementById("stamp");
@@ -758,9 +830,11 @@
         const v = t.dataset.view;
         document.getElementById("view-office").classList.toggle("is-active", v === "office");
         document.getElementById("view-meeting").classList.toggle("is-active", v === "meeting");
+        document.getElementById("view-building").classList.toggle("is-active", v === "building");
       });
     });
     document.getElementById("backdrop").addEventListener("click", closeSheet);
+    document.getElementById("floor-back").addEventListener("click", closeFloor);
 
     document.getElementById("reset-view").addEventListener("click", () => setFocus(null));
     document.getElementById("scene").addEventListener("click", ev => {

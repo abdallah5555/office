@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
 <nav class="tabs" role="tablist">
   <button class="tab is-active" data-view="office" role="tab" aria-selected="true">المكتب</button>
   <button class="tab" data-view="meeting" role="tab" aria-selected="false">غرفة الاجتماعات</button>
+  <button class="tab" data-view="building" role="tab" aria-selected="false">المبنى</button>
 </nav>
 
 <div class="stale-bar" id="stale-bar" hidden>
@@ -70,6 +71,18 @@
     <div class="projects" id="departments"></div>
   </section>
 
+  <section id="view-building" class="view">
+    <div class="building-wrap" id="building-wrap">
+      <div class="bld" id="building"></div>
+      <p class="bld-hint">دوس على أي دور تشوف القسم اللي جواه</p>
+    </div>
+    <div class="floor-panel" id="floor-panel" hidden>
+      <button class="floor-back" id="floor-back">↩ رجوع للمبنى</button>
+      <div class="floor-head" id="floor-head"></div>
+      <div class="floor-room" id="floor-room"></div>
+    </div>
+  </section>
+
   <section id="view-meeting" class="view">
     <div class="meeting-room-wrap">
       <div class="meeting-room" id="meeting-room"></div>
@@ -97,6 +110,6 @@
   <div class="sheet-body" id="sheet-body"></div>
 </section>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
