@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:54:33Z",
+ "updated_at": "2026-12-21T03:55:07Z",
  "roles": {
   "builder": {
-   "status": "working",
-   "task": "تصليح ملاحظات ماين على النسخة الأولى",
-   "detail": "الفقاعات والأرقام والكاميرا",
-   "progress": 40,
-   "eta_minutes": 12,
-   "started_at": "2026-12-21T03:54:33Z",
-   "updated_at": "2026-12-21T03:54:33Z"
+   "status": "waiting",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "النسخة الحالية على abdallah5555.github.io/office",
+   "progress": 70,
+   "eta_minutes": 8,
+   "started_at": "2026-12-21T03:15:16Z",
+   "updated_at": "2026-12-21T03:55:07Z"
   },
   "content": {
    "status": "idle",
@@ -72,12 +72,12 @@
   },
   {
    "role": "builder",
-   "kind": "start",
-   "task": "تصليح ملاحظات ماين على النسخة الأولى",
-   "detail": "الفقاعات والأرقام والكاميرا",
-   "progress": 40,
-   "eta_minutes": 12,
-   "at": "2026-12-21T03:54:33Z"
+   "kind": "wait",
+   "task": "المرحلة ١+٢ خلصوا واتصلحوا — فاضل حركة الشخصيات وغرفة الاجتماعات",
+   "detail": "النسخة الحالية على abdallah5555.github.io/office",
+   "progress": 70,
+   "eta_minutes": 8,
+   "at": "2026-12-21T03:55:07Z"
   }
  ]
 }
