@@ -1,15 +1,15 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T03:47:07Z",
+ "updated_at": "2026-12-21T03:50:51Z",
  "roles": {
   "builder": {
    "status": "working",
    "task": "بناء مكتب الشركة الافتراضي",
-   "detail": "بختبر الشكل على مقاس موبايل",
-   "progress": 90,
-   "eta_minutes": 8,
+   "detail": "بظبط الوقت المتبقي والتاريخ",
+   "progress": 96,
+   "eta_minutes": 5,
    "started_at": "2026-12-21T03:15:16Z",
-   "updated_at": "2026-12-21T03:47:07Z"
+   "updated_at": "2026-12-21T03:50:51Z"
   },
   "content": {
    "status": "idle",
@@ -69,6 +69,15 @@
    "progress": 90,
    "eta_minutes": 8,
    "at": "2026-12-21T03:47:07Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "بظبط الوقت المتبقي والتاريخ",
+   "progress": 96,
+   "eta_minutes": 5,
+   "at": "2026-12-21T03:50:51Z"
   }
  ]
 }
