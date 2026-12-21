@@ -391,14 +391,15 @@
     const oldW = W, oldD = D;
     W = cols * 2.7 + 1.6;
     D = rows * 2.5 + 1.8;
+    const WALLMM = 2.1;
     const parts = [];
     parts.push(`<polygon points="${P(0, 0)} ${P(W, 0)} ${P(W, D)} ${P(0, D)}" fill="#efe3d1"/>`);
     for (let i = 1; i < W; i++) parts.push(`<line x1="${pt(i, 0).x}" y1="${pt(i, 0).y}" x2="${pt(i, D).x}" y2="${pt(i, D).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
     for (let j = 1; j < D; j++) parts.push(`<line x1="${pt(0, j).x}" y1="${pt(0, j).y}" x2="${pt(W, j).x}" y2="${pt(W, j).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
-    parts.push(`<polygon points="${P(0, 0, 0)} ${P(W, 0, 0)} ${P(W, 0, WALL)} ${P(0, 0, WALL)}" fill="#22364f"/>`);
-    parts.push(`<polygon points="${P(0, 0, 0)} ${P(0, D, 0)} ${P(0, D, WALL)} ${P(0, 0, WALL)}" fill="#1b2c47"/>`);
-    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(W, 0, WALL)}" fill="none" stroke="#3c5478" stroke-width="0.06"/>`);
-    parts.push(`<polyline points="${P(0, 0, WALL)} ${P(0, D, WALL)}" fill="none" stroke="#31486a" stroke-width="0.06"/>`);
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(W, 0, 0)} ${P(W, 0, WALLM)} ${P(0, 0, WALLM)}" fill="#22364f"/>`);
+    parts.push(`<polygon points="${P(0, 0, 0)} ${P(0, D, 0)} ${P(0, D, WALLM)} ${P(0, 0, WALLM)}" fill="#1b2c47"/>`);
+    parts.push(`<polyline points="${P(0, 0, WALLM)} ${P(W, 0, WALLM)}" fill="none" stroke="#3c5478" stroke-width="0.06"/>`);
+    parts.push(`<polyline points="${P(0, 0, WALLM)} ${P(0, D, WALLM)}" fill="none" stroke="#31486a" stroke-width="0.06"/>`);
     const wx0 = 1.2;
     parts.push(`<polygon points="${P(wx0, 0, 1.5)} ${P(wx0 + 2.0, 0, 1.5)} ${P(wx0 + 2.0, 0, 2.6)} ${P(wx0, 0, 2.6)}" fill="#8fc7e8" opacity=".85"/>`);
     parts.push(`<polygon points="${P(wx0, 0, 1.5)} ${P(wx0 + 2.0, 0, 1.5)} ${P(wx0 + 2.0, 0, 2.6)} ${P(wx0, 0, 2.6)}" fill="none" stroke="#16253c" stroke-width="0.06"/>`);
@@ -408,6 +409,13 @@
       const off = (cols - inRow) * 1.35;
       return Object.assign({}, r, { desk: [1.1 + off + col * 2.7, 1.1 + row * 2.5] });
     });
+    const rugX0 = Math.max(0.8, W * 0.22), rugX1 = Math.min(W - 0.8, W * 0.78);
+    parts.push(`<polygon points="${P(rugX0, D * 0.3)} ${P(rugX1, D * 0.3)} ${P(rugX1, D * 0.72)} ${P(rugX0, D * 0.72)}" fill="#e2cbb0" opacity=".5"/>`);
+    const pl = pt(0.55, D - 0.5, 0);
+    parts.push(`<g><ellipse cx="${pl.x.toFixed(2)}" cy="${pl.y.toFixed(2)}" rx="0.4" ry="0.18" fill="rgba(0,0,0,.15)"/>` +
+      `<polygon points="${P(0.3, D - 0.78, 0)} ${P(0.8, D - 0.78, 0)} ${P(0.8, D - 0.22, 0)} ${P(0.3, D - 0.22, 0)}" fill="#a8552f"/>` +
+      `<ellipse cx="${pl.x.toFixed(2)}" cy="${(pl.y - 0.5).toFixed(2)}" rx="0.38" ry="0.32" fill="#3f8f5f"/>` +
+      `<ellipse cx="${(pl.x - 0.2).toFixed(2)}" cy="${(pl.y - 0.68).toFixed(2)}" rx="0.24" ry="0.18" fill="#4ea36e"/></g>`);
     const stateMap = currentState.roles || {};
     const meeting = (currentState.meeting && currentState.meeting.roles) || [];
     const items = seated.map((r, i) => ({ role: r, i, depth: r.desk[0] + r.desk[1] }));
@@ -417,8 +425,8 @@
       const st = it.role.live ? (stateMap[it.role.id] || {}) : { status: "coming" };
       parts.push(person(it.role, st, meeting.includes(it.role.id), false));
     }
-    const pad = 0.55;
-    const a = pt(0, 0, WALL), b = pt(W, 0, WALL), c = pt(W, D), d = pt(0, D);
+    const pad = 0.4;
+    const a = pt(0, 0, WALLM), b = pt(W, 0, WALLM), c = pt(W, D), d = pt(0, D);
     const xs = [a.x, b.x, c.x, d.x], ys = [a.y, b.y, c.y, d.y];
     const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
     const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
