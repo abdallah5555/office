@@ -1,758 +1,766 @@
 {
-  "v": 1,
-  "updated_at": "2026-12-21T09:14:00Z",
-  "roles": {
-    "builder": {
-      "status": "working",
-      "task": "تعديلات الطلب والسرعة",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيقلل وقت النشر ويظبط الاختبارات"
-    },
-    "content": {
-      "status": "working",
-      "task": "إعادة إعلانات المناديب",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيحسّن جودة الكتابة"
-    },
-    "monitor": {
-      "status": "working",
-      "task": "حدود الخدمات",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيقلل الإنذارات الكدابة"
-    },
-    "researcher": {
-      "status": "working",
-      "task": "بحث يومي",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيوسّع مصادره"
-    },
-    "teacher": {
-      "status": "working",
-      "task": "مراجعة القواعد اليومية",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيحوّل الغلطات لقواعد أسرع"
-    },
-    "coordinator": {
-      "status": "working",
-      "task": "فحص التعارضات",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيقلل الوقت الضايع بين المشاريع"
-    },
-    "archivist": {
-      "status": "working",
-      "task": "أرشيف الشركة",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z",
-      "growth": "بيرتّب الملفات أسرع"
-    },
-    "analyst": {
-      "status": "idle",
-      "growth": "بيظبط دقة الأرقام",
-      "updated_at": "2026-12-21T05:27:20Z",
-      "dept": "main"
-    },
-    "auditor": {
-      "status": "working",
-      "task": "مراجعة القرارات",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z"
-    },
-    "checker": {
-      "status": "working",
-      "task": "فحص التسليمات",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z"
-    },
-    "dev": {
-      "status": "working",
-      "task": "تقرير يومي",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z"
-    },
-    "gapwatch": {
-      "status": "working",
-      "task": "رصد النواقص",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z"
-    },
-    "rival": {
-      "status": "working",
-      "task": "منافس اليوم",
-      "detail": "",
-      "progress": null,
-      "eta_minutes": null,
-      "started_at": "2026-12-21T06:05:03Z",
-      "updated_at": "2026-12-21T06:05:03Z"
-    }
+ "v": 1,
+ "updated_at": "2026-12-21T11:01:21Z",
+ "roles": {
+  "builder": {
+   "status": "working",
+   "task": "تعديلات الطلب والسرعة",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل وقت النشر ويظبط الاختبارات"
   },
-  "events": [
-    {
-      "role": "builder",
-      "kind": "start",
-      "task": "بناء مكتب الشركة الافتراضي",
-      "detail": "المرحلة ١: جدول حالات حقيقي لكل وكيل",
-      "progress": 0,
-      "eta_minutes": 40,
-      "at": "2026-12-21T03:15:16Z"
-    },
-    {
-      "role": "builder",
-      "kind": "progress",
-      "task": "بناء مكتب الشركة الافتراضي",
-      "detail": "الجدول والأمر اللي أي وكيل يكتب بيه حالته",
-      "progress": 35,
-      "eta_minutes": 35,
-      "at": "2026-12-21T03:25:16Z"
-    },
-    {
-      "role": "builder",
-      "kind": "progress",
-      "task": "بناء مكتب الشركة الافتراضي",
-      "detail": "أوضة أيزومترك + شخصيات + فقاعات",
-      "progress": 65,
-      "eta_minutes": 25,
-      "at": "2026-12-21T03:43:16Z"
-    },
-    {
-      "role": "builder",
-      "kind": "progress",
-      "task": "بناء مكتب الشركة الافتراضي",
-      "detail": "بختبر الشكل على مقاس موبايل",
-      "progress": 90,
-      "eta_minutes": 8,
-      "at": "2026-12-21T03:47:07Z"
-    },
-    {
-      "role": "builder",
-      "kind": "wait",
-      "task": "المرحلة ١+٢ خلصوا واتصلحوا — فاضل حركة الشخصيات وغرفة الاجتماعات",
-      "detail": "النسخة الحالية على abdallah5555.github.io/office",
-      "progress": 70,
-      "eta_minutes": 8,
-      "at": "2026-12-21T03:55:07Z"
-    },
-    {
-      "role": "researcher",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:01:07Z"
-    },
-    {
-      "role": "builder",
-      "kind": "start",
-      "task": "الاختبار الشامل — تغطية الأدوار السبعة",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 45,
-      "at": "2026-12-21T04:01:13Z"
-    },
-    {
-      "role": "content",
-      "kind": "start",
-      "task": "باقي بوستات الأسبوع الأول",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 30,
-      "at": "2026-12-21T04:01:15Z"
-    },
-    {
-      "role": "monitor",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:01:16Z"
-    },
-    {
-      "role": "researcher",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:01:18Z"
-    },
-    {
-      "role": "meeting",
-      "kind": "meeting",
-      "task": "خطة الأسبوع الجاي",
-      "detail": "اجتماع مع: builder, content, monitor, researcher",
-      "at": "2026-12-21T04:02:51Z"
-    },
-    {
-      "role": "content",
-      "kind": "idle",
-      "task": "باقي بوستات الأسبوع الأول",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:04:13Z"
-    },
-    {
-      "role": "builder",
-      "kind": "progress",
-      "task": "الاختبار الشامل — تغطية الأدوار السبعة",
-      "detail": null,
-      "progress": 55,
-      "eta_minutes": 30,
-      "at": "2026-12-21T04:04:15Z"
-    },
-    {
-      "role": "meeting",
-      "kind": "meeting",
-      "task": "مراجعة إطلاق الأسبوع",
-      "detail": "اجتماع مع: builder, content, monitor",
-      "at": "2026-12-21T04:06:57Z"
-    },
-    {
-      "role": "meeting",
-      "kind": "meeting",
-      "task": "اختبار الرجوع للمكاتب",
-      "detail": "اجتماع مع: builder, content, monitor",
-      "at": "2026-12-21T04:12:04Z"
-    },
-    {
-      "role": "teacher",
-      "kind": "start",
-      "task": "دفتر الأخطاء وقواعد الفريق",
-      "detail": "lessons.md في ريبو office",
-      "progress": 0,
-      "eta_minutes": 30,
-      "at": "2026-12-21T04:42:05Z"
-    },
-    {
-      "role": "coordinator",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:46:00Z"
-    },
-    {
-      "role": "builder",
-      "kind": "start",
-      "task": "التعديلات الجديدة وصفحتي السرعة",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 45,
-      "at": "2026-12-21T04:47:29Z"
-    },
-    {
-      "role": "content",
-      "kind": "start",
-      "task": "خطة الشهر الأول وتسليم الطابور",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 30,
-      "at": "2026-12-21T04:47:31Z"
-    },
-    {
-      "role": "teacher",
-      "kind": "start",
-      "task": "دفتر القواعد — النسخة النهائية",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 20,
-      "at": "2026-12-21T04:47:33Z"
-    },
-    {
-      "role": "coordinator",
-      "kind": "start",
-      "task": "فحص التعارضات",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": 5,
-      "at": "2026-12-21T04:47:35Z"
-    },
-    {
-      "role": "researcher",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:47:37Z"
-    },
-    {
-      "role": "meeting",
-      "kind": "meeting",
-      "task": "توزيع مهام النهاردة",
-      "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
-      "at": "2026-12-21T04:47:38Z"
-    },
-    {
-      "role": "content",
-      "kind": "done",
-      "task": "خطة الشهر الأول وتسليم الطابور",
-      "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
-      "progress": 100,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:52:32Z"
-    },
-    {
-      "role": "content",
-      "kind": "idle",
-      "task": "خطة الشهر الأول وتسليم الطابور",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:52:33Z"
-    },
-    {
-      "role": "builder",
-      "kind": "progress",
-      "task": "التعديلات الجديدة وصفحتي السرعة",
-      "detail": null,
-      "progress": 25,
-      "eta_minutes": 35,
-      "at": "2026-12-21T04:52:35Z"
-    },
-    {
-      "role": "teacher",
-      "kind": "done",
-      "task": "دفتر القواعد — النسخة النهائية",
-      "detail": "الدفتر اترفع",
-      "progress": 100,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:52:36Z"
-    },
-    {
-      "role": "teacher",
-      "kind": "idle",
-      "task": "دفتر القواعد — النسخة النهائية",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T04:52:37Z"
-    },
-    {
-      "role": "coordinator",
-      "kind": "progress",
-      "task": "فحص التعارضات",
-      "detail": null,
-      "progress": 100,
-      "eta_minutes": 1,
-      "at": "2026-12-21T04:52:39Z"
-    },
-    {
-      "role": "archivist",
-      "kind": "idle",
-      "task": "",
-      "detail": null,
-      "progress": 0,
-      "eta_minutes": null,
-      "at": "2026-12-21T05:03:14Z"
-    }
-  ],
-  "meeting": null,
-  "departments": [
-    {
-      "id": "main",
-      "name": "القسم الرئيسي",
-      "head": "coordinator",
-      "status": "working",
-      "now": "شغال على إدارة الشركة ومتابعة الأقسام.",
-      "members": [
-        "coordinator",
-        "teacher",
-        "researcher",
-        "monitor",
-        "archivist",
-        "analyst"
-      ],
-      "updated_at": "2026-12-21T06:05:03Z",
-      "floors": [
-        2
-      ],
-      "head_label": "كل الرؤساء"
-    },
-    {
-      "id": "zewoo",
-      "name": "زيو دليفري",
-      "head": "builder",
-      "status": "working",
-      "now": "شغال على تسريع أول فتح للتطبيق، وعلى إن النشر مايوقفش التطبيق عند الناس.",
-      "waiting": [
-        "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
-        "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
-      ],
-      "members": [
-        "builder",
-        "content",
-        "auditor",
-        "checker",
-        "rival"
-      ],
-      "updated_at": "2026-12-21T06:05:03Z",
-      "floors": [
-        1
-      ]
-    },
-    {
-      "id": "company-dev",
-      "name": "تطوير الشركة",
-      "status": "working",
-      "now": "بيحسّن القواعد والتقارير وسرعة الشغل.",
-      "members": [
-        "dev",
-        "gapwatch"
-      ],
-      "updated_at": "2026-12-21T06:05:03Z",
-      "floors": [
-        0
-      ],
-      "head": "dev"
-    }
-  ],
-  "resources": [
-    {
-      "name": "GitHub Actions",
-      "used": "٤٣ دقيقة",
-      "limit": "",
-      "percent": null,
-      "note": "مجاني (ريبو عام) · ٣٢ تشغيل"
-    },
-    {
-      "name": "Cloudflare Pages — zewoo",
-      "used": "٣٣",
-      "limit": "٥٠٠",
-      "percent": 7,
-      "note": ""
-    },
-    {
-      "name": "Cloudflare Pages — delivery",
-      "used": "٣٣",
-      "limit": "٥٠٠",
-      "percent": 7,
-      "note": ""
-    },
-    {
-      "name": "Cloudflare Pages — delivery-updates",
-      "used": "٣٢",
-      "limit": "٥٠٠",
-      "percent": 6,
-      "note": ""
-    },
-    {
-      "name": "Supabase",
-      "used": "مش مقاس",
-      "limit": "",
-      "percent": null,
-      "note": "داتابيز · خروج · تخزين · دوال — محتاج قياس"
-    },
-    {
-      "name": "Expo EAS",
-      "used": "١٥",
-      "limit": "١٥",
-      "percent": 100,
-      "note": "بناء Expo لحد ١ يناير"
-    }
-  ],
-  "resources_at": "٢١ ديسمبر ٧:٥٠",
-  "deliverables": [
-    {
-      "dept": "company-dev",
-      "title": "مبنى الشركة بالأدوار + بلوك «قرارات مفتوحة» على الصفحة",
-      "at": "2026-12-21T07:20:00+02:00",
-      "link": "https://abdallah5555.github.io/office/"
-    },
-    {
-      "dept": "company-dev",
-      "title": "دفتر القرارات المفتوحة — decisions.md",
-      "at": "2026-12-21T08:02:00+02:00"
-    },
-    {
-      "dept": "zewoo",
-      "title": "check_delivery.py — فحص التسليم قبل أي شغل",
-      "at": "2026-12-21T08:02:00+02:00",
-      "link": "https://raw.githubusercontent.com/abdallah5555/office/main/tools/check_delivery.py"
-    },
-    {
-      "dept": "main",
-      "title": "قايمة الموظفين الـ١٣ وتقسيمهم على ٣ أقسام",
-      "at": "2026-12-21T07:05:00+02:00"
-    },
-    {
-      "dept": "main",
-      "title": "جدول الخدمات المجانية للشركة (استضافة، قاعدة بيانات، صور)",
-      "at": "2026-12-21T06:50:00+02:00"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "خصم الكابتن اتسجل في مايغريشن",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0397_captain_cut_trigger.sql",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "نسبة القائد بقت اقتراح والأوبس بس بيكتب النافذة",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0398_captain_rate_is_ops_only.sql",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "صفحة الفريق + قاعدة الحالة بدليل",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0399_team_work_items.sql",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "صفحة الفريق شغالة على الموقع الحي",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://zewoo.pages.dev/admin/team",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "حارس النشر + سطور أرباح المندوب",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/commit/b7dde6c",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "تصحيح حالات الشغل بدليل ظاهر على الكارت",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/commit/822f821",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "الشهادة مربوطة في البناء",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/app.config.js",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "النشر بقى fail-closed",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/ota-publish.yml",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "publish-public اتنقل للريبو العام",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/publish-public.yml",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "builder",
-      "title": "طلب بناء APK 0.4.38",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/commit/553c38e",
-      "access": "open"
-    },
-    {
-      "dept": "main",
-      "by": "monitor",
-      "title": "قياس استهلاك سوبابيز بالأرقام",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://api.instinct.com/-/api/r/01MABN2BR1T29RY3AFZR0QSYEK/cloud-browser-20261221-063648.png?e=1797921409&s=416fea366e0967b282b41925b225e8d2",
-      "access": "temp",
-      "expires": "2026-12-22T08:36:00+02:00"
-    },
-    {
-      "dept": "main",
-      "by": "monitor",
-      "title": "سبب وقف النشر منع فواتير في جيت هوب مش كود",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/delivery/actions/runs/50754734640",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "monitor",
-      "title": "استهلاك جيت هوب ديسمبر (المبلغ في office-private) ومفيش وسيلة دفع",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/settings/billing/usage",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "monitor",
-      "title": "بوابة الفحوص من ٥ فشل من ١١ لآخر ١٢ نجاح",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/zewoo-build/actions/workflows/regression.yml",
-      "access": "open"
-    },
-    {
-      "dept": "main",
-      "by": "archivist",
-      "title": "بوت أرشيف الشركة شغال",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://t.me/archive_company_bot",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "checker",
-      "title": "تصحيح رقم الدعم على صفحة الخصوصية",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://zewoo.pages.dev/privacy",
-      "access": "open"
-    },
-    {
-      "dept": "zewoo",
-      "by": "checker",
-      "title": "الاختبارات على main واقفة بسبب الفواتير",
-      "at": "2026-12-21T11:14:00+02:00",
-      "link": "https://github.com/abdallah5555/delivery/actions/runs/50740704279",
-      "access": "login"
-    },
-    {
-      "dept": "company-dev",
-      "by": "gapwatch",
-      "title": "رصد النواقص — خط الأساس ومقياس الاكتشاف",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/ip00kj3xoqsj",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "auditor",
-      "title": "تعارضات قرارات زيو دليفري — ١ مفتوح · ١١ مقفول",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/aptbp4jj649e",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "monitor",
-      "title": "تقرير المراقب — حدود الخدمات المجانية وصحة النظام",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/g1ajvpn8ro53",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "researcher",
-      "title": "فحص علامة «زيو» التجارية في مصر",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/ksm514x3xzc8-zewoo",
-      "access": "login"
-    },
-    {
-      "dept": "company-dev",
-      "by": "dev",
-      "title": "سجل تنفيذ اقتراحات تطوير الشركة — ٢٠٪ منفذ · ٦٠٪ جزئي · ٢٠٪ لسه",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/0z78dj9dnd5r",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "rival",
-      "title": "المنافسين الثمانية وأرقامهم — ٨ منافسين و١٢ توصية",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/sz6070zfmk7f",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "checker",
-      "title": "قياس زمن أول تحميل التطبيق — ٣.٩ ثانية أول زيارة · ٢.٨ كاش دافي",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/w2t6qmermw8l-3-9",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "archivist",
-      "title": "أرشيف الشركة — ١٧٩ ملف في مكان واحد",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "teacher",
-      "title": "دفتر قواعد الشركة — ٢٥ قاعدة",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/3vgdi7vj45wx",
-      "access": "login"
-    },
-    {
-      "dept": "zewoo",
-      "by": "content",
-      "title": "خطة الشهر الأول — ٦٥ بوست على ٣٠ يوم",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/6581i3yybbzj",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "researcher",
-      "title": "تقرير الباحث الأسبوعي — ٧ لاعيبة في المنطقة و٣ توصيات",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/n24y9u4oxv75",
-      "access": "login"
-    },
-    {
-      "dept": "main",
-      "by": "researcher",
-      "title": "تقرير البنزين واقتصاديات المندوب",
-      "at": "2026-12-21T11:17:00+02:00",
-      "link": "https://files.instinct.com/xu1x6h86ebr5",
-      "access": "login"
-    }
-  ]
+  "content": {
+   "status": "working",
+   "task": "إعادة إعلانات المناديب",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيحسّن جودة الكتابة"
+  },
+  "monitor": {
+   "status": "working",
+   "task": "حدود الخدمات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل الإنذارات الكدابة"
+  },
+  "researcher": {
+   "status": "working",
+   "task": "بحث يومي",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيوسّع مصادره"
+  },
+  "teacher": {
+   "status": "working",
+   "task": "مراجعة القواعد اليومية",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيحوّل الغلطات لقواعد أسرع"
+  },
+  "coordinator": {
+   "status": "working",
+   "task": "فحص التعارضات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل الوقت الضايع بين المشاريع"
+  },
+  "archivist": {
+   "status": "working",
+   "task": "أرشيف الشركة",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيرتّب الملفات أسرع"
+  },
+  "analyst": {
+   "status": "idle",
+   "growth": "بيظبط دقة الأرقام",
+   "updated_at": "2026-12-21T05:27:20Z",
+   "dept": "main"
+  },
+  "auditor": {
+   "status": "working",
+   "task": "مراجعة القرارات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
+  },
+  "checker": {
+   "status": "working",
+   "task": "فحص التسليمات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
+  },
+  "dev": {
+   "status": "working",
+   "task": "تقرير يومي",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
+  },
+  "gapwatch": {
+   "status": "working",
+   "task": "رصد النواقص",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
+  },
+  "rival": {
+   "status": "working",
+   "task": "منافس اليوم",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
+  }
+ },
+ "events": [
+  {
+   "role": "builder",
+   "kind": "start",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "المرحلة ١: جدول حالات حقيقي لكل وكيل",
+   "progress": 0,
+   "eta_minutes": 40,
+   "at": "2026-12-21T03:15:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "الجدول والأمر اللي أي وكيل يكتب بيه حالته",
+   "progress": 35,
+   "eta_minutes": 35,
+   "at": "2026-12-21T03:25:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "أوضة أيزومترك + شخصيات + فقاعات",
+   "progress": 65,
+   "eta_minutes": 25,
+   "at": "2026-12-21T03:43:16Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "بناء مكتب الشركة الافتراضي",
+   "detail": "بختبر الشكل على مقاس موبايل",
+   "progress": 90,
+   "eta_minutes": 8,
+   "at": "2026-12-21T03:47:07Z"
+  },
+  {
+   "role": "builder",
+   "kind": "wait",
+   "task": "المرحلة ١+٢ خلصوا واتصلحوا — فاضل حركة الشخصيات وغرفة الاجتماعات",
+   "detail": "النسخة الحالية على abdallah5555.github.io/office",
+   "progress": 70,
+   "eta_minutes": 8,
+   "at": "2026-12-21T03:55:07Z"
+  },
+  {
+   "role": "researcher",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:01:07Z"
+  },
+  {
+   "role": "builder",
+   "kind": "start",
+   "task": "الاختبار الشامل — تغطية الأدوار السبعة",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 45,
+   "at": "2026-12-21T04:01:13Z"
+  },
+  {
+   "role": "content",
+   "kind": "start",
+   "task": "باقي بوستات الأسبوع الأول",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:01:15Z"
+  },
+  {
+   "role": "monitor",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:01:16Z"
+  },
+  {
+   "role": "researcher",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:01:18Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "خطة الأسبوع الجاي",
+   "detail": "اجتماع مع: builder, content, monitor, researcher",
+   "at": "2026-12-21T04:02:51Z"
+  },
+  {
+   "role": "content",
+   "kind": "idle",
+   "task": "باقي بوستات الأسبوع الأول",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:04:13Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "الاختبار الشامل — تغطية الأدوار السبعة",
+   "detail": null,
+   "progress": 55,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:04:15Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "مراجعة إطلاق الأسبوع",
+   "detail": "اجتماع مع: builder, content, monitor",
+   "at": "2026-12-21T04:06:57Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "اختبار الرجوع للمكاتب",
+   "detail": "اجتماع مع: builder, content, monitor",
+   "at": "2026-12-21T04:12:04Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "start",
+   "task": "دفتر الأخطاء وقواعد الفريق",
+   "detail": "lessons.md في ريبو office",
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:42:05Z"
+  },
+  {
+   "role": "coordinator",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:46:00Z"
+  },
+  {
+   "role": "builder",
+   "kind": "start",
+   "task": "التعديلات الجديدة وصفحتي السرعة",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 45,
+   "at": "2026-12-21T04:47:29Z"
+  },
+  {
+   "role": "content",
+   "kind": "start",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:47:31Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "start",
+   "task": "دفتر القواعد — النسخة النهائية",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 20,
+   "at": "2026-12-21T04:47:33Z"
+  },
+  {
+   "role": "coordinator",
+   "kind": "start",
+   "task": "فحص التعارضات",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 5,
+   "at": "2026-12-21T04:47:35Z"
+  },
+  {
+   "role": "researcher",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:47:37Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "توزيع مهام النهاردة",
+   "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
+   "at": "2026-12-21T04:47:38Z"
+  },
+  {
+   "role": "content",
+   "kind": "done",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
+   "progress": 100,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:32Z"
+  },
+  {
+   "role": "content",
+   "kind": "idle",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:33Z"
+  },
+  {
+   "role": "builder",
+   "kind": "progress",
+   "task": "التعديلات الجديدة وصفحتي السرعة",
+   "detail": null,
+   "progress": 25,
+   "eta_minutes": 35,
+   "at": "2026-12-21T04:52:35Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "done",
+   "task": "دفتر القواعد — النسخة النهائية",
+   "detail": "الدفتر اترفع",
+   "progress": 100,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:36Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "idle",
+   "task": "دفتر القواعد — النسخة النهائية",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:37Z"
+  },
+  {
+   "role": "coordinator",
+   "kind": "progress",
+   "task": "فحص التعارضات",
+   "detail": null,
+   "progress": 100,
+   "eta_minutes": 1,
+   "at": "2026-12-21T04:52:39Z"
+  },
+  {
+   "role": "archivist",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T05:03:14Z"
+  }
+ ],
+ "meeting": null,
+ "departments": [
+  {
+   "id": "main",
+   "name": "القسم الرئيسي",
+   "head": "coordinator",
+   "status": "working",
+   "now": "شغال على إدارة الشركة ومتابعة الأقسام.",
+   "members": [
+    "coordinator",
+    "teacher",
+    "researcher",
+    "monitor",
+    "archivist",
+    "analyst"
+   ],
+   "updated_at": "2026-12-21T06:05:03Z",
+   "floors": [
+    2
+   ],
+   "head_label": "كل الرؤساء"
+  },
+  {
+   "id": "zewoo",
+   "name": "زيو دليفري",
+   "head": "builder",
+   "status": "working",
+   "now": "شغال على تسريع أول فتح للتطبيق، وعلى إن النشر مايوقفش التطبيق عند الناس.",
+   "waiting": [
+    "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
+    "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
+   ],
+   "members": [
+    "builder",
+    "content",
+    "auditor",
+    "checker",
+    "rival"
+   ],
+   "updated_at": "2026-12-21T06:05:03Z",
+   "floors": [
+    1
+   ]
+  },
+  {
+   "id": "company-dev",
+   "name": "تطوير الشركة",
+   "status": "working",
+   "now": "بيحسّن القواعد والتقارير وسرعة الشغل.",
+   "members": [
+    "dev",
+    "gapwatch"
+   ],
+   "updated_at": "2026-12-21T06:05:03Z",
+   "floors": [
+    0
+   ],
+   "head": "dev"
+  }
+ ],
+ "resources": [
+  {
+   "name": "GitHub Actions",
+   "used": "٤٣ دقيقة",
+   "limit": "",
+   "percent": null,
+   "note": "مجاني (ريبو عام) · ٣٢ تشغيل"
+  },
+  {
+   "name": "Cloudflare Pages — zewoo",
+   "used": "٣٣",
+   "limit": "٥٠٠",
+   "percent": 7,
+   "note": ""
+  },
+  {
+   "name": "Cloudflare Pages — delivery",
+   "used": "٣٣",
+   "limit": "٥٠٠",
+   "percent": 7,
+   "note": ""
+  },
+  {
+   "name": "Cloudflare Pages — delivery-updates",
+   "used": "٣٢",
+   "limit": "٥٠٠",
+   "percent": 6,
+   "note": ""
+  },
+  {
+   "name": "Supabase",
+   "used": "مش مقاس",
+   "limit": "",
+   "percent": null,
+   "note": "داتابيز · خروج · تخزين · دوال — محتاج قياس"
+  },
+  {
+   "name": "Expo EAS",
+   "used": "١٥",
+   "limit": "١٥",
+   "percent": 100,
+   "note": "بناء Expo لحد ١ يناير"
+  }
+ ],
+ "resources_at": "٢١ ديسمبر ٧:٥٠",
+ "deliverables": [
+  {
+   "dept": "company-dev",
+   "title": "مبنى الشركة بالأدوار + بلوك «قرارات مفتوحة» على الصفحة",
+   "at": "2026-12-21T07:20:00+02:00",
+   "link": "https://abdallah5555.github.io/office/"
+  },
+  {
+   "dept": "company-dev",
+   "title": "دفتر القرارات المفتوحة — decisions.md",
+   "at": "2026-12-21T08:02:00+02:00"
+  },
+  {
+   "dept": "zewoo",
+   "title": "check_delivery.py — فحص التسليم قبل أي شغل",
+   "at": "2026-12-21T08:02:00+02:00",
+   "link": "https://raw.githubusercontent.com/abdallah5555/office/main/tools/check_delivery.py"
+  },
+  {
+   "dept": "main",
+   "title": "قايمة الموظفين الـ١٣ وتقسيمهم على ٣ أقسام",
+   "at": "2026-12-21T07:05:00+02:00"
+  },
+  {
+   "dept": "main",
+   "title": "جدول الخدمات المجانية للشركة (استضافة، قاعدة بيانات، صور)",
+   "at": "2026-12-21T06:50:00+02:00"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "خصم الكابتن اتسجل في مايغريشن",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0397_captain_cut_trigger.sql",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "نسبة القائد بقت اقتراح والأوبس بس بيكتب النافذة",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0398_captain_rate_is_ops_only.sql",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "صفحة الفريق + قاعدة الحالة بدليل",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0399_team_work_items.sql",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "صفحة الفريق شغالة على الموقع الحي",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://zewoo.pages.dev/admin/team",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "حارس النشر + سطور أرباح المندوب",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/commit/b7dde6c",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "تصحيح حالات الشغل بدليل ظاهر على الكارت",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/commit/822f821",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "الشهادة مربوطة في البناء",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/blob/main/app.config.js",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "النشر بقى fail-closed",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/ota-publish.yml",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "publish-public اتنقل للريبو العام",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/publish-public.yml",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "طلب بناء APK 0.4.38",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/commit/553c38e",
+   "access": "open"
+  },
+  {
+   "dept": "main",
+   "by": "monitor",
+   "title": "قياس استهلاك سوبابيز بالأرقام",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://api.instinct.com/-/api/r/01MABN2BR1T29RY3AFZR0QSYEK/cloud-browser-20261221-063648.png?e=1797921409&s=416fea366e0967b282b41925b225e8d2",
+   "access": "temp",
+   "expires": "2026-12-22T08:36:00+02:00"
+  },
+  {
+   "dept": "main",
+   "by": "monitor",
+   "title": "سبب وقف النشر منع فواتير في جيت هوب مش كود",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/delivery/actions/runs/50754734640",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "monitor",
+   "title": "استهلاك جيت هوب ديسمبر (المبلغ في office-private) ومفيش وسيلة دفع",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/settings/billing/usage",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "monitor",
+   "title": "بوابة الفحوص من ٥ فشل من ١١ لآخر ١٢ نجاح",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/zewoo-build/actions/workflows/regression.yml",
+   "access": "open"
+  },
+  {
+   "dept": "main",
+   "by": "archivist",
+   "title": "بوت أرشيف الشركة شغال",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://t.me/archive_company_bot",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "checker",
+   "title": "تصحيح رقم الدعم على صفحة الخصوصية",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://zewoo.pages.dev/privacy",
+   "access": "open"
+  },
+  {
+   "dept": "zewoo",
+   "by": "checker",
+   "title": "الاختبارات على main واقفة بسبب الفواتير",
+   "at": "2026-12-21T11:14:00+02:00",
+   "link": "https://github.com/abdallah5555/delivery/actions/runs/50740704279",
+   "access": "login"
+  },
+  {
+   "dept": "company-dev",
+   "by": "gapwatch",
+   "title": "رصد النواقص — خط الأساس ومقياس الاكتشاف",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/ip00kj3xoqsj",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "auditor",
+   "title": "تعارضات قرارات زيو دليفري — ١ مفتوح · ١١ مقفول",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/aptbp4jj649e",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "monitor",
+   "title": "تقرير المراقب — حدود الخدمات المجانية وصحة النظام",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/g1ajvpn8ro53",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "researcher",
+   "title": "فحص علامة «زيو» التجارية في مصر",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/ksm514x3xzc8-zewoo",
+   "access": "login"
+  },
+  {
+   "dept": "company-dev",
+   "by": "dev",
+   "title": "سجل تنفيذ اقتراحات تطوير الشركة — ٢٠٪ منفذ · ٦٠٪ جزئي · ٢٠٪ لسه",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/0z78dj9dnd5r",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "rival",
+   "title": "المنافسين الثمانية وأرقامهم — ٨ منافسين و١٢ توصية",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/sz6070zfmk7f",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "checker",
+   "title": "قياس زمن أول تحميل التطبيق — ٣.٩ ثانية أول زيارة · ٢.٨ كاش دافي",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/w2t6qmermw8l-3-9",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "archivist",
+   "title": "أرشيف الشركة — ١٧٩ ملف في مكان واحد",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "teacher",
+   "title": "دفتر قواعد الشركة — ٢٥ قاعدة",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/3vgdi7vj45wx",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "content",
+   "title": "خطة الشهر الأول — ٦٥ بوست على ٣٠ يوم",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/6581i3yybbzj",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "researcher",
+   "title": "تقرير الباحث الأسبوعي — ٧ لاعيبة في المنطقة و٣ توصيات",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/n24y9u4oxv75",
+   "access": "login"
+  },
+  {
+   "dept": "main",
+   "by": "researcher",
+   "title": "تقرير البنزين واقتصاديات المندوب",
+   "at": "2026-12-21T11:17:00+02:00",
+   "link": "https://files.instinct.com/xu1x6h86ebr5",
+   "access": "login"
+  },
+  {
+   "dept": "zewoo",
+   "by": "builder",
+   "title": "مسار الشهادة في app.config.js + حارس الـruntime في ota-publish + نشر 0.4.38 على الرابط الثابت + الجولة البصرية على ٣٩٠",
+   "at": "2026-12-21T11:01:21Z",
+   "link": "https://files.instinct.com/9ik7himpa3vl",
+   "access": "login"
+  }
+ ]
 }
