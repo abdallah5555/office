@@ -391,7 +391,7 @@
     const oldW = W, oldD = D;
     W = cols * 2.7 + 1.6;
     D = rows * 2.5 + 1.8;
-    const WALLMM = 2.1;
+    const WALLM = 2.1;
     const parts = [];
     parts.push(`<polygon points="${P(0, 0)} ${P(W, 0)} ${P(W, D)} ${P(0, D)}" fill="#efe3d1"/>`);
     for (let i = 1; i < W; i++) parts.push(`<line x1="${pt(i, 0).x}" y1="${pt(i, 0).y}" x2="${pt(i, D).x}" y2="${pt(i, D).y}" stroke="#e3d5c0" stroke-width="0.02"/>`);
