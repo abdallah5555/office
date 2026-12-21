@@ -568,23 +568,27 @@
       if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش ${own} ${span(g)}`;
       return `${AR(g.n)} ${word} مفيش ${own} متسجل`;
     });
-    let working = 0, silent = 0, none = 0;
-    const stamps = {};
+    let produced = 0, silent = 0, none = 0, lastOut = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
       const act = roleActivity(r.id);
-      if (act.tone === "working") working++;
+      if (act.tone === "working") produced++;
       else if (act.tone === "silent") silent++;
-      else if (act.tone === "none") none++;
-      if (act.at) stamps[act.at] = (stamps[act.at] || 0) + 1;
+      else none++;
+      if (act.at && act.at > lastOut) lastOut = act.at;
     }
-    const bits = [`${AR(working)} شغال`, `${AR(silent)} ساكت`, `${AR(none)} مفيش حدث`];
-    const stampList = Object.keys(stamps).map(Number).sort((x, y) => y - x);
-    if (stampList.length && stamps[stampList[0]] >= 6) {
-      bits.push(`آخر حدث مسجل لمعظمهم ${whenAr(new Date(stampList[0]).toISOString())}`);
-    }
+    const delivAll = (currentState.deliverables || []).filter(x => x && x.at && Date.parse(x.at));
+    const day0 = new Date(NOW); day0.setHours(0, 0, 0, 0);
+    const todayN = delivAll.filter(x => Date.parse(x.at) >= day0.getTime()).length;
+    const prodBit = produced === 0 ? "مفيش دور أنتج في آخر ساعة"
+      : produced === 1 ? "دور واحد أنتج في آخر ساعة"
+      : produced === 2 ? "دورين أنتجوا في آخر ساعة"
+      : `${AR(produced)} أدوار أنتجوا في آخر ساعة`;
+    const bits = [prodBit, `${AR(silent)} ساكت`, `${AR(none)} مفيش مخرج`];
+    if (todayN) bits.push(`${AR(todayN)} مخرج النهاردة`);
+    if (lastOut) bits.push(`آخر مخرج ${stampShort(lastOut)}`);
     document.getElementById("summary").textContent = bits.join(" · ");
-    document.title = working ? `(${AR(working)}) مكتب الشركة` : "مكتب الشركة";
+    document.title = produced ? `(${AR(produced)}) مكتب الشركة` : "مكتب الشركة";
   }
 
 
@@ -630,28 +634,50 @@
 
   const EVENT_AR = { start: "بدأ", progress: "شغال على", done: "خلّص", wait: "مستني", note: "ملاحظة", idle: "وقف", deliverable: "سلّم" };
 
-  /* a role is "working" only when a real event says so within the hour */
+  /* a role's state is computed from its last recorded output, never from a typed status */
   function roleActivity(id) {
-    const ev = roleLastEvent(id);
     const out = roleOuts(id);
-    let lastAt = ev ? Date.parse(ev.at) : 0;
-    let lastKind = ev ? ev.kind : null;
+    const ev = roleLastEvent(id);
     if (out.length) {
-      const dAt = Date.parse(out[0].at);
-      if (dAt > lastAt) { lastAt = dAt; lastKind = "deliverable"; }
+      const at = Date.parse(out[0].at);
+      const mins = Math.max(0, Math.round((NOW - at) / 60000));
+      const info = { kind: "deliverable", at: at, mins: mins, ev: ev, out: out[0] };
+      if (mins <= 60) return Object.assign(info, { tone: "working", label: "شغال — أنتج خلال الساعة" });
+      return Object.assign(info, { tone: "silent", label: "ساكت " + agoAr(at) });
     }
-    if (!lastAt) return { tone: "none", label: "مفيش حدث مسجل", kind: null, at: null };
-    const mins = Math.max(0, Math.round((NOW - lastAt) / 60000));
-    const info = { kind: lastKind, at: lastAt, mins };
-    if (lastKind === "done" || lastKind === "idle") return Object.assign(info, { tone: "idle", label: "خلّص آخر شغلانة" });
-    if (mins <= 60) return Object.assign(info, { tone: "working", label: "شغال" });
-    return Object.assign(info, { tone: "silent", label: "ساكت " + agoAr(lastAt) });
+    if (ev) {
+      const at = Date.parse(ev.at);
+      return { tone: "none", kind: ev.kind, at: at, mins: Math.max(0, Math.round((NOW - at) / 60000)), ev: ev, out: null, label: "مفيش مخرج" };
+    }
+    return { tone: "none", kind: null, at: null, mins: null, ev: null, out: null, label: "مفيش مخرج" };
   }
 
+  /* the line under a name: the recorded output that decides the state, or the last event as extra info */
   function eventLine(act) {
-    if (!act.at) return "مفيش حدث مسجل باسمه";
-    const k = EVENT_AR[act.kind] || "حدث";
-    return `${k} · ${whenAr(new Date(act.at).toISOString())} · ${agoAr(act.at)}`;
+    if (act && act.out) {
+      const at = Date.parse(act.out.at);
+      return `آخر مخرج · ${whenAr(act.out.at)} · ${agoAr(at)}`;
+    }
+    if (act && act.ev) {
+      const k = EVENT_AR[act.ev.kind] || "حدث";
+      const at = Date.parse(act.ev.at);
+      return `آخر حدث: ${k} · ${whenAr(act.ev.at)} · ${agoAr(at)} — مفيش مخرج مسجل`;
+    }
+    return "مفيش مخرج مسجل باسمه";
+  }
+
+  /* short stamp: time only when it is today */
+  function stampShort(t) {
+    if (!t) return "";
+    const d = new Date(t);
+    const n = new Date(NOW);
+    if (d.toDateString() === n.toDateString()) {
+      const h = d.getHours();
+      const ampm = h < 12 ? "ص" : "م";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${AR(h12)}:${AR(String(d.getMinutes()).padStart(2, "0"))} ${ampm}`;
+    }
+    return whenAr(new Date(t).toISOString());
   }
 
   function roleOuts(id) {
@@ -747,7 +773,7 @@
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
         if (!r) return "";
-        const ms = roleOwn(id) ? "working" : "idle";
+        const ms = dataUnknown() ? "idle" : (roleActivity(id).tone === "working" ? "working" : "idle");
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
       return `<div class="card p-card dept-card">
