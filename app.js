@@ -1275,7 +1275,7 @@
       const got = await fetchState();
       const data = got.data;
       const prevMeeting = currentState.meeting;
-      DATA_FRESH = (got.via === "api");
+      DATA_FRESH = (got.via === "api" || got.via === "raw");
       currentState = {
         roles: data.roles || {},
         events: Array.isArray(data.events) ? data.events : [],
@@ -1344,6 +1344,7 @@
     const cached = readCache();
     if (cached) {
       currentState = cached;
+      DATA_FRESH = true;   /* dated records render truthfully from cache; the bar says it is a saved copy */
       lastGoodAt = cached.updated_at || null;
       renderAll();
       showBar("بتعرض آخر نسخة محفوظة — بيتحدّث…");
