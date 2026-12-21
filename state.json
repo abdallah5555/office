@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T18:19:33Z",
+  "updated_at": "2026-12-21T18:23:39Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -534,34 +534,39 @@
       "dept": "company-dev",
       "title": "مبنى الشركة بالأدوار + بلوك «قرارات مفتوحة» على الصفحة",
       "at": "2026-12-21T07:20:00+02:00",
-      "link": "https://abdallah5555.github.io/office/"
+      "link": "https://abdallah5555.github.io/office/",
+      "byName": "مكتب الشركة"
     },
     {
       "dept": "company-dev",
       "title": "دفتر القرارات المفتوحة — decisions.md",
       "at": "2026-12-21T08:02:00+02:00",
       "link": "https://github.com/abdallah5555/office/blob/main/decisions.md",
-      "access": "open"
+      "access": "open",
+      "byName": "مكتب الشركة"
     },
     {
       "dept": "zewoo",
       "title": "check_delivery.py — فحص التسليم قبل أي شغل",
       "at": "2026-12-21T08:02:00+02:00",
-      "link": "https://raw.githubusercontent.com/abdallah5555/office/main/tools/check_delivery.py"
+      "link": "https://raw.githubusercontent.com/abdallah5555/office/main/tools/check_delivery.py",
+      "byName": "مكتب الشركة"
     },
     {
       "dept": "main",
       "title": "قايمة الموظفين الـ١٣ وتقسيمهم على ٣ أقسام",
       "at": "2026-12-21T07:05:00+02:00",
       "link": "https://github.com/abdallah5555/office/blob/main/team.md",
-      "access": "open"
+      "access": "open",
+      "byName": "مكتب الشركة"
     },
     {
       "dept": "main",
       "title": "جدول الخدمات المجانية للشركة (استضافة، قاعدة بيانات، صور)",
       "at": "2026-12-21T06:50:00+02:00",
       "link": "https://github.com/abdallah5555/office/blob/main/free-services.md",
-      "access": "open"
+      "access": "open",
+      "byName": "مكتب الشركة"
     },
     {
       "dept": "zewoo",
