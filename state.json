@@ -393,7 +393,7 @@
     {
       "id": "main",
       "name": "القسم الرئيسي",
-      "head": null,
+      "head": "coordinator",
       "status": "working",
       "now": "شغال على إدارة الشركة ومتابعة الأقسام.",
       "members": [

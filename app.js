@@ -563,6 +563,13 @@
     return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, lastAt: t };
   }
 
+  function waitHead(n) {
+    if (n === 1) return "مستني قرار عبدالله في حاجة واحدة:";
+    if (n === 2) return "مستني قرار عبدالله في حاجتين:";
+    if (n <= 10) return `مستني قرار عبدالله في ${AR(n)} حاجات:`;
+    return `مستني قرار عبدالله في ${AR(n)} حاجة:`;
+  }
+
   function needsProof(o) {
     const st = o.status || "idle";
     if (st !== "working" && st !== "waiting") return false;
@@ -642,7 +649,7 @@
         </div>
         <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
         ${fresh && d.now ? `<div class="p-line">${esc(d.now)}</div>` : ""}
-        ${(fresh && d.waiting && d.waiting.length) ? `<div class="p-wait"><b>مستني قرار عبدالله في ${AR(d.waiting.length)} حاجات:</b><ul class="p-wait-list">${d.waiting.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+        ${(fresh && d.waiting && d.waiting.length) ? `<div class="p-wait"><b>${waitHead(d.waiting.length)}</b><ul class="p-wait-list">${d.waiting.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
         ${members ? `<div class="p-members">${members}</div>` : ""}
       </div>`;
     }).join("");
