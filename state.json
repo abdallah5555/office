@@ -522,13 +522,6 @@
       "at": "2026-12-21T06:50:00+02:00"
     },
     {
-      "dept": "main",
-      "by": "teacher",
-      "title": "دفتر الدروس lessons.md — قواعد الشغل المتعلمة",
-      "at": "2026-12-21T06:52:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/lessons.md"
-    },
-    {
       "dept": "zewoo",
       "by": "builder",
       "title": "خصم الكابتن اتسجل في مايغريشن",
@@ -666,52 +659,100 @@
       "access": "login"
     },
     {
-      "dept": "zewoo",
-      "by": "auditor",
-      "title": "تعارضات القرارات — ١ مفتوح · ١١ مقفول",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/conflicts.md",
-      "access": "open"
-    },
-    {
       "dept": "company-dev",
       "by": "gapwatch",
       "title": "رصد النواقص — خط الأساس ومقياس الاكتشاف",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/company-dev/gaps-baseline.md",
-      "access": "open"
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/ip00kj3xoqsj",
+      "access": "login"
     },
     {
-      "dept": "company-dev",
-      "by": "dev",
-      "title": "سجل تنفيذ اقتراحات قسم تطوير الشركة",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/company-dev/tracker.md",
-      "access": "open"
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "تعارضات قرارات زيو دليفري — ١ مفتوح · ١١ مقفول",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/aptbp4jj649e",
+      "access": "login"
     },
     {
       "dept": "main",
-      "by": "archivist",
-      "title": "أرشيف الشركة — الدليل والفهرس الكامل (١٧٩ ملف)",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/archive/ARCHIVE.md",
-      "access": "open"
+      "by": "monitor",
+      "title": "تقرير المراقب — حدود الخدمات المجانية وصحة النظام",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/g1ajvpn8ro53",
+      "access": "login"
     },
     {
       "dept": "main",
       "by": "researcher",
-      "title": "فحص علامة «زيو / Zewoo» التجارية في مصر",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/research/trademark-check.md",
-      "access": "open"
+      "title": "فحص علامة «زيو» التجارية في مصر",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/ksm514x3xzc8-zewoo",
+      "access": "login"
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "سجل تنفيذ اقتراحات تطوير الشركة — ٢٠٪ منفذ · ٦٠٪ جزئي · ٢٠٪ لسه",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/0z78dj9dnd5r",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "المنافسين الثمانية وأرقامهم — ٨ منافسين و١٢ توصية",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/sz6070zfmk7f",
+      "access": "login"
     },
     {
       "dept": "zewoo",
       "by": "checker",
-      "title": "قياس زمن أول تحميل (السبلايش) — ٢١ ديسمبر ٢٠٢٦",
-      "at": "2026-12-21T11:16:00+02:00",
-      "link": "https://github.com/abdallah5555/office/blob/main/zewoo/splash-timing.md",
-      "access": "open"
+      "title": "قياس زمن أول تحميل التطبيق — ٣.٩ ثانية أول زيارة · ٢.٨ كاش دافي",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/w2t6qmermw8l-3-9",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "archivist",
+      "title": "أرشيف الشركة — ١٧٩ ملف في مكان واحد",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "teacher",
+      "title": "دفتر قواعد الشركة — ٢٥ قاعدة",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/3vgdi7vj45wx",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "خطة الشهر الأول — ٦٥ بوست على ٣٠ يوم",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/6581i3yybbzj",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "تقرير الباحث الأسبوعي — ٧ لاعيبة في المنطقة و٣ توصيات",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/n24y9u4oxv75",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "تقرير البنزين واقتصاديات المندوب",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/xu1x6h86ebr5",
+      "access": "login"
     }
   ]
 }
