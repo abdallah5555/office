@@ -535,3 +535,8 @@ body{
 .c-count.zero{color:#8a8272}
 .c-count.unknown{color:#a33126}
 .o-meta{font-size:9px;font-weight:700;color:#8a8272}
+
+/* cards must never push the page wider than the phone */
+.team > .card,.team > .card .c-main{min-width:0}
+.team > .card{width:100%}
+.card .c-task{max-width:100%}
