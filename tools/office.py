@@ -116,7 +116,7 @@ def main():
             msg = "office: meeting ended"
         else:
             who = [w.strip() for w in (args.detail or "").split(",") if w.strip() in ROLES]
-            state["meeting"] = {"topic": args.task or args.task_text or "اجتماع", "roles": who, "started_at": at}
+            state["meeting"] = {"topic": args.task or args.role or "اجتماع", "roles": who, "started_at": at}
             state["events"].append({"role": "meeting", "kind": "note", "task": state["meeting"]["topic"],
                                     "detail": "اجتماع مع: " + (", ".join(who) if who else "الفريق"), "at": at})
             state["events"] = state["events"][-MAX_EVENTS:]
