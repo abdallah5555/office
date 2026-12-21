@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T21:56:38Z",
+  "updated_at": "2026-12-21T22:06:56Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -1087,6 +1087,15 @@
       "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
       "access": "open",
       "issue": 33
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "عتبات 70% لكل خدمة بالأرقام",
+      "at": "2026-12-21T22:21:18+02:00",
+      "link": "https://files.instinct.com/r1ofwg5bmluz",
+      "access": "login",
+      "issue": 41
     }
   ]
 }
