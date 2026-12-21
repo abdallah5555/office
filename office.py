@@ -69,22 +69,24 @@ def api(method, url, data=None, headers=None):
 
 
 def read_state():
-    """Read state.json fresh (bypassing the CDN cache), plus its sha."""
-    try:
-        req = urllib.request.Request(f"{RAW}?t={int(time.time()*1000)}", headers={"Cache-Control": "no-cache"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            state = json.loads(r.read().decode("utf-8"))
-    except Exception:
-        state = {"v": 1, "roles": {}, "events": []}
-    sha = None
+    """Read state.json through the API (never the CDN) and its sha.
+
+    A failed read must stop the run: writing back an empty state would erase
+    every recorded output, so there is no fallback here on purpose.
+    """
     try:
         meta = api("GET", f"{API}/repos/{OWNER}/{REPO}/contents/{PATH}?ref={BRANCH}",
                    headers={"Authorization": f"Bearer {token()}"})
-        sha = meta.get("sha")
     except urllib.error.HTTPError as e:
-        if e.code != 404:
-            raise
-    return state, sha
+        sys.exit(f"couldn't read {PATH} (HTTP {e.code}) — nothing was written, try again")
+    except Exception as e:
+        sys.exit(f"couldn't read {PATH} ({e}) — nothing was written, try again")
+    import base64 as _b64
+    try:
+        state = json.loads(_b64.b64decode(meta["content"]).decode("utf-8"))
+    except Exception as e:
+        sys.exit(f"{PATH} came back unreadable ({e}) — nothing was written, try again")
+    return state, meta.get("sha")
 
 
 def write_state(state, sha, message):
