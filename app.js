@@ -121,8 +121,8 @@
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
     const act = roleActivity(role.id);
-    const status = !role.live ? "coming" : act.tone === "working" ? "working" : "idle";
-    const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
+    const status = !role.live ? "coming" : act.tone === "active" ? "working" : act.tone === "late" ? "waiting" : act.tone === "nosched" ? "idle" : "idle";
+    const ringColor = !role.live ? "#8b94a4" : act.tone === "active" ? "#2f9e6b" : act.tone === "late" ? "#c0392b" : act.tone === "nosched" ? "#d9a441" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
     let extra = "";
     if (returning) {
@@ -282,9 +282,7 @@
     const r = ROLE_BY_ID[id];
     if (!r) return "idle";
     if (!r.live) return "coming";
-    const st = (currentState.roles || {})[id];
-    if (!st || !st.status) return "idle";
-    return st.status;
+    return roleActivity(id).tone;
   }
 
   /* ---------------- bubbles ---------------- */
@@ -481,18 +479,15 @@
     const card = document.getElementById("focus-card");
     if (!focusId) { card.hidden = true; return; }
     const r = ROLE_BY_ID[focusId];
-    const st = (currentState.roles || {})[focusId] || {};
-    const status = roleStatus(focusId);
-    const prog = Math.max(0, Math.min(100, Number(st.progress) || 0));
-    const task = status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "مفيش شغل حاليًا");
+    const act = roleActivity(focusId);
+    const sch = schedLine(focusId);
     card.innerHTML = `<div class="fc-top">
-        <span class="fc-dot ${status}"></span>
+        <span class="fc-dot ${act.tone}"></span>
         <span class="fc-name">${esc(r.name)}</span>
-        <span class="fc-state">${STATUS_AR[status]}</span>
+        <span class="fc-state">${esc(act.label)}</span>
       </div>
-      <div class="fc-task">${esc(task)}</div>
-      ${status === "working" || status === "waiting" ? `<div class="fc-bar ${status}"><i style="width:${prog}%"></i></div>
-      <div class="fc-meta"><span>${AR(prog)}%</span><span>${esc(status === "waiting" ? "" : fmtLeft(leftSeconds(st)))}</span></div>` : ""}`;
+      <div class="fc-task">${esc(outLine(focusId))}</div>
+      <div class="fc-meta"><span class="${sch.warn ? "is-warn" : ""}">${esc(sch.text)}</span></div>`;
     card.hidden = false;
   }
 
@@ -568,23 +563,27 @@
       if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش ${own} ${span(g)}`;
       return `${AR(g.n)} ${word} مفيش ${own} متسجل`;
     });
-    let produced = 0, silent = 0, none = 0, lastOut = 0;
+    let produced = 0, silent = 0, nosched = 0, late = 0, none = 0, lastOut = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
       const act = roleActivity(r.id);
-      if (act.tone === "working") produced++;
+      if (act.tone === "active") produced++;
       else if (act.tone === "silent") silent++;
+      else if (act.tone === "nosched") nosched++;
+      else if (act.tone === "late") late++;
       else none++;
       if (act.at && act.at > lastOut) lastOut = act.at;
     }
     const delivAll = (currentState.deliverables || []).filter(x => x && x.at && Date.parse(x.at));
     const day0 = new Date(NOW); day0.setHours(0, 0, 0, 0);
     const todayN = delivAll.filter(x => Date.parse(x.at) >= day0.getTime()).length;
-    const prodBit = produced === 0 ? "مفيش دور أنتج في آخر ساعة"
-      : produced === 1 ? "دور واحد أنتج في آخر ساعة"
-      : produced === 2 ? "دورين أنتجوا في آخر ساعة"
-      : `${AR(produced)} أدوار أنتجوا في آخر ساعة`;
-    const bits = [prodBit, `${AR(silent)} ساكت`, `${AR(none)} مفيش مخرج`];
+    const prodBit = produced === 0 ? "مفيش دور بيشتغل"
+      : produced === 1 ? "دور واحد بيشتغل"
+      : produced === 2 ? "دورين بيشتغلوا"
+      : `${AR(produced)} أدوار بتشتغل`;
+    const bits = [prodBit, `${AR(silent)} ساكت`, `${AR(nosched)} من غير جدولة`];
+    if (late) bits.push(`${AR(late)} متأخر`);
+    if (none) bits.push(`${AR(none)} مفيش مخرج`);
     if (todayN) bits.push(`${AR(todayN)} مخرج النهاردة`);
     if (lastOut) bits.push(`آخر مخرج ${stampShort(lastOut)}`);
     document.getElementById("summary").textContent = bits.join(" · ");
@@ -634,22 +633,53 @@
 
   const EVENT_AR = { start: "بدأ", progress: "شغال على", done: "خلّص", wait: "مستني", note: "ملاحظة", idle: "وقف", deliverable: "سلّم" };
 
-  /* a role's state is computed from its last recorded output, never from a typed status */
+  /* a role's state comes from its recorded outputs and its recorded schedule, never from a typed word */
+  function roleSched(id) {
+    const st = (currentState.roles || {})[id] || {};
+    const sc = st.schedule;
+    if (!sc) return null;
+    const next = sc.next_wake ? Date.parse(sc.next_wake) : null;
+    const rec = sc.recorded_at ? Date.parse(sc.recorded_at) : null;
+    return { next: next, cadence: sc.cadence || null, linked: sc.linked !== false, rec: rec };
+  }
+
+  function silentSpan(ms) {
+    const mins = Math.max(0, Math.round(ms / 60000));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h === 0) return `${AR(m)}د`;
+    return `${AR(h)}س ${AR(m)}د`;
+  }
+
+  function schedLine(id) {
+    const sch = roleSched(id);
+    if (!sch) return { text: "الجدولة الجاية: مفيش جدولة مسجلة", warn: true };
+    const tail = sch.linked ? "" : " · مش مربوطة بتودو";
+    const stale = sch.rec && (NOW - sch.rec) > 45 * 60000;
+    const staleTxt = stale ? " · الجدولة مسجلة " + agoAr(sch.rec) : "";
+    if (!sch.next) return { text: "الجدولة الجاية: " + (sch.cadence || "مفيش وقت مسجل") + tail, warn: !sch.linked };
+    return { text: "الجدولة الجاية: " + stampShort(sch.next) + (sch.cadence ? " · " + sch.cadence : "") + tail + staleTxt, warn: !sch.linked || stale };
+  }
+
+  function outLine(id) {
+    const out = roleOuts(id);
+    if (!out.length) return "آخر مخرج: مفيش";
+    const n = out.length === 1 ? "مخرج واحد" : `${AR(out.length)} مخرج`;
+    return `آخر مخرج: ${whenAr(out[0].at)} · ${n} باسمه`;
+  }
+
   function roleActivity(id) {
     const out = roleOuts(id);
     const ev = roleLastEvent(id);
-    if (out.length) {
-      const at = Date.parse(out[0].at);
-      const mins = Math.max(0, Math.round((NOW - at) / 60000));
-      const info = { kind: "deliverable", at: at, mins: mins, ev: ev, out: out[0] };
-      if (mins <= 60) return Object.assign(info, { tone: "working", label: "شغال — أنتج خلال الساعة" });
-      return Object.assign(info, { tone: "silent", label: "ساكت " + agoAr(at) });
-    }
-    if (ev) {
-      const at = Date.parse(ev.at);
-      return { tone: "none", kind: ev.kind, at: at, mins: Math.max(0, Math.round((NOW - at) / 60000)), ev: ev, out: null, label: "مفيش مخرج" };
-    }
-    return { tone: "none", kind: null, at: null, mins: null, ev: null, out: null, label: "مفيش مخرج" };
+    const sch = roleSched(id);
+    const lastAt = out.length ? Date.parse(out[0].at) : null;
+    const info = { at: lastAt, mins: lastAt ? Math.max(0, Math.round((NOW - lastAt) / 60000)) : null, ev: ev, out: out[0] || null, sched: sch };
+    if (!sch) return Object.assign(info, { tone: "nosched", label: "من غير جدولة" });
+    const freshRec = sch.rec && (NOW - sch.rec) <= 45 * 60000;
+    if (sch.next && sch.next < NOW && freshRec) return Object.assign(info, { tone: "late", label: "متأخر" });
+    if (lastAt && NOW - lastAt <= 2 * 3600 * 1000) return Object.assign(info, { tone: "active", label: "بيشتغل" });
+    if (lastAt) return Object.assign(info, { tone: "silent", label: "ساكت من " + silentSpan(NOW - lastAt) });
+    return Object.assign(info, { tone: "none", label: "مفيش مخرج" });
   }
 
   /* the line under a name: the recorded output that decides the state, or the last event as extra info */
@@ -803,15 +833,14 @@
       const st = (currentState.roles || {})[r.id] || {};
       const outs = roleOuts(r.id);
       const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
-      const count = dataUnknown() ? "مخارج باسمه: مش معروف"
-        : outs.length === 0 ? "مخارج باسمه: ٠"
-        : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
+      const count = dataUnknown() ? "آخر مخرج: مش معروف" : outLine(r.id);
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-role">${esc(ROLE_DOES[r.id] || r.title)}</div>
           <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
+          <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "الجدولة الجاية: مش معروف" : schedLine(r.id).text)}</div>
           <div class="c-when">${esc(dataUnknown() ? "آخر حدث: مش معروف" : eventLine(act))}</div>
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
@@ -983,14 +1012,13 @@
       const raw = (currentState.roles || {})[r.id] || {};
       const outs = roleOuts(r.id);
       const act = dataUnknown() ? { tone: "none", label: "مش معروف", at: null, kind: null } : roleActivity(r.id);
-      const count = dataUnknown() ? "مخارج باسمه: مش معروف"
-        : outs.length === 0 ? "مخارج باسمه: ٠"
-        : `مخارج باسمه: ${AR(outs.length)} · آخرها ${whenAr(outs[0].at)}`;
+      const count = dataUnknown() ? "آخر مخرج: مش معروف" : outLine(r.id);
       return `<div class="desk-card ${act.tone}">
         <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${act.tone}">${esc(act.label)}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(ROLE_DOES[r.id] || r.title)}</div>
         <div class="dc-task">${esc(count)}</div>
+        <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "" : schedLine(r.id).text)}</div>
         <div class="c-when">${esc(dataUnknown() ? "" : eventLine(act))}</div>
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
@@ -1135,7 +1163,8 @@
     const role = ROLE_BY_ID[id];
     if (!role) return;
     const st = (currentState.roles || {})[id] || {};
-    const status = roleStatus(id);
+    const act = roleActivity(id);
+    const status = role.live ? act.tone : "coming";
     const evs = (currentState.events || []).filter(e => e.role === id).slice().reverse();
     const doneToday = evs.filter(e => e.kind === "done" && e.at && new Date(e.at).toDateString() === new Date().toDateString()).length;
     const startedToday = evs.filter(e => e.kind === "start" && e.at && new Date(e.at).toDateString() === new Date().toDateString()).length;
@@ -1151,14 +1180,12 @@
         </div>
         <button class="sh-close" id="sheet-close" aria-label="قفل">✕</button>
       </div>
-      <span class="sh-state ${status}">${STATUS_AR[status]}</span>
+      <span class="sh-state ${status}">${esc(role.live ? act.label : "قادم")}</span>
       <div class="sh-task">
-        <h3>${status === "waiting" ? "مستني إيه" : status === "coming" ? "الحالة" : "الشغل الحالي"}</h3>
-        <p>${esc(status === "coming" ? "الدور ده لسه مش مفتوح" : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "مفيش شغل حاليًا")))}</p>
-        ${st.detail && status === "working" ? `<div class="sh-detail">${esc(st.detail)}</div>` : ""}
-        ${status === "working" || status === "waiting" ? `
-          <div class="sh-progress ${status === "waiting" ? "is-waiting" : ""}"><i style="width:${prog}%"></i></div>
-          <div class="sh-meta"><span>${prog}%</span><span>${esc(etaText(st.eta_minutes, st.updated_at))}</span></div>` : ""}
+        <h3>${status === "coming" ? "الحالة" : "آخر مخرج مسجل"}</h3>
+        <p>${esc(status === "coming" ? "الدور ده لسه مش مفتوح" : (act.out ? act.out.title : "مفيش مخرج مسجل باسمه"))}</p>
+        ${act.out && act.out.link ? `<div class="sh-detail"><a href="${esc(act.out.link)}" target="_blank" rel="noopener">${esc(act.out.link.replace(/^https?:\/\//, "").slice(0, 60))}</a></div>` : ""}
+        <div class="sh-detail">${esc(status === "coming" ? "" : schedLine(id).text)}</div>
       </div>
       <div class="sh-stats">
         <div class="stat"><b>${startedToday}</b><span>مهام بدأت النهاردة</span></div>

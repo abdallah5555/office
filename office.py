@@ -117,7 +117,7 @@ def now_iso():
 
 def main():
     ap = argparse.ArgumentParser(description="update the company office state")
-    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "deliverable", "show"])
+    ap.add_argument("action", choices=["start", "progress", "done", "wait", "note", "idle", "deliverable", "schedule", "show"])
     ap.add_argument("role", nargs="?", help="role id: " + ", ".join(ROLES))
     ap.add_argument("task", nargs="?", help="what is being worked on (for start)")
     ap.add_argument("--progress", type=int, default=None)
@@ -125,6 +125,8 @@ def main():
     ap.add_argument("--detail", default=None)
     ap.add_argument("--task-text", default=None, help="override the task text")
     ap.add_argument("--link", default=None, help="proof link for a deliverable (commit, file, page)")
+    ap.add_argument("--at", default=None, help="next wake time for schedule, ISO like 2026-12-21T18:00:00+02:00")
+    ap.add_argument("--cadence", default=None, help="how often the role runs, e.g. \"كل يوم ٦ م\"")
     ap.add_argument("--access", default=None, choices=["open", "login", "temp"], help="who can open the link: open (public), login (needs عبدالله account), temp (expires)")
     args = ap.parse_args()
 
@@ -138,6 +140,26 @@ def main():
         sys.exit("missing role")
     if args.role not in ROLES:
         sys.exit(f"unknown role '{args.role}'. use one of: {', '.join(ROLES)}")
+
+    if args.action == "schedule":
+        if not args.at and not args.cadence:
+            sys.exit("schedule needs --at (next wake) and/or --cadence")
+        at = now_iso()
+        for attempt in range(4):
+            role_state = state.setdefault("roles", {}).setdefault(args.role, {})
+            role_state["schedule"] = {"next_wake": args.at, "cadence": args.cadence, "recorded_at": at}
+            state["updated_at"] = at
+            try:
+                write_state(state, sha, "office: schedule " + args.role + " — " + str(args.at))
+                print("schedule recorded: " + args.role + " — " + str(args.at))
+                return
+            except urllib.error.HTTPError as e:
+                if e.code in (409, 422) and attempt < 3:
+                    time.sleep(1.2 * (attempt + 1))
+                    state, sha = read_state()
+                    continue
+                raise
+        sys.exit("schedule write failed")
 
     if args.action == "deliverable":
         if not args.task:

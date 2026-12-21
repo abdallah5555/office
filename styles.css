@@ -555,3 +555,13 @@ body{
 /* the summary must wrap, never clip */
 .brand-text{min-width:0}
 .brand-text p{white-space:normal;overflow-wrap:anywhere;line-height:1.5;font-size:10.5px}
+
+/* state chips computed from outputs + schedule */
+.card .c-state.active,.desk-card .c-state.active,.sh-state.active,.fc-dot.active{background:rgba(47,158,107,.14);color:#22764f}
+.card .c-state.nosched,.desk-card .c-state.nosched,.sh-state.nosched{background:rgba(217,164,65,.22);color:#8a5a06;border:1px solid rgba(217,164,65,.55)}
+.card .c-state.late,.desk-card .c-state.late,.sh-state.late{background:rgba(178,58,46,.16);color:#a33126;border:1px solid rgba(178,58,46,.45)}
+.fc-dot.nosched{background:#d9a441}
+.fc-dot.late{background:#b23a2e}
+.card .c-next,.desk-card .c-next{font-size:10.5px;font-weight:700;color:#5b6b83;margin-top:2px}
+.card .c-next.is-warn,.desk-card .c-next.is-warn{color:#a33126}
+.fc-meta .is-warn{color:#a33126;font-weight:800}
