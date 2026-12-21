@@ -432,3 +432,17 @@ body{
 .dc-name{margin-top:4px;font-size:12px;font-weight:900;color:#12213a}
 .dc-title{font-size:9.5px;font-weight:700;color:#8a7660;margin-top:1px}
 .dc-task{margin-top:5px;font-size:10.5px;line-height:1.45;color:#4b5666}
+
+/* ---------- decisions block + unverified ---------- */
+.dec-block{margin:14px 0 6px}
+.dec-count{font-size:10px;font-weight:800;color:#8a6006;background:rgba(224,160,40,.16);padding:3px 8px;border-radius:999px}
+.dec-list{margin:8px 0 0;padding-inline-start:16px;font-size:11px;line-height:1.65;color:#4b5666}
+.dec-list li{margin-bottom:5px}
+.dec-sub{margin-top:10px;padding-top:9px;border-top:1px dashed #e0d3bf}
+.dec-sub b{font-size:11px;font-weight:900;color:#8a6006}
+.dec-none{font-size:11px;font-weight:700;color:#8b94a4;margin-top:6px}
+.c-unv{
+  display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;
+  background:rgba(224,160,40,.16);color:#8a6006;font-size:9px;font-weight:800;
+}
+.unv{color:#8a6006;font-weight:800;font-size:9.5px}

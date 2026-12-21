@@ -10,8 +10,10 @@
     { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false, dept: "main" },
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
-    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
-    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" }
+    { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [8.4, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
+    { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [1.4, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" },
+    { id: "auditor",    name: "مدقّق القرارات", title: "بيراجع القرارات قبل البناء", emoji: "🔍", desk: [3.8, 6.7], shirt: "#4a6b8a", skin: "#d9a074", live: true, dept: "main" },
+    { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", desk: [6.2, 6.7], shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "main" }
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
@@ -20,7 +22,7 @@
 
   /* ---------------- geometry ---------------- */
   const C = Math.cos(Math.PI / 6), S = Math.sin(Math.PI / 6);
-  const W = 10, D = 9.2, WALL = 3.2;
+  const W = 10.4, D = 9.2, WALL = 3.2;
   const SCENE_W = 760, SCENE_H = 560, UNIT = SCENE_W / 19, VB_Y = -4;
 
   const pt = (x, y, z = 0) => ({ x: (x - y) * C, y: (x + y) * S - z });
@@ -178,6 +180,7 @@
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
+  const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
   const POLL_MS = 120000;
 
@@ -396,6 +399,46 @@
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
   }
 
+  function needsProof(o) {
+    const hasNum = (o.progress !== null && o.progress !== undefined) || (o.eta_minutes !== null && o.eta_minutes !== undefined);
+    return hasNum && !o.evidence;
+  }
+
+  async function renderDecisions() {
+    const host = document.getElementById("decisions");
+    if (!host) return;
+    let txt = "";
+    try {
+      const res = await fetch(DECISIONS_RAW + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("bad");
+      txt = await res.text();
+    } catch (e) {
+      host.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`;
+      return;
+    }
+    const sections = [];
+    let cur = null;
+    for (const line of txt.split(/\r?\n/)) {
+      if (/^##\s+/.test(line)) { cur = { title: line.replace(/^##\s+/, "").trim(), items: [] }; sections.push(cur); continue; }
+      if (!cur) continue;
+      const m = line.match(/^\s*-\s*(\[ \])?\s*(.+?)\s*$/);
+      if (m) cur.items.push(m[2]);
+    }
+    const open = sections.find(s => s.title.includes("مفتوحة")) || { items: [] };
+    const wait = sections.find(s => s.title.includes("عبدالله")) || { items: [] };
+    const count = open.items.length;
+    host.innerHTML = `
+      <div class="card dec-card">
+        <div class="p-top">
+          <span class="p-name">قرارات مفتوحة</span>
+          <span class="dec-count">${AR(count)} ${count === 1 ? "بند" : "بنود"}</span>
+        </div>
+        ${count ? `<ul class="dec-list">${open.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`
+                : `<div class="dec-none">مفيش قرارات مفتوحة دلوقتي</div>`}
+        ${wait.items.length ? `<div class="dec-sub"><b>مستني عبدالله</b><ul class="dec-list wait">${wait.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>` : ""}
+      </div>`;
+  }
+
   function renderDepartments() {
     const host = document.getElementById("departments");
     if (!host) return;
@@ -423,7 +466,7 @@
         <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
         ${d.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(d.now)}</div>` : ""}
         ${hasProg ? `<div class="p-bar ${st}"><i style="width:${prog}%"></i></div>
-        <div class="p-meta"><span>${AR(prog)}%</span></div>` : ""}
+        <div class="p-meta"><span>${AR(prog)}%</span>${needsProof(d) ? `<span class="unv">غير مؤكد</span>` : ""}</div>` : ""}
         ${(d.waiting && d.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${d.waiting.map(esc).join(" · ")}</div>` : ""}
         ${members ? `<div class="p-members">${members}</div>` : ""}
       </div>`;
@@ -443,6 +486,7 @@
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-task">${esc(task)}</div>
+          ${needsProof(st) ? `<div class="c-unv">غير مؤكد</div>` : ""}
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
         <span class="c-state ${status}">${STATUS_AR[status]}</span>
@@ -510,6 +554,7 @@
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(r.title)}</div>
         <div class="dc-task">${esc(task)}</div>
+        ${needsProof(rs) ? `<div class="c-unv">غير مؤكد</div>` : ""}
         ${rs.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(rs.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
@@ -753,6 +798,7 @@
     renderHeader();
     renderTeam();
     renderDepartments();
+    renderDecisions();
     renderBuilding();
     if (openDept) openFloor(openDept);
     renderFeed();
