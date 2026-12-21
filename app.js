@@ -62,14 +62,19 @@
     return g;
   }
 
-  function person(role, st, away) {
+  function person(role, st, away, returning) {
     const [dx, dy] = role.desk;
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
     const status = st.status || (role.live ? "idle" : "coming");
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
-    let g = `<g class="person ${status === "working" ? "is-working" : ""}${away ? " away" : ""}" data-role="${role.id}">`;
+    let extra = "";
+    if (returning) {
+      const dx = (DOOR.x - base.x).toFixed(1), dy = (DOOR.y - base.y).toFixed(1);
+      extra = ` style="transform:translate(${dx}px,${dy}px);opacity:.15"`;
+    }
+    let g = `<g class="person ${status === "working" ? "is-working" : ""}${away ? " away" : ""}${returning ? " returning" : ""}" data-role="${role.id}"${extra}>`;
     g += `<ellipse class="ring" cx="${X}" cy="${Y}" rx="0.62" ry="0.3" fill="none" stroke="${ringColor}" stroke-width="0.07" opacity="${status === "working" ? ".95" : ".5"}"/>`;
     g += `<ellipse cx="${X}" cy="${Y}" rx="0.44" ry="0.2" fill="rgba(0,0,0,.2)"/>`;
     if (status === "coming") {
@@ -135,7 +140,8 @@
       const st = stateMap[it.role.id] || {};
       parts.push(desk(it.role, it.i));
       const inMeeting = currentState.meeting && (currentState.meeting.roles || []).includes(it.role.id);
-      parts.push(person(it.role, it.role.live ? st : { status: "coming" }, inMeeting));
+      const comingBack = !inMeeting && returningRoles.includes(it.role.id);
+      parts.push(person(it.role, it.role.live ? st : { status: "coming" }, inMeeting, comingBack));
     }
 
     // plants
@@ -161,6 +167,8 @@
   /* ---------------- state ---------------- */
   let currentState = { roles: {}, events: [], meeting: null, updated_at: null };
   let lastSig = "";
+  let returningRoles = [];
+  const DOOR = { x: (10 - 7) * Math.cos(Math.PI / 6), y: (10 + 7) * Math.sin(Math.PI / 6) };
   let lastGood = 0;
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
@@ -448,6 +456,14 @@
         g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.21" ry="0.25" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
       }
     });
+    // visitor chairs
+    const guests = [[0.62, 2.0], [3.38, 2.0], [2.0, 3.62]];
+    guests.forEach(([gx, gy]) => {
+      const gp = q(gx, gy, 0);
+      g += `<ellipse cx="${gp.x.toFixed(2)}" cy="${gp.y.toFixed(2)}" rx="0.26" ry="0.14" fill="rgba(0,0,0,.1)"/>`;
+      g += `<ellipse cx="${gp.x.toFixed(2)}" cy="${(gp.y - 0.24).toFixed(2)}" rx="0.2" ry="0.24" fill="none" stroke="#b8a48c" stroke-width="0.045" stroke-dasharray="0.1 0.09"/>`;
+      g += `<text x="${gp.x.toFixed(2)}" y="${(gp.y + 0.26).toFixed(2)}" text-anchor="middle" font-size="0.15" font-weight="700" fill="#8a7660" font-family="Cairo,sans-serif">زائر</text>`;
+    });
     // door mat
     const dm = q(3.55, 3.55, 0.01);
     g += `<ellipse cx="${dm.x.toFixed(2)}" cy="${dm.y.toFixed(2)}" rx="0.3" ry="0.16" fill="#c9b8a4" opacity=".5"/>`;
@@ -589,10 +605,25 @@
     });
   }
 
+  function animateReturn() {
+    const svg = document.getElementById("scene");
+    svg.querySelectorAll("g.person.returning").forEach((g, i) => {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          g.style.transition = "transform 2s cubic-bezier(.35,.05,.25,1), opacity .9s ease";
+          g.style.transform = "translate(0px,0px)";
+          g.style.opacity = "1";
+        }, 80 + i * 140);
+      });
+    });
+    if (returningRoles.length) setTimeout(() => { returningRoles = []; }, 3200);
+  }
+
   function renderAll() {
     document.getElementById("scene").innerHTML = buildScene();
     sceneBuilt = true;
     animateOfficeWalk();
+    animateReturn();
     renderBubbles();
     renderHeader();
     renderTeam();
@@ -614,7 +645,12 @@
         updated_at: data.updated_at || null
       };
       lastGood = Date.now();
-      const sig = JSON.stringify({ r: data.roles || {}, m: data.meeting || null, e: (data.events || []).length });
+      const prevMeeting = currentState.meeting;
+      const nextMeeting = data.meeting || null;
+      if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
+        returningRoles = (prevMeeting.roles || []).slice();
+      }
+      const sig = JSON.stringify({ r: data.roles || {}, m: nextMeeting, e: (data.events || []).length });
       live.classList.remove("is-error", "is-stale");
       document.getElementById("live-label").textContent = "لايف";
       if (sig !== lastSig) { lastSig = sig; renderAll(); }
