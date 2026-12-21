@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T18:19:07Z",
+  "updated_at": "2026-12-21T18:19:33Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -798,7 +798,7 @@
     {
       "dept": "company-dev",
       "by": "dev",
-      "title": "dev-post-pipeline-v1",
+      "title": "خط إنتاج بوست الأسبوع: render.py + check_post.py",
       "at": "2026-12-21T18:41:01+02:00",
       "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
       "access": "open",
@@ -877,36 +877,36 @@
       "issue": 1
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "competitor-khda-w-hat",
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "خد وهات (شبرا الخيمة)",
       "at": "2026-12-21T18:12:00+02:00",
       "link": "https://files.instinct.com/6xfeu4g7p4z8",
       "access": "login",
       "issue": 23
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "static-rules-scanner",
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على الرئيسية والعروض وصفحة المحل",
       "at": "2026-12-21T20:11:00+02:00",
       "link": "https://files.instinct.com/du4u4nq3top1",
       "access": "login",
       "issue": 22
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "dev-split-messages-diagnosis",
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "سبب رقم الـ٥٤٪",
       "at": "2026-12-21T20:09:00+02:00",
       "link": "https://files.instinct.com/jxvampa5bqzj",
       "access": "login",
       "issue": 21
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "dev-exec-check-2000",
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "أول قياس تنفيذ للأربعة المعتمدين",
       "at": "2026-12-21T20:06:00+02:00",
       "link": "https://files.instinct.com/d38paklr4ct6",
       "access": "login",
@@ -914,8 +914,8 @@
     },
     {
       "dept": "main",
-      "by": "",
-      "title": "dev-post-pipeline-v2",
+      "by": "weeklypost",
+      "title": "قالب تاني للبوست (خلفية كحلية وصورة كاملة فوق) جنب القالب الكريمي",
       "at": "2026-12-21T20:04:44+02:00",
       "link": "https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
       "access": "open",
