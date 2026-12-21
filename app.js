@@ -522,7 +522,8 @@
         <span class="bf-desks">${desks || `<i class="bdesk ghost"></i>`}</span>
         <span class="bf-info">
           <b>${esc(dep.name)}</b>
-          <span class="bf-meta">${STATUS_AR[st] || STATUS_AR.idle} · ${AR(members.length)} موظف · الرئيس: ${esc(head)}</span>
+          <span class="bf-meta">${STATUS_AR[st] || STATUS_AR.idle} · ${AR(members.length)} موظف</span>
+          <span class="bf-head">الرئيس: ${esc(head)}</span>
         </span>
       </button>`;
     }).join("") + `<div class="bld-base"><span class="bld-door"></span></div>`;
