@@ -534,6 +534,35 @@
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
   }
 
+
+  /* a department's state is computed from its last recorded production, never typed */
+  function deptLastAt(dep) {
+    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    let best = 0;
+    for (const x of deliv) {
+      if (!x || x.dept !== dep.id || !x.at) continue;
+      const t = Date.parse(x.at);
+      if (t && t > best) best = t;
+    }
+    return best || null;
+  }
+
+  function deptPhrase(hours) {
+    if (hours === 1) return "من ساعة";
+    if (hours === 2) return "من ساعتين";
+    return `من ${AR(hours)} ساعات`;
+  }
+
+  function deptState(dep) {
+    const t = deptLastAt(dep);
+    if (!t) return { tone: "none", label: "مفيش إنتاج متسجل لسه", lastAt: null };
+    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 60) return { tone: "working", label: "شغال", lastAt: t };
+    const hours = Math.max(1, Math.round(mins / 60));
+    if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, lastAt: t };
+    return { tone: "stale", label: `مفيش إنتاج ${deptPhrase(hours)}`, lastAt: t };
+  }
+
   function needsProof(o) {
     const st = o.status || "idle";
     if (st !== "working" && st !== "waiting") return false;
@@ -595,9 +624,9 @@
       return;
     }
     host.innerHTML = list.map(d => {
-      const rawSt = d.status || "idle";
-      const dStale = isStale(d);
-      const st = dStale ? "idle" : rawSt;
+      const ds = deptState(d);
+      const st = ds.tone === "working" ? "working" : ds.tone === "recent" ? "waiting" : ds.tone === "stale" ? "unknown" : "idle";
+      const dStale = ds.tone === "stale" || ds.tone === "none";
       const prog = Math.max(0, Math.min(100, Number(d.progress) || 0));
       const hasProg = !dStale && d.progress !== null && d.progress !== undefined;
       const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
@@ -608,10 +637,10 @@
         const ms = msr !== "coming" && isStale((currentState.roles || {})[id]) ? "idle" : msr;
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
-      return `<div class="card p-card">
+      return `<div class="card p-card dept-card">
         <div class="p-top">
           <span class="p-name">${esc(d.name)}</span>
-          <span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span>
+          <span class="c-state ${ds.tone}">${esc(ds.label)}</span>
         </div>
         <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
         ${d.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(d.now)}</div>` : ""}
@@ -751,14 +780,15 @@
     if (!levels.length) { host.innerHTML = `<div class="p-empty">مفيش أقسام متسجلة لسه</div>`; return; }
     host.innerHTML = `<div class="bld-roof"></div>` + levels.map(({ dep }) => {
       const members = deptMembers(dep);
-      const st = isStale(dep) ? "idle" : (dep.status || "idle");
+      const ds = deptState(dep);
+      const st = ds.tone;
       const peek = members.length ? miniRoom(members) : "";
       const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
         <span class="bf-peek">${peek || `<i class="bdesk ghost"></i>`}</span>
         <span class="bf-info">
           <b>${esc(dep.name)}</b>
-          <span class="bf-meta">${STATUS_AR[st] || STATUS_AR.idle} · ${AR(members.length)} موظف</span>
+          <span class="bf-meta">${esc(ds.label)} · ${AR(members.length)} موظف</span>
           <span class="bf-head">الرئيس: ${esc(head)}</span>
         </span>
       </button>`;
@@ -773,9 +803,9 @@
     document.getElementById("building-wrap").hidden = true;
     document.getElementById("floor-panel").hidden = false;
     const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
-    const st = isStale(dep) ? "idle" : (dep.status || "idle");
+    const ds = deptState(dep);
     document.getElementById("floor-head").innerHTML = `
-      <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span></div>
+      <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${ds.tone}">${esc(ds.label)}</span></div>
       <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
       ${dep.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(dep.now)}</div>` : ""}
       ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${dep.waiting.map(esc).join(" · ")}</div>` : ""}`;
