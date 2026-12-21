@@ -465,7 +465,11 @@
         g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.42).toFixed(2)}" rx="0.25" ry="0.31" fill="${r.shirt}"/>`;
         g += `<circle cx="${p.x.toFixed(2)}" cy="${(p.y - 0.84).toFixed(2)}" r="0.18" fill="${r.skin}"/>`;
         g += `<path d="M${(p.x - 0.19).toFixed(2)},${(p.y - 0.89).toFixed(2)} a0.19,0.19 0 0 1 0.38,0 z" fill="#2a2118" opacity=".9"/>`;
-        g += `<text x="${p.x.toFixed(2)}" y="${(p.y - 1.14).toFixed(2)}" text-anchor="middle" font-size="0.18" font-weight="700" fill="#6b5a44" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
+        const ox = Math.sign(sx - 2.0) || 0, oy = Math.sign(sy - 2.0) || 0;
+        const lp = q(sx + ox * 0.66, sy + oy * 0.66, 0);
+        const lw = 0.17 * r.name.length + 0.36;
+        g += `<rect x="${(lp.x - lw / 2).toFixed(2)}" y="${(lp.y - 0.23).toFixed(2)}" width="${lw.toFixed(2)}" height="0.36" rx="0.18" fill="#f7f1e7" opacity=".96"/>`;
+        g += `<text x="${lp.x.toFixed(2)}" y="${(lp.y + 0.04).toFixed(2)}" text-anchor="middle" font-size="0.2" font-weight="800" fill="#12213a" font-family="Cairo,sans-serif">${esc(r.name)}</text>`;
         g += `</g>`;
       } else {
         g += `<ellipse cx="${p.x.toFixed(2)}" cy="${(p.y - 0.3).toFixed(2)}" rx="0.21" ry="0.25" fill="none" stroke="#c9b8a4" stroke-width="0.05" stroke-dasharray="0.12 0.1"/>`;
