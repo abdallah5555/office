@@ -840,18 +840,20 @@
       const m = line.match(/^\s*-\s*(\[ \])?\s*(.+?)\s*$/);
       if (m) cur.items.push(m[2]);
     }
-    const open = sections.find(s => s.title.includes("مفتوحة")) || { items: [] };
-    const wait = sections.find(s => s.title.includes("عبدالله")) || { items: [] };
-    const count = open.items.length;
+    /* the book now has numbered sections; show every section that still has open items */
+    const live = sections.filter(s => !/اتقفلت|قاعدة الأرقام/.test(s.title) && s.items.length);
+    const count = live.reduce((n, s) => n + s.items.length, 0);
     const html = `
       <div class="card dec-card">
         <div class="p-top">
           <span class="p-name">قرارات مفتوحة</span>
           <span class="dec-count">${AR(count)} ${count === 1 ? "بند" : "بنود"}</span>
         </div>
-        ${count ? `<ul class="dec-list">${open.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`
-                : `<div class="dec-none">مفيش قرارات مفتوحة دلوقتي</div>`}
-        ${wait.items.length ? `<div class="dec-sub"><b>مستني عبدالله</b><ul class="dec-list wait">${wait.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>` : ""}
+        ${live.length ? live.map((s, idx) => `<div class="dec-sub">
+            <b>${esc(s.title)}</b>
+            <ul class="dec-list${idx ? " wait" : ""}">${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+          </div>`).join("")
+        : `<div class="dec-none">مفيش قرارات مفتوحة دلوقتي</div>`}
       </div>`;
     hosts.forEach(h => { h.innerHTML = html; });
   }
