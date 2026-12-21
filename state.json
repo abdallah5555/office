@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:52:32Z",
+ "updated_at": "2026-12-21T04:52:33Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -14,9 +14,9 @@
   "content": {
    "status": "idle",
    "task": "خطة الشهر الأول وتسليم الطابور",
-   "progress": 100,
+   "progress": 0,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T04:52:32Z",
+   "updated_at": "2026-12-21T04:52:33Z",
    "started_at": null,
    "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر"
   },
@@ -260,6 +260,15 @@
    "progress": 100,
    "eta_minutes": null,
    "at": "2026-12-21T04:52:32Z"
+  },
+  {
+   "role": "content",
+   "kind": "idle",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:52:33Z"
   }
  ],
  "meeting": null
