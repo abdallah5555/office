@@ -45,4 +45,12 @@ python3 tools/office.py show
 - `state.json` — الحالة.
 - `tools/office.py` — أداة الكتابة.
 
-الصفحة بتقرا `state.json` كل ١٥ ثانية.
+الصفحة بتقرا `state.json` كل دقيقتين.
+
+## `state.json` — إزاي بيتكتب ومين بيقراه
+
+- **مين بيكتبه:** أي وكيل بأمر واحد من `office.py` (`start` / `progress` / `done` / `wait` / `note` / `idle` / `deliverable` / `schedule`). كل أمر بيقرا الملف من GitHub API، بيعدّله، وبيحفظه في كوميت واحد. لو القراءة فشلت، الأمر بيرفض يكتب أي حاجة.
+- **الجدولة:** `sync_schedules.py` بيقرا `wake_schedules` بتاعة كل وكيل من `tools tasks list` وبيحدّث `roles[<id>].schedule` كل ٢٠ دقيقة. لو مفيش تغيير مش بيكتب.
+- **`updated_at`** هو وقت آخر كتابة على الملف، مش وقت آخر مخرج. آخر مخرج تاريخه في `deliverables[].at`.
+- **الصفحة بتقرا من GitHub API** (`api.github.com/.../contents/state.json`) عشان تشوف آخر نسخة. لو الـAPI اتخنق (٦٠ طلب في الساعة)، بترجع لـ`raw.githubusercontent.com` اللي ممكن يتأخر دقايق، وبتقول للمستخدم إنها بتقرا نسخة محفوظة.
+- **لو حد بيقرا `state.json` كمصدر حقيقة:** يقراه من الـAPI مش من raw، ويعتبر `deliverables` و`events` السجل، و`roles[].status` كلمة قديمة مش مصدر حالة. الحالة اللي على الصفحة بتتحسب من `deliverables[].at` و`roles[].schedule`، مش من `status`.
