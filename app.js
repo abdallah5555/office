@@ -649,6 +649,50 @@
   }
 
 
+
+  /* ---------------- what each department actually produced ---------------- */
+  function fmtWhen(iso) {
+    const t = Date.parse(iso);
+    if (!t) return "";
+    const mins = Math.round((Date.now() - t) / 60000);
+    if (mins < 1) return "دلوقتي";
+    if (mins < 60) return `من ${AR(mins)} دقيقة`;
+    const hrs = Math.round(mins / 60);
+    if (hrs < 24) return `من ${AR(hrs)} ساعة`;
+    const days = Math.round(hrs / 24);
+    return days === 1 ? "امبارح" : `من ${AR(days)} يوم`;
+  }
+
+  function renderOutputs() {
+    const host = document.getElementById("outputs");
+    if (!host) return;
+    const deps = (currentState.departments || []).filter(d => d && d.name);
+    if (!deps.length) { host.innerHTML = ""; return; }
+    const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
+    const events = Array.isArray(currentState.events) ? currentState.events : [];
+    const cards = deps.map(dep => {
+      const mine = deliv.filter(x => x && x.dept === dep.id && x.title)
+        .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 3);
+      let rows = mine.map(x => `<li><span class="o-what">${esc(x.title)}</span><span class="o-when">${esc(fmtWhen(x.at))}</span></li>`).join("");
+      let fromLog = false;
+      if (!rows) {
+        const ids = deptMembers(dep).map(r => r.id);
+        const last = events.filter(e => ids.includes(e.role) && (e.detail || e.task))
+          .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0)).slice(0, 2);
+        rows = last.map(e => `<li><span class="o-what">${esc(e.detail || e.task)}</span><span class="o-when">${esc(fmtWhen(e.at))}</span></li>`).join("");
+        fromLog = !!rows;
+      }
+      const body = rows
+        ? `<ul class="o-list">${rows}</ul>${fromLog ? `<div class="o-src">من سجل الأحداث</div>` : ""}`
+        : `<div class="o-none">مفيش إنتاج متسجل لسه</div>`;
+      return `<div class="card o-card">
+        <div class="p-top"><span class="p-name">${esc(dep.name)}</span></div>
+        ${body}
+      </div>`;
+    }).join("");
+    host.innerHTML = `<h2 class="block-title">آخر إنتاج الأقسام</h2><div class="o-grid">${cards}</div>`;
+  }
+
   /* ---------------- free-tier limits ---------------- */
   function renderResources() {
     const host = document.getElementById("resources");
@@ -985,6 +1029,7 @@
     renderDepartments();
     renderDecisions();
     renderResources();
+    renderOutputs();
     renderBuilding();
     if (openDept) openFloor(openDept);
     renderFeed();
@@ -1021,6 +1066,7 @@
         meeting: data.meeting || null,
         departments: Array.isArray(data.departments) ? data.departments : [],
         resources: Array.isArray(data.resources) ? data.resources : [],
+        deliverables: Array.isArray(data.deliverables) ? data.deliverables : [],
         resources_at: data.resources_at || null,
         updated_at: data.updated_at || null
       };
