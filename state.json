@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T20:34:45Z",
+  "updated_at": "2026-12-21T20:35:32Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -1008,27 +1008,27 @@
       "issue": 14
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "verify-todays-fixes",
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "مراجعة الستة",
       "at": "2026-12-21T22:28:00+02:00",
       "link": "https://files.instinct.com/062mpxoy9k4d",
       "access": "login",
       "issue": 44
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "cart-flow-check",
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة",
       "at": "2026-12-21T22:21:00+02:00",
       "link": "https://files.instinct.com/o52vitm1cvej",
       "access": "login",
       "issue": 42
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "register-open-items-audit",
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "مراجعة الـ١٦ بند المفتوحين في دفتر القرارات",
       "at": "2026-12-21T22:20:00+02:00",
       "link": "https://files.instinct.com/khn9n3t80udh",
       "access": "login",
@@ -1045,17 +1045,17 @@
     },
     {
       "dept": "main",
-      "by": "",
-      "title": "courier-social-protection",
+      "by": "researcher",
+      "title": "بحث تنظيمي",
       "at": "2026-12-21T22:19:39+02:00",
       "link": "https://files.instinct.com/v8xzn0zlp09b",
       "access": "login",
       "issue": 38
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "content-terminology-talab-not-order",
+      "dept": "zewoo",
+      "by": "content",
+      "title": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)",
       "at": "2026-12-21T22:19:34+02:00",
       "link": "https://files.instinct.com/c25v3y6hdopn",
       "access": "login",
@@ -1071,9 +1071,9 @@
       "issue": 36
     },
     {
-      "dept": "main",
-      "by": "",
-      "title": "competitor-salakawy",
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "تقرير سلكاوي (بنها)",
       "at": "2026-12-21T22:34:45.066325+02:00",
       "link": "https://files.instinct.com/drcczs2hfasn",
       "access": "login",
@@ -1081,8 +1081,8 @@
     },
     {
       "dept": "main",
-      "by": "",
-      "title": "dev-post-pipeline-v3",
+      "by": "weeklypost",
+      "title": "لوجو شفاف من ملف عبدالله الأصلي من غير إعادة رسم (اتشال الكريمي بس)",
       "at": "2026-12-21T22:15:43+02:00",
       "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
       "access": "open",
