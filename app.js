@@ -647,7 +647,7 @@
     if (!sc) return null;
     const next = sc.next_wake ? Date.parse(sc.next_wake) : null;
     const rec = sc.recorded_at ? Date.parse(sc.recorded_at) : null;
-    return { next: next, cadence: sc.cadence || null, linked: sc.linked !== false, rec: rec, grace: Number(sc.grace_min) || 15 };
+    return { next: next, cadence: sc.cadence || null, linked: sc.linked !== false, rec: rec, grace: Number(sc.grace_min) || 20 };
   }
 
   function silentSpan(ms) {
