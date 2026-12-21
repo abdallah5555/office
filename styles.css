@@ -473,3 +473,5 @@ body{
 /* decisions lists must span the card, not collapse to one word per line */
 .dec-card{align-items:stretch}
 .dec-card .dec-list,.dec-card .dec-sub,.dec-card .dec-none{width:100%}
+
+.d.unknown{background:#b9b3a7}

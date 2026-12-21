@@ -35,7 +35,7 @@
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
-  const STATUS_AR = { working: "شغال", waiting: "مستني حد", idle: "فاضي", coming: "قادم", unknown: "مش معروف" };
+  const STATUS_AR = { working: "شغال", waiting: "مستني دورته", idle: "مستني دورته", coming: "قادم", unknown: "مش معروف" };
   const STALE_MIN = 30;
   /* a status nobody refreshed for 30 minutes is not shown as if it were current */
   function isStale(o) {
@@ -525,16 +525,18 @@
   }
 
   function renderHeader() {
-    const counts = { working: 0, waiting: 0, idle: 0 };
+    let working = 0, between = 0, unknown = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
-      counts[roleStatus(r.id)]++;
+      const st = (currentState.roles || {})[r.id] || {};
+      const raw = roleStatus(r.id);
+      if (isStale(st)) { unknown++; continue; }
+      if (raw === "working") working++;
+      else between++;
     }
-    const bits = [];
-    if (counts.working) bits.push(counts.working === 1 ? "1 شغال" : counts.working + " شغالين");
-    if (counts.waiting) bits.push(counts.waiting === 1 ? "1 مستني حد" : counts.waiting + " مستنيين حد");
-    if (counts.idle) bits.push(counts.idle + " فاضي");
-    document.getElementById("summary").textContent = bits.join(" · ") || "مفيش بيانات";
+    const bits = [`شغال ${AR(working)}`, `مستني دورته ${AR(between)}`, `مش معروف ${AR(unknown)}`];
+    document.getElementById("summary").textContent = bits.join(" · ");
+    const counts = { working };
     document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
   }
 
@@ -627,7 +629,7 @@
       const status = stale ? "unknown" : raw;
       const task = status === "unknown" ? STALE_TEXT
         : status === "coming" ? r.title
-        : status === "idle" ? "مستني شغل"
+        : status === "idle" ? "مستني دورته"
         : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "—"));
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
@@ -722,7 +724,7 @@
       const stale = raw !== "coming" && isStale(rs);
       const rst = stale ? "unknown" : raw;
       const task = rst === "unknown" ? STALE_TEXT : rst === "coming" ? r.title
-        : rst === "idle" ? "مستني شغل"
+        : rst === "idle" ? "مستني دورته"
         : (rst === "waiting" ? (rs.detail || rs.task || "مستني حد") : (rs.task || "—"));
       return `<div class="desk-card ${rst}">
         <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${rst}">${STATUS_AR[rst]}</span></div>
