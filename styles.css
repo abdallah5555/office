@@ -307,3 +307,6 @@ body{
   .topbar,.tabs{padding-inline:24px;margin-inline:0}
   main{padding-inline:6px}
 }
+
+.person.is-working .ring{animation:ringPulse 2.8s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.95}50%{opacity:.4}}

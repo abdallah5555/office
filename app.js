@@ -39,51 +39,56 @@
   }
 
   function desk(role, index) {
-    const [dx, dy] = role.desk;
-    const x = dx, y = dy;
+    const [x, y] = role.desk;
     let g = `<g class="desk-group">`;
-    // chair
-    g += `<ellipse cx="${pt(x + 1.0, y + 0.55).x}" cy="${pt(x + 1.0, y + 0.55).y}" rx="0.46" ry="0.26" fill="rgba(0,0,0,.16)"/>`;
-    g += box(x + 0.62, y + 0.18, 0.62, 0.5, 0.42, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" });
+    g += `<ellipse cx="${pt(x + 1.0, y + 0.55).x.toFixed(2)}" cy="${pt(x + 1.0, y + 0.55).y.toFixed(2)}" rx="0.52" ry="0.3" fill="rgba(0,0,0,.14)"/>`;
+    // chair back behind the sitter
+    g += box(x + 0.55, y + 0.62, 0.62, 0.16, 0.62, { top: "#3d4d66", right: "#2b3a52", left: "#22304a" });
     // desk top + legs
-    g += box(x, y + 0.55, 2.0, 1.05, 0.78, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
-    g += box(x + 0.05, y + 0.62, 0.12, 0.12, 0.78, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
-    g += box(x + 1.83, y + 0.62, 0.12, 0.12, 0.78, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
-    // monitor
-    g += box(x + 0.72, y + 0.72, 0.72, 0.2, 0.95, { top: "#243349", right: "#182437", left: "#101a2a" });
-    const mTop = pt(x + 0.72, y + 0.72, 1.5), mBot = pt(x + 1.44, y + 0.92, 0.78);
-    g += `<polygon points="${P(x + 0.72, y + 0.72, 1.5)} ${P(x + 1.44, y + 0.72, 1.5)} ${P(x + 1.44, y + 0.72, 0.8)} ${P(x + 0.72, y + 0.72, 0.8)}" fill="#0d1826" opacity=".9"/>`;
-    g += `<polygon points="${P(x + 0.8, y + 0.72, 1.42)} ${P(x + 1.36, y + 0.72, 1.42)} ${P(x + 1.36, y + 0.72, 0.9)} ${P(x + 0.8, y + 0.72, 0.9)}" fill="#2f9e6b" opacity=".75"/>`;
+    g += box(x, y + 0.55, 2.0, 1.05, 0.72, { top: "#d79a68", right: "#b0713f", left: "#8d5730" });
+    g += box(x + 0.05, y + 0.6, 0.12, 0.12, 0.72, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
+    g += box(x + 1.83, y + 0.6, 0.12, 0.12, 0.72, { top: "#7a4b28", right: "#6a4023", left: "#5c371d" });
+    // monitor on the far side of the desk
+    g += box(x + 1.42, y + 0.6, 0.5, 0.16, 0.62, { top: "#243349", right: "#182437", left: "#101a2a" });
+    g += `<polygon points="${P(x + 1.44, y + 0.6, 1.28)} ${P(x + 1.92, y + 0.6, 1.28)} ${P(x + 1.92, y + 0.6, 0.78)} ${P(x + 1.44, y + 0.6, 0.78)}" fill="#0d1826" opacity=".92"/>`;
+    g += `<polygon points="${P(x + 1.48, y + 0.6, 1.22)} ${P(x + 1.88, y + 0.6, 1.22)} ${P(x + 1.88, y + 0.6, 0.84)} ${P(x + 1.48, y + 0.6, 0.84)}" fill="#2f9e6b" opacity=".7"/>`;
     // papers + mug
-    g += box(x + 1.52, y + 1.05, 0.3, 0.24, 0.06, { top: "#f7f1e7", right: "#ded4c3", left: "#cfc4b1" });
-    g += box(x + 0.18, y + 1.0, 0.16, 0.16, 0.14, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
-    // name plaque
-    const pl = pt(x + 1.0, y + 1.6, 0.44);
-    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="700" fill="#fff6e8" opacity=".92" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    g += box(x + 0.22, y + 0.95, 0.3, 0.24, 0.05, { top: "#f7f1e7", right: "#ded4c3", left: "#cfc4b1" });
+    g += box(x + 1.02, y + 1.02, 0.15, 0.15, 0.13, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
+    // name plaque on the front edge
+    const pl = pt(x + 0.8, y + 1.62, 0.36);
+    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.36" font-weight="700" fill="#fff6e8" opacity=".95" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
     g += `</g>`;
     return g;
   }
 
   function person(role, st) {
     const [dx, dy] = role.desk;
-    const cx = dx + 1.0, cy = dy + 0.62;
+    const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
     const status = st.status || (role.live ? "idle" : "coming");
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
+    const X = base.x.toFixed(2), Y = base.y.toFixed(2);
     let g = `<g class="person ${status === "working" ? "is-working" : ""}" data-role="${role.id}">`;
-    g += `<ellipse class="ring" cx="${base.x.toFixed(2)}" cy="${base.y.toFixed(2)}" rx="0.78" ry="0.4" fill="none" stroke="${ringColor}" stroke-width="0.075" opacity="${status === "working" ? ".95" : ".55"}"/>`;
-    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${base.y.toFixed(2)}" rx="0.5" ry="0.24" fill="rgba(0,0,0,.18)"/>`;
+    g += `<ellipse class="ring" cx="${X}" cy="${Y}" rx="0.62" ry="0.3" fill="none" stroke="${ringColor}" stroke-width="0.07" opacity="${status === "working" ? ".95" : ".5"}"/>`;
+    g += `<ellipse cx="${X}" cy="${Y}" rx="0.44" ry="0.2" fill="rgba(0,0,0,.2)"/>`;
     if (status === "coming") {
-      g += `<ellipse cx="${base.x.toFixed(2)}" cy="${(base.y - 0.55).toFixed(2)}" rx="0.3" ry="0.16" fill="#7a6650" opacity=".45"/>`;
-      g += `<text x="${base.x.toFixed(2)}" y="${(base.y - 0.85).toFixed(2)}" text-anchor="middle" font-size="0.3" font-weight="700" fill="#d9cdbb" opacity=".8" font-family="Cairo,sans-serif">قادم</text>`;
+      g += `<ellipse cx="${X}" cy="${(base.y - 0.5).toFixed(2)}" rx="0.28" ry="0.14" fill="#7a6650" opacity=".35"/>`;
       g += `</g>`;
       return g;
     }
     const bodyY = base.y - 0.62;
-    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${bodyY.toFixed(2)}" rx="0.4" ry="0.46" fill="${role.shirt}"/>`;
-    g += `<ellipse cx="${base.x.toFixed(2)}" cy="${(bodyY - 0.42).toFixed(2)}" rx="0.17" ry="0.12" fill="${role.skin}"/>`;
-    g += `<circle cx="${base.x.toFixed(2)}" cy="${(bodyY - 0.6).toFixed(2)}" r="0.28" fill="${role.skin}"/>`;
-    g += `<path d="M${(base.x - 0.29).toFixed(2)},${(bodyY - 0.66).toFixed(2)} a0.29,0.29 0 0 1 0.58,0 z" fill="#2a2118" opacity=".85"/>`;
+    // legs / seat
+    g += `<ellipse cx="${X}" cy="${(base.y - 0.16).toFixed(2)}" rx="0.34" ry="0.16" fill="#2b3a52"/>`;
+    // torso
+    g += `<ellipse cx="${X}" cy="${bodyY.toFixed(2)}" rx="0.34" ry="0.4" fill="${role.shirt}"/>`;
+    // arms on the desk
+    g += `<ellipse cx="${(base.x - 0.3).toFixed(2)}" cy="${(bodyY + 0.12).toFixed(2)}" rx="0.11" ry="0.2" fill="${role.skin}" opacity=".95"/>`;
+    g += `<ellipse cx="${(base.x + 0.3).toFixed(2)}" cy="${(bodyY + 0.12).toFixed(2)}" rx="0.11" ry="0.2" fill="${role.skin}" opacity=".95"/>`;
+    // neck + head
+    g += `<ellipse cx="${X}" cy="${(bodyY - 0.34).toFixed(2)}" rx="0.12" ry="0.1" fill="${role.skin}"/>`;
+    g += `<circle cx="${X}" cy="${(bodyY - 0.58).toFixed(2)}" r="0.26" fill="${role.skin}"/>`;
+    g += `<path d="M${(base.x - 0.27).toFixed(2)},${(bodyY - 0.64).toFixed(2)} a0.27,0.27 0 0 1 0.54,0 z" fill="#2a2118" opacity=".9"/>`;
     g += `</g>`;
     return g;
   }
@@ -128,13 +133,8 @@
     const stateMap = currentState.roles || {};
     for (const it of items) {
       const st = stateMap[it.role.id] || {};
-      if (!it.role.live) {
-        parts.push(desk(it.role, it.i));
-        parts.push(person(it.role, { status: "coming" }));
-      } else {
-        parts.push(person(it.role, st));
-        parts.push(desk(it.role, it.i));
-      }
+      parts.push(desk(it.role, it.i));
+      parts.push(person(it.role, it.role.live ? st : { status: "coming" }));
     }
 
     // plants
@@ -475,6 +475,14 @@
     document.getElementById("backdrop").addEventListener("click", closeSheet);
 
     const scroller = document.getElementById("room-scroll");
+    const centre = () => {
+      const overflow = scroller.scrollWidth - scroller.clientWidth;
+      if (overflow > 0) {
+        const rtl = getComputedStyle(scroller).direction === "rtl";
+        scroller.scrollLeft = rtl ? -overflow * 0.62 : overflow * 0.62;
+      }
+    };
+    centre();
     const hint = document.getElementById("swipe-hint");
     const hideHint = () => { hint.classList.add("is-hidden"); scroller.removeEventListener("scroll", hideHint); };
     scroller.addEventListener("scroll", hideHint, { passive: true });
