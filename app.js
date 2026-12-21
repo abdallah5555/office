@@ -851,7 +851,7 @@
         </div>
         ${live.length ? live.map((s, idx) => `<div class="dec-sub">
             <b>${esc(s.title)}</b>
-            <ul class="dec-list${idx ? " wait" : ""}">${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+            <ul class="dec-list${idx ? " wait" : ""}">${s.items.map(i => `<li>${esc(i.replace(/\*\*/g, "").replace(/`/g, ""))}</li>`).join("")}</ul>
           </div>`).join("")
         : `<div class="dec-none">مفيش قرارات مفتوحة دلوقتي</div>`}
       </div>`;
