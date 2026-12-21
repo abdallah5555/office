@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T18:23:39Z",
+  "updated_at": "2026-12-21T18:31:17Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -943,6 +943,51 @@
       "link": "https://files.instinct.com/0gk5njtm5d6s",
       "access": "login",
       "issue": 15
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "دورة نواقص جديدة بمقياس الفرق",
+      "at": "2026-12-21T20:29:00+02:00",
+      "link": "https://files.instinct.com/nmtklwhaoj93",
+      "access": "login",
+      "issue": 30
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "title": "competitor-watch-snapshot",
+      "at": "2026-12-21T20:21:44+02:00",
+      "link": "https://files.instinct.com/nenl8whsqxsg",
+      "access": "login",
+      "issue": 28
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "كل محتوى بيتنشر للناس يعدي على check_claims.py",
+      "at": "2026-12-21T20:21:00+02:00",
+      "link": "https://files.instinct.com/g07qwacujrjf",
+      "access": "login",
+      "issue": 27
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "كل رقم في decisions.md جنبه مصدره",
+      "at": "2026-12-21T20:20:00+02:00",
+      "link": "https://files.instinct.com/8ghej5tdsd4e",
+      "access": "login",
+      "issue": 26
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "حساب تكلفة الكيلو للمندوب بعد غلو البنزين",
+      "at": "2026-12-21T20:19:50+02:00",
+      "link": "https://files.instinct.com/1pjie9b5gknd",
+      "access": "login",
+      "issue": 25
     }
   ]
 }
