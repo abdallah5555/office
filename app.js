@@ -161,14 +161,28 @@
   let currentState = { roles: {}, events: [], updated_at: null };
   let lastGood = 0;
 
-  const STATE_URL = "state.json";
+  // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
+  // 60 requests/hour per IP) and fall back to raw only when that is throttled.
+  const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
+  const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
 
   async function fetchState() {
-    const res = await fetch(STATE_URL + "?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (!data || typeof data !== "object") throw new Error("bad state");
-    return data;
+    try {
+      const res = await fetch(STATE_API + "&t=" + Date.now(), {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw" }
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data || typeof data !== "object") throw new Error("bad state");
+      return data;
+    } catch (e) {
+      const res = await fetch(STATE_RAW + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw e;
+      const data = await res.json();
+      if (!data || typeof data !== "object") throw e;
+      return data;
+    }
   }
 
   function roleStatus(id) {
@@ -468,7 +482,13 @@
 
     renderAll();
     tick();
-    setInterval(tick, 15000);
+    setInterval(tick, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastGood > 20000) tick();
+    });
+    const live = document.getElementById("live");
+    live.style.cursor = "pointer";
+    live.addEventListener("click", tick);
     setInterval(() => {
       if (currentState.updated_at) document.getElementById("stamp").textContent = "آخر تحديث " + relAr(currentState.updated_at);
     }, 20000);
