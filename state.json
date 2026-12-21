@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:06:57Z",
+ "updated_at": "2026-12-21T04:11:53Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -158,13 +158,5 @@
    "at": "2026-12-21T04:06:57Z"
   }
  ],
- "meeting": {
-  "topic": "مراجعة إطلاق الأسبوع",
-  "roles": [
-   "builder",
-   "content",
-   "monitor"
-  ],
-  "started_at": "2026-12-21T04:06:57Z"
- }
+ "meeting": null
 }
