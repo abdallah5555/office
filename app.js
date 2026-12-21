@@ -12,12 +12,35 @@
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
     { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
     { id: "archivist",  name: "أمين الأرشيف", title: "بيرتّب الملفات ويفهمها", emoji: "🗂️", desk: [2.2, 6.7], shirt: "#8f7a3f", skin: "#e8b48a", live: true, dept: "main" },
-    { id: "auditor",    name: "مدقّق القرارات", title: "بيراجع القرارات قبل البناء", emoji: "🔍", desk: [3.8, 6.7], shirt: "#4a6b8a", skin: "#d9a074", live: true, dept: "zewoo", scene: false },
-    { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", desk: [6.2, 6.7], shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "zewoo", scene: false }
+    { id: "auditor",    name: "مدقّق القرارات", title: "بيراجع القرارات قبل البناء", emoji: "🔍", shirt: "#4a6b8a", skin: "#d9a074", live: true, dept: "zewoo" },
+    { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "zewoo" },
+    { id: "rival",      name: "فاحص المنافسين", title: "بيتابع المنافسين ويقارن", emoji: "🥊", shirt: "#9e5b2f", skin: "#d9a074", live: true, dept: "zewoo" },
+    { id: "dev",        name: "تطوير الشركة", title: "بيطوّر الشغل والقواعد", emoji: "🧩", shirt: "#4f7a5a", skin: "#e8b48a", live: true, dept: "company-dev" },
+    { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" }
   ];
+  /* desks come from the roster itself: add an employee and a desk appears with it */
+  (function autoDesks() {
+    const cols = 4, n = ROLES.length, rows = Math.ceil(n / cols);
+    ROLES.forEach((r, i) => {
+      const row = Math.floor(i / cols), col = i % cols;
+      const tx = cols > 1 ? col / (cols - 1) : 0.5;
+      const ty = rows > 1 ? row / (rows - 1) : 0.5;
+      r.desk = [1.5 + tx * 7.1, 1.4 + ty * 6.3];
+    });
+  })();
+
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
-  const STATUS_AR = { working: "شغال", waiting: "مستني حد", idle: "فاضي", coming: "قادم" };
+  const STATUS_AR = { working: "شغال", waiting: "مستني حد", idle: "فاضي", coming: "قادم", unknown: "مش معروف" };
+  const STALE_MIN = 30;
+  /* a status nobody refreshed for 30 minutes is not shown as if it were current */
+  function isStale(o) {
+    if (!o || !o.updated_at) return false;
+    const t = Date.parse(o.updated_at);
+    if (!t) return false;
+    return (Date.now() - t) / 60000 > STALE_MIN;
+  }
+  const STALE_TEXT = "مفيش تحديث من أكتر من ٣٠ دقيقة";
   const KIND_AR = { start: "بدأ", progress: "شغّال", done: "خلص", blocked: "متوقف", note: "ملاحظة", idle: "فضي", meeting: "اجتماع" };
 
   /* ---------------- geometry ---------------- */
@@ -157,8 +180,8 @@
         `<ellipse cx="${(b.x - 0.22).toFixed(2)}" cy="${(b.y - 0.62).toFixed(2)}" rx="0.26" ry="0.2" fill="#4ea36e"/>` +
         `<ellipse cx="${(b.x + 0.24).toFixed(2)}" cy="${(b.y - 0.66).toFixed(2)}" rx="0.24" ry="0.18" fill="#357a52"/></g>`;
     };
-    parts.push(plant(0.55, 6.4));
-    parts.push(plant(9.4, 6.5));
+    parts.push(plant(0.42, 8.55));
+    parts.push(plant(9.55, 8.55));
     parts.push(plant(0.55, 0.6));
 
     // coffee corner
@@ -351,9 +374,11 @@
       const [bx, by, bz] = r.bub || [1.0, 0.75, 2.75];
       const a = pct(pt(dx + bx, dy + by, bz));
       const secs = leftSeconds(st);
-      const left = status === "working" ? fmtLeft(secs) : status === "waiting" ? "مستني" : "";
-      html += `<button class="pill ${status}" data-role="${r.id}" style="left:${a.x.toFixed(2)}%;top:${a.y.toFixed(2)}%">
-        <i></i><span class="p-name">${esc(r.name)}</span>${left ? `<span class="p-left">${esc(left)}</span>` : ""}
+      const stale = isStale(st);
+      const left = stale ? "" : status === "working" ? fmtLeft(secs) : status === "waiting" ? "مستني" : "";
+      const shown = stale ? "unknown" : status;
+      html += `<button class="pill ${shown}" data-role="${r.id}" style="left:${a.x.toFixed(2)}%;top:${a.y.toFixed(2)}%">
+        <i></i><span class="p-body"><span class="p-name">${esc(r.name)}</span>${left ? `<span class="p-left">${esc(left)}</span>` : ""}</span>
       </button>`;
     }
     host.innerHTML = html;
@@ -447,15 +472,15 @@
   }
 
   async function renderDecisions() {
-    const host = document.getElementById("decisions");
-    if (!host) return;
+    const hosts = [...document.querySelectorAll("#decisions, #building-decisions")];
+    if (!hosts.length) return;
     let txt = "";
     try {
       const res = await fetch(DECISIONS_RAW + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("bad");
       txt = await res.text();
     } catch (e) {
-      host.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`;
+      hosts.forEach(h => { h.innerHTML = `<div class="p-empty">مش قادر أقرا قرارات.md دلوقتي</div>`; });
       return;
     }
     const sections = [];
@@ -469,7 +494,7 @@
     const open = sections.find(s => s.title.includes("مفتوحة")) || { items: [] };
     const wait = sections.find(s => s.title.includes("عبدالله")) || { items: [] };
     const count = open.items.length;
-    host.innerHTML = `
+    const html = `
       <div class="card dec-card">
         <div class="p-top">
           <span class="p-name">قرارات مفتوحة</span>
@@ -479,6 +504,7 @@
                 : `<div class="dec-none">مفيش قرارات مفتوحة دلوقتي</div>`}
         ${wait.items.length ? `<div class="dec-sub"><b>مستني عبدالله</b><ul class="dec-list wait">${wait.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>` : ""}
       </div>`;
+    hosts.forEach(h => { h.innerHTML = html; });
   }
 
   function renderDepartments() {
@@ -490,14 +516,17 @@
       return;
     }
     host.innerHTML = list.map(d => {
-      const st = d.status || "idle";
+      const rawSt = d.status || "idle";
+      const dStale = isStale(d);
+      const st = dStale ? "unknown" : rawSt;
       const prog = Math.max(0, Math.min(100, Number(d.progress) || 0));
-      const hasProg = d.progress !== null && d.progress !== undefined;
+      const hasProg = !dStale && d.progress !== null && d.progress !== undefined;
       const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
         if (!r) return "";
-        const ms = roleStatus(id);
+        const msr = roleStatus(id);
+        const ms = msr !== "coming" && isStale((currentState.roles || {})[id]) ? "unknown" : msr;
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
       return `<div class="card p-card">
@@ -519,8 +548,11 @@
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
       const st = (currentState.roles || {})[r.id] || {};
-      const status = roleStatus(r.id);
-      const task = status === "coming" ? r.title
+      const raw = roleStatus(r.id);
+      const stale = raw !== "coming" && isStale(st);
+      const status = stale ? "unknown" : raw;
+      const task = status === "unknown" ? STALE_TEXT
+        : status === "coming" ? r.title
         : status === "idle" ? "مستني شغل"
         : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "—"));
       return `<div class="card" data-role="${r.id}">
@@ -528,7 +560,7 @@
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
           <div class="c-task">${esc(task)}</div>
-          ${needsProof(st) ? `<div class="c-unv">غير مؤكد</div>` : ""}
+          ${!stale && needsProof(st) ? `<div class="c-unv">غير مؤكد</div>` : ""}
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
         <span class="c-state ${status}">${STATUS_AR[status]}</span>
@@ -557,7 +589,7 @@
     if (!levels.length) { host.innerHTML = `<div class="p-empty">مفيش أقسام متسجلة لسه</div>`; return; }
     host.innerHTML = `<div class="bld-roof"></div>` + levels.map(({ dep }) => {
       const members = deptMembers(dep);
-      const st = dep.status || "idle";
+      const st = isStale(dep) ? "unknown" : (dep.status || "idle");
       const desks = members.slice(0, 6).map(() => `<i class="bdesk"></i>`).join("");
       const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
@@ -579,7 +611,7 @@
     document.getElementById("building-wrap").hidden = true;
     document.getElementById("floor-panel").hidden = false;
     const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
-    const st = dep.status || "idle";
+    const st = isStale(dep) ? "unknown" : (dep.status || "idle");
     document.getElementById("floor-head").innerHTML = `
       <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span></div>
       <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
@@ -587,9 +619,11 @@
       ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${dep.waiting.map(esc).join(" · ")}</div>` : ""}`;
     const members = deptMembers(dep);
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
-      const rst = roleStatus(r.id);
       const rs = (currentState.roles || {})[r.id] || {};
-      const task = rst === "coming" ? r.title
+      const raw = roleStatus(r.id);
+      const stale = raw !== "coming" && isStale(rs);
+      const rst = stale ? "unknown" : raw;
+      const task = rst === "unknown" ? STALE_TEXT : rst === "coming" ? r.title
         : rst === "idle" ? "مستني شغل"
         : (rst === "waiting" ? (rs.detail || rs.task || "مستني حد") : (rs.task || "—"));
       return `<div class="desk-card ${rst}">
@@ -597,7 +631,7 @@
         <div class="dc-name">${esc(r.name)}</div>
         <div class="dc-title">${esc(r.title)}</div>
         <div class="dc-task">${esc(task)}</div>
-        ${needsProof(rs) ? `<div class="c-unv">غير مؤكد</div>` : ""}
+        ${!stale && needsProof(rs) ? `<div class="c-unv">غير مؤكد</div>` : ""}
         ${rs.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(rs.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
