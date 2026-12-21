@@ -10,7 +10,8 @@
    "eta_minutes": 35,
    "started_at": "2026-12-21T04:47:29Z",
    "updated_at": "2026-12-21T05:27:13Z",
-   "growth": "بيقلل وقت النشر ويظبط الاختبارات"
+   "growth": "بيقلل وقت النشر ويظبط الاختبارات",
+   "dept": "zewoo"
   },
   "content": {
    "status": "idle",
@@ -20,7 +21,8 @@
    "updated_at": "2026-12-21T05:27:15Z",
    "started_at": null,
    "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
-   "growth": "بيحسّن جودة الكتابة"
+   "growth": "بيحسّن جودة الكتابة",
+   "dept": "zewoo"
   },
   "monitor": {
    "status": "idle",
@@ -28,7 +30,8 @@
    "progress": 0,
    "eta_minutes": null,
    "updated_at": "2026-12-21T05:27:17Z",
-   "growth": "بيقلل الإنذارات الكدابة"
+   "growth": "بيقلل الإنذارات الكدابة",
+   "dept": "main"
   },
   "researcher": {
    "status": "idle",
@@ -36,7 +39,8 @@
    "progress": 0,
    "eta_minutes": null,
    "updated_at": "2026-12-21T05:27:19Z",
-   "growth": "بيوسّع مصادره"
+   "growth": "بيوسّع مصادره",
+   "dept": "main"
   },
   "teacher": {
    "status": "idle",
@@ -46,7 +50,8 @@
    "started_at": null,
    "detail": "الدفتر اترفع",
    "updated_at": "2026-12-21T05:27:22Z",
-   "growth": "بيحوّل الغلطات لقواعد أسرع"
+   "growth": "بيحوّل الغلطات لقواعد أسرع",
+   "dept": "main"
   },
   "coordinator": {
    "status": "working",
@@ -55,19 +60,22 @@
    "updated_at": "2026-12-21T05:30:46Z",
    "task": "فحص التعارضات",
    "started_at": "2026-12-21T04:47:35Z",
-   "growth": "بيقلل الوقت الضايع بين المشاريع"
+   "growth": "بيقلل الوقت الضايع بين المشاريع",
+   "dept": "main"
   },
   "archivist": {
    "status": "idle",
    "eta_minutes": null,
    "progress": 0,
    "updated_at": "2026-12-21T05:27:26Z",
-   "growth": "بيرتّب الملفات أسرع"
+   "growth": "بيرتّب الملفات أسرع",
+   "dept": "main"
   },
   "analyst": {
    "status": "idle",
    "growth": "بيظبط دقة الأرقام",
-   "updated_at": "2026-12-21T05:27:20Z"
+   "updated_at": "2026-12-21T05:27:20Z",
+   "dept": "main"
   }
  },
  "events": [
@@ -335,20 +343,6 @@
   }
  ],
  "meeting": null,
- "projects": [
-  {
-   "id": "zewoo",
-   "name": "زيو دليفري",
-   "status": "working",
-   "progress": 25,
-   "now": "التعديلات الجديدة وصفحتي السرعة",
-   "updated_at": "2026-12-21T05:30:44Z",
-   "waiting": [
-    "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
-    "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
-   ]
-  }
- ],
  "departments": [
   {
    "id": "main",
@@ -362,9 +356,12 @@
     "researcher",
     "monitor",
     "archivist",
-    "content"
+    "analyst"
    ],
-   "updated_at": "2026-12-21T05:33:42Z"
+   "updated_at": "2026-12-21T05:33:42Z",
+   "floors": [
+    2
+   ]
   },
   {
    "id": "zewoo",
@@ -381,7 +378,10 @@
     "builder",
     "content"
    ],
-   "updated_at": "2026-12-21T05:33:43Z"
+   "updated_at": "2026-12-21T05:33:43Z",
+   "floors": [
+    1
+   ]
   },
   {
    "id": "company-dev",
@@ -389,7 +389,10 @@
    "status": "idle",
    "now": "بيحسّن القواعد والتقارير وسرعة الشغل",
    "members": [],
-   "updated_at": "2026-12-21T05:33:45Z"
+   "updated_at": "2026-12-21T05:33:45Z",
+   "floors": [
+    0
+   ]
   }
  ]
 }
