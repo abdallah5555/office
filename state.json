@@ -1,75 +1,76 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:33:45Z",
+ "updated_at": "2026-12-21T06:05:03Z",
  "roles": {
   "builder": {
    "status": "working",
-   "task": "التعديلات الجديدة وصفحتي السرعة",
-   "detail": "شغال على تطبيق زيو — مش على مكتب الشركة",
-   "progress": 25,
-   "eta_minutes": 35,
-   "started_at": "2026-12-21T04:47:29Z",
-   "updated_at": "2026-12-21T05:27:13Z",
-   "growth": "بيقلل وقت النشر ويظبط الاختبارات",
-   "dept": "zewoo"
+   "task": "تعديلات الطلب والسرعة",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل وقت النشر ويظبط الاختبارات"
   },
   "content": {
-   "status": "idle",
-   "task": "خطة الشهر الأول وتسليم الطابور",
-   "progress": 0,
+   "status": "working",
+   "task": "إعادة إعلانات المناديب",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:27:15Z",
-   "started_at": null,
-   "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
-   "growth": "بيحسّن جودة الكتابة",
-   "dept": "zewoo"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيحسّن جودة الكتابة"
   },
   "monitor": {
-   "status": "idle",
-   "task": "",
-   "progress": 0,
+   "status": "working",
+   "task": "حدود الخدمات",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:27:17Z",
-   "growth": "بيقلل الإنذارات الكدابة",
-   "dept": "main"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل الإنذارات الكدابة"
   },
   "researcher": {
-   "status": "idle",
-   "task": "",
-   "progress": 0,
+   "status": "working",
+   "task": "بحث يومي",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:27:19Z",
-   "growth": "بيوسّع مصادره",
-   "dept": "main"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيوسّع مصادره"
   },
   "teacher": {
-   "status": "idle",
-   "task": "دفتر القواعد — النسخة النهائية",
-   "progress": 0,
+   "status": "working",
+   "task": "مراجعة القواعد اليومية",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "started_at": null,
-   "detail": "الدفتر اترفع",
-   "updated_at": "2026-12-21T05:27:22Z",
-   "growth": "بيحوّل الغلطات لقواعد أسرع",
-   "dept": "main"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيحوّل الغلطات لقواعد أسرع"
   },
   "coordinator": {
    "status": "working",
-   "eta_minutes": 1,
-   "progress": 100,
-   "updated_at": "2026-12-21T05:30:46Z",
    "task": "فحص التعارضات",
-   "started_at": "2026-12-21T04:47:35Z",
-   "growth": "بيقلل الوقت الضايع بين المشاريع",
-   "dept": "main"
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيقلل الوقت الضايع بين المشاريع"
   },
   "archivist": {
-   "status": "idle",
+   "status": "working",
+   "task": "أرشيف الشركة",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "progress": 0,
-   "updated_at": "2026-12-21T05:27:26Z",
-   "growth": "بيرتّب الملفات أسرع",
-   "dept": "main"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z",
+   "growth": "بيرتّب الملفات أسرع"
   },
   "analyst": {
    "status": "idle",
@@ -78,33 +79,49 @@
    "dept": "main"
   },
   "auditor": {
-   "status": "idle",
-   "dept": "zewoo"
+   "status": "working",
+   "task": "مراجعة القرارات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
   },
   "checker": {
-   "status": "idle",
-   "dept": "zewoo"
+   "status": "working",
+   "task": "فحص التسليمات",
+   "detail": "",
+   "progress": null,
+   "eta_minutes": null,
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
   },
   "dev": {
-   "status": "idle",
-   "task": "",
-   "progress": 0,
+   "status": "working",
+   "task": "تقرير يومي",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:47:30Z"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
   },
   "gapwatch": {
-   "status": "idle",
-   "task": "",
-   "progress": 0,
+   "status": "working",
+   "task": "رصد النواقص",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:47:30Z"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
   },
   "rival": {
-   "status": "idle",
-   "task": "",
-   "progress": 0,
+   "status": "working",
+   "task": "منافس اليوم",
+   "detail": "",
+   "progress": null,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T05:47:30Z"
+   "started_at": "2026-12-21T06:05:03Z",
+   "updated_at": "2026-12-21T06:05:03Z"
   }
  },
  "events": [
@@ -387,7 +404,7 @@
     "archivist",
     "analyst"
    ],
-   "updated_at": "2026-12-21T05:33:42Z",
+   "updated_at": "2026-12-21T06:05:03Z",
    "floors": [
     2
    ],
@@ -411,7 +428,7 @@
     "checker",
     "rival"
    ],
-   "updated_at": "2026-12-21T05:33:43Z",
+   "updated_at": "2026-12-21T06:05:03Z",
    "floors": [
     1
    ]
@@ -419,13 +436,13 @@
   {
    "id": "company-dev",
    "name": "تطوير الشركة",
-   "status": "idle",
+   "status": "working",
    "now": "بيحسّن القواعد والتقارير وسرعة الشغل",
    "members": [
     "dev",
     "gapwatch"
    ],
-   "updated_at": "2026-12-21T05:33:45Z",
+   "updated_at": "2026-12-21T06:05:03Z",
    "floors": [
     0
    ],

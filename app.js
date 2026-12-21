@@ -243,6 +243,16 @@
     return { data: data, via: "raw" };
   }
 
+  /* what the page shows: a status nobody refreshed is "between turns", never a guess */
+  function displayStatus(id) {
+    const rs = (currentState.roles || {})[id] || {};
+    const raw = roleStatus(id);
+    if (raw === "coming") return "coming";
+    if (!rs.status) return "unknown";
+    if (isStale(rs)) return "idle";
+    return raw;
+  }
+
   function roleStatus(id) {
     const r = ROLE_BY_ID[id];
     if (!r) return "idle";
@@ -529,10 +539,9 @@
     let working = 0, between = 0, unknown = 0;
     for (const r of ROLES) {
       if (!r.live) continue;
-      const st = (currentState.roles || {})[r.id] || {};
-      const raw = roleStatus(r.id);
-      if (isStale(st)) { unknown++; continue; }
-      if (raw === "working") working++;
+      const shown = displayStatus(r.id);
+      if (shown === "unknown") { unknown++; continue; }
+      if (shown === "working") working++;
       else between++;
     }
     const bits = [`شغال ${AR(working)}`, `مستني دورته ${AR(between)}`, `مش معروف ${AR(unknown)}`];
@@ -595,7 +604,7 @@
     host.innerHTML = list.map(d => {
       const rawSt = d.status || "idle";
       const dStale = isStale(d);
-      const st = dStale ? "unknown" : rawSt;
+      const st = dStale ? "idle" : rawSt;
       const prog = Math.max(0, Math.min(100, Number(d.progress) || 0));
       const hasProg = !dStale && d.progress !== null && d.progress !== undefined;
       const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
@@ -603,7 +612,7 @@
         const r = ROLE_BY_ID[id];
         if (!r) return "";
         const msr = roleStatus(id);
-        const ms = msr !== "coming" && isStale((currentState.roles || {})[id]) ? "unknown" : msr;
+        const ms = msr !== "coming" && isStale((currentState.roles || {})[id]) ? "idle" : msr;
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
       return `<div class="card p-card">
@@ -627,8 +636,9 @@
       const st = (currentState.roles || {})[r.id] || {};
       const raw = roleStatus(r.id);
       const stale = raw !== "coming" && isStale(st);
-      const status = stale ? "unknown" : raw;
-      const task = status === "unknown" ? STALE_TEXT
+      const status = displayStatus(r.id);
+      const task = status === "unknown" ? "مفيش حالة متسجلة"
+        : stale && raw !== "idle" ? "آخر مهمة: " + (st.task || "—")
         : status === "coming" ? r.title
         : status === "idle" ? "مستني دورته"
         : (status === "waiting" ? (st.detail || st.task || "مستني حد") : (st.task || "—"));
@@ -688,7 +698,7 @@
     if (!levels.length) { host.innerHTML = `<div class="p-empty">مفيش أقسام متسجلة لسه</div>`; return; }
     host.innerHTML = `<div class="bld-roof"></div>` + levels.map(({ dep }) => {
       const members = deptMembers(dep);
-      const st = isStale(dep) ? "unknown" : (dep.status || "idle");
+      const st = isStale(dep) ? "idle" : (dep.status || "idle");
       const peek = members.length ? miniRoom(members) : "";
       const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
@@ -710,7 +720,7 @@
     document.getElementById("building-wrap").hidden = true;
     document.getElementById("floor-panel").hidden = false;
     const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
-    const st = isStale(dep) ? "unknown" : (dep.status || "idle");
+    const st = isStale(dep) ? "idle" : (dep.status || "idle");
     document.getElementById("floor-head").innerHTML = `
       <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span></div>
       <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
@@ -723,8 +733,10 @@
       const rs = (currentState.roles || {})[r.id] || {};
       const raw = roleStatus(r.id);
       const stale = raw !== "coming" && isStale(rs);
-      const rst = stale ? "unknown" : raw;
-      const task = rst === "unknown" ? STALE_TEXT : rst === "coming" ? r.title
+      const rst = displayStatus(r.id);
+      const task = rst === "unknown" ? "مفيش حالة متسجلة"
+        : stale && raw !== "idle" ? "آخر مهمة: " + (rs.task || "—")
+        : rst === "coming" ? r.title
         : rst === "idle" ? "مستني دورته"
         : (rst === "waiting" ? (rs.detail || rs.task || "مستني حد") : (rs.task || "—"));
       return `<div class="desk-card ${rst}">
