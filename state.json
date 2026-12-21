@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T17:29:50Z",
+  "updated_at": "2026-12-21T17:50:15Z",
   "roles": {
     "builder": {
       "detail": "",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
-        "next_wake": "2026-12-21T17:36:12Z",
+        "next_wake": "2026-12-21T17:50:20Z",
         "cadence": "كل ٥–١٥ دقيقة",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "دليفري build"
       }
     },
@@ -24,7 +24,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "محتوى زيو: كاتب + مصمم"
       }
     },
@@ -37,7 +37,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "المراقب"
       }
     },
@@ -50,7 +50,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "الباحث: جديد يستاهل"
       }
     },
@@ -63,7 +63,7 @@
         "linked": true,
         "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "المعلّم: قواعد الفريق"
       }
     },
@@ -76,7 +76,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "المنسّق"
       }
     },
@@ -84,12 +84,12 @@
       "detail": "",
       "growth": "بيرتّب الملفات أسرع",
       "schedule": {
-        "next_wake": "2026-12-21T17:30:00Z",
+        "next_wake": "2026-12-21T18:00:00Z",
         "cadence": "كل ٥ دقايق (٧ص–١١م)",
         "linked": true,
-        "grace_min": 20,
+        "grace_min": 30,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "أمين الأرشيف"
       }
     },
@@ -107,7 +107,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "مدقّق القرارات"
       }
     },
@@ -119,7 +119,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "الفحص الشامل"
       }
     },
@@ -131,7 +131,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "تطوير الشركة"
       }
     },
@@ -143,7 +143,7 @@
         "linked": false,
         "grace_min": 30,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "راصد النواقص"
       }
     },
@@ -155,7 +155,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-21T17:29:50Z",
+        "recorded_at": "2026-12-21T17:50:15Z",
         "agent": "فاحص المنافسين"
       }
     }
