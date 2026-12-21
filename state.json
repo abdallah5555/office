@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:27:24Z",
+ "updated_at": "2026-12-21T05:27:26Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -61,7 +61,8 @@
    "status": "idle",
    "eta_minutes": null,
    "progress": 0,
-   "updated_at": "2026-12-21T05:03:14Z"
+   "updated_at": "2026-12-21T05:27:26Z",
+   "growth": "بيرتّب الملفات أسرع"
   },
   "analyst": {
    "status": "idle",
