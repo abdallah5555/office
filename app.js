@@ -473,7 +473,7 @@
       const members = deptMembers(dep);
       const st = dep.status || "idle";
       const desks = members.slice(0, 6).map(() => `<i class="bdesk"></i>`).join("");
-      const head = dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "—";
+      const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
         <span class="bf-desks">${desks || `<i class="bdesk ghost"></i>`}</span>
         <span class="bf-info">
@@ -491,7 +491,7 @@
     openDept = id;
     document.getElementById("building-wrap").hidden = true;
     document.getElementById("floor-panel").hidden = false;
-    const head = dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد";
+    const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
     const st = dep.status || "idle";
     document.getElementById("floor-head").innerHTML = `
       <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${st}">${STATUS_AR[st] || STATUS_AR.idle}</span></div>
