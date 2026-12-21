@@ -239,6 +239,7 @@
   const STATE_API = "https://api.github.com/repos/abdallah5555/office/contents/state.json?ref=main";
   const STATE_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/state.json";
   const BACKLOG_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/backlog.json";
+  const BACKLOG_API = "https://api.github.com/repos/abdallah5555/office/contents/backlog.json?ref=main";
   const ISSUES_API = "https://api.github.com/repos/abdallah5555/office/issues?state=all&per_page=100";
   const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
@@ -903,7 +904,10 @@
   async function loadBacklog() {
     if (backlogAt && Date.now() - backlogAt < 10 * 60000) return;
     try {
-      const res = await fetch(BACKLOG_RAW + "?t=" + Date.now(), { cache: "no-store" });
+      const res = await fetch(BACKLOG_API + "&t=" + Date.now(), {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw" }
+      });
       if (!res.ok) throw new Error("bad");
       const d = await res.json();
       BACKLOG = { agents: d.agents || {}, queues: d.queues || {} };
