@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:47:29Z",
+ "updated_at": "2026-12-21T04:47:31Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -12,12 +12,12 @@
    "updated_at": "2026-12-21T04:47:29Z"
   },
   "content": {
-   "status": "idle",
-   "task": "باقي بوستات الأسبوع الأول",
+   "status": "working",
+   "task": "خطة الشهر الأول وتسليم الطابور",
    "progress": 0,
-   "eta_minutes": null,
-   "updated_at": "2026-12-21T04:04:13Z",
-   "started_at": "2026-12-21T04:01:15Z"
+   "eta_minutes": 30,
+   "updated_at": "2026-12-21T04:47:31Z",
+   "started_at": "2026-12-21T04:47:31Z"
   },
   "monitor": {
    "status": "idle",
@@ -205,6 +205,15 @@
    "progress": 0,
    "eta_minutes": 45,
    "at": "2026-12-21T04:47:29Z"
+  },
+  {
+   "role": "content",
+   "kind": "start",
+   "task": "خطة الشهر الأول وتسليم الطابور",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:47:31Z"
   }
  ],
  "meeting": null
