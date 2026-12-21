@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:13:09Z",
+ "updated_at": "2026-12-21T04:42:05Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -32,6 +32,15 @@
    "progress": 0,
    "eta_minutes": null,
    "updated_at": "2026-12-21T04:01:18Z"
+  },
+  "teacher": {
+   "status": "working",
+   "task": "دفتر الأخطاء وقواعد الفريق",
+   "progress": 0,
+   "eta_minutes": 30,
+   "started_at": "2026-12-21T04:42:05Z",
+   "detail": "lessons.md في ريبو office",
+   "updated_at": "2026-12-21T04:42:05Z"
   }
  },
  "events": [
@@ -163,6 +172,15 @@
    "task": "اختبار الرجوع للمكاتب",
    "detail": "اجتماع مع: builder, content, monitor",
    "at": "2026-12-21T04:12:04Z"
+  },
+  {
+   "role": "teacher",
+   "kind": "start",
+   "task": "دفتر الأخطاء وقواعد الفريق",
+   "detail": "lessons.md في ريبو office",
+   "progress": 0,
+   "eta_minutes": 30,
+   "at": "2026-12-21T04:42:05Z"
   }
  ],
  "meeting": null
