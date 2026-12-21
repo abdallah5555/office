@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-21T22:37:40Z",
+  "updated_at": "2026-12-21T22:37:50Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -1106,6 +1106,16 @@
       "access": "open",
       "issue": 50,
       "byName": "بوست الأسبوع"
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "byName": "",
+      "title": "night-loop-gap-20261222",
+      "at": "2026-12-22T00:25:00+02:00",
+      "link": "https://files.instinct.com/70se0josz105",
+      "access": "login",
+      "issue": 51
     }
   ]
 }
