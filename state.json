@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:47:37Z",
+ "updated_at": "2026-12-21T04:47:38Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -243,7 +243,24 @@
    "progress": 0,
    "eta_minutes": null,
    "at": "2026-12-21T04:47:37Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "توزيع مهام النهاردة",
+   "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
+   "at": "2026-12-21T04:47:38Z"
   }
  ],
- "meeting": null
+ "meeting": {
+  "topic": "توزيع مهام النهاردة",
+  "roles": [
+   "builder",
+   "content",
+   "researcher",
+   "teacher",
+   "coordinator"
+  ],
+  "started_at": "2026-12-21T04:47:38Z"
+ }
 }
