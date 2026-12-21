@@ -241,6 +241,7 @@
   const BACKLOG_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/backlog.json";
   const BACKLOG_API = "https://api.github.com/repos/abdallah5555/office/contents/backlog.json?ref=main";
   const ISSUES_API = "https://api.github.com/repos/abdallah5555/office/issues?state=all&per_page=100";
+  const ISSUES_SNAP = "https://raw.githubusercontent.com/abdallah5555/office/main/issues.json";
   const DECISIONS_API = "https://api.github.com/repos/abdallah5555/office/contents/decisions.md?ref=main";
   const DECISIONS_RAW = "https://raw.githubusercontent.com/abdallah5555/office/main/decisions.md";
   const CACHE_KEY = "office.state.v1";
@@ -740,9 +741,16 @@
   async function loadIssues() {
     if (issuesAt && Date.now() - issuesAt < 5 * 60000) return;
     try {
-      const res = await fetch(ISSUES_API + "&t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("bad");
-      const list = await res.json();
+      let list = null;
+      try {
+        const res = await fetch(ISSUES_API + "&t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) list = await res.json();
+      } catch (e) { /* the API allows 60 calls an hour per IP; fall back to the snapshot */ }
+      if (!Array.isArray(list)) {
+        const snap = await fetch(ISSUES_SNAP + "?t=" + Date.now(), { cache: "no-store" });
+        if (!snap.ok) throw new Error("bad");
+        list = await snap.json();
+      }
       const taskRole = {};
       const taskById = {};
       const taskAgent = {};
@@ -915,12 +923,19 @@
   async function loadBacklog() {
     if (backlogAt && Date.now() - backlogAt < 10 * 60000) return;
     try {
-      const res = await fetch(BACKLOG_API + "&t=" + Date.now(), {
-        cache: "no-store",
-        headers: { Accept: "application/vnd.github.raw" }
-      });
-      if (!res.ok) throw new Error("bad");
-      const d = await res.json();
+      let d = null;
+      try {
+        const res = await fetch(BACKLOG_API + "&t=" + Date.now(), {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw" }
+        });
+        if (res.ok) d = await res.json();
+      } catch (e) { /* fall through to raw */ }
+      if (!d || typeof d !== "object") {
+        const raw = await fetch(BACKLOG_RAW + "?t=" + Date.now(), { cache: "no-store" });
+        if (!raw.ok) throw new Error("bad");
+        d = await raw.json();
+      }
       BACKLOG = { agents: d.agents || {}, queues: d.queues || {} };
       backlogAt = Date.now();
     } catch (e) { /* keep what we have */ }
