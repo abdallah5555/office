@@ -90,7 +90,7 @@
     g += box(x + 1.02, y + 1.02, 0.15, 0.15, 0.13, { top: "#e8e0d2", right: "#cdc2ae", left: "#bdb29e" });
     // name plaque on the front edge
     const pl = pt(x + 1.0, y + 2.25, 0.02);
-    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.34" font-weight="700" fill="#6b5a44" opacity=".8" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
+    g += `<text x="${pl.x.toFixed(2)}" y="${pl.y.toFixed(2)}" text-anchor="middle" font-size="0.4" font-weight="800" fill="#5c4a33" opacity=".8" font-family="Cairo,sans-serif">${esc(role.name)}</text>`;
     g += `</g>`;
     return g;
   }
@@ -434,7 +434,8 @@
     for (const r of ROLES) {
       const status = roleStatus(r.id);
       const st = (currentState.roles || {})[r.id] || {};
-      if (status === "coming" || r.scene === false) continue;
+      /* only the people actually doing something get a tag: 13 tags in one room is noise */
+      if (status !== "working" && status !== "waiting") continue;
       const [dx, dy] = r.desk;
       const [bx, by, bz] = r.bub || [1.0, 0.75, 2.75];
       const a = pct(pt(dx + bx, dy + by, bz));
