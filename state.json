@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:01:15Z",
+ "updated_at": "2026-12-21T04:01:16Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -24,7 +24,7 @@
    "task": "",
    "progress": 0,
    "eta_minutes": null,
-   "updated_at": "2026-12-21T01:43:16Z"
+   "updated_at": "2026-12-21T04:01:16Z"
   },
   "researcher": {
    "status": "idle",
@@ -106,6 +106,15 @@
    "progress": 0,
    "eta_minutes": 30,
    "at": "2026-12-21T04:01:15Z"
+  },
+  {
+   "role": "monitor",
+   "kind": "idle",
+   "task": "",
+   "detail": null,
+   "progress": 0,
+   "eta_minutes": null,
+   "at": "2026-12-21T04:01:16Z"
   }
  ]
 }
