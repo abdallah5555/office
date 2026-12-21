@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T04:01:18Z",
+ "updated_at": "2026-12-21T04:02:51Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -124,6 +124,23 @@
    "progress": 0,
    "eta_minutes": null,
    "at": "2026-12-21T04:01:18Z"
+  },
+  {
+   "role": "meeting",
+   "kind": "meeting",
+   "task": "خطة الأسبوع الجاي",
+   "detail": "اجتماع مع: builder, content, monitor, researcher",
+   "at": "2026-12-21T04:02:51Z"
   }
- ]
+ ],
+ "meeting": {
+  "topic": "خطة الأسبوع الجاي",
+  "roles": [
+   "builder",
+   "content",
+   "monitor",
+   "researcher"
+  ],
+  "started_at": "2026-12-21T04:02:51Z"
+ }
 }
