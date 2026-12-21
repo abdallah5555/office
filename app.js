@@ -33,6 +33,22 @@
     });
   }
 
+  const ROLE_DOES = {
+    "builder": "بيكتب الكود ويصلّح الأعطال وينشر التعديلات.",
+    "content": "بيكتب إعلانات المحلات والمناديب ويجهّز صورها.",
+    "monitor": "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع.",
+    "researcher": "بيدور على معلومات السوق والأسعار ويجيب مصدرها.",
+    "analyst": "بيحلل أرقام الطلبات والتكاليف ويطلع منها قرار.",
+    "teacher": "بيحوّل كل غلطة حصلت لقاعدة مكتوبة.",
+    "coordinator": "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم.",
+    "archivist": "بيرتّب الملفات والقرارات في مكان واحد.",
+    "auditor": "بيراجع القرارات القديمة ويتأكد إنها لسه صح.",
+    "checker": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
+    "rival": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
+    "dev": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
+    "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه."
+};
+
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
   const STATUS_AR = { working: "شغال", waiting: "مستني دورته", idle: "مستني دورته", coming: "قادم", unknown: "مش معروف" };
@@ -104,8 +120,9 @@
     const [dx, dy] = role.desk;
     const cx = dx + 0.85, cy = dy + 1.12;
     const base = pt(cx, cy, 0);
-    const rTone = roleState(role.id).tone;
-    const status = !role.live ? "coming" : rTone === "working" ? "working" : rTone === "recent" ? "waiting" : "idle";
+    const own = roleOwn(role.id);
+    const fresh = own && (NOW - own.t) < 3600000;
+    const status = !role.live ? "coming" : fresh ? "working" : "idle";
     const ringColor = status === "working" ? "#2f9e6b" : status === "waiting" ? "#e0a028" : "#8b94a4";
     const X = base.x.toFixed(2), Y = base.y.toFixed(2);
     let extra = "";
@@ -211,6 +228,7 @@
   const DOOR = { x: (10 - 7) * Math.cos(Math.PI / 6), y: (10 + 7) * Math.sin(Math.PI / 6) };
   let lastGood = 0;
   let lastGoodAt = null;
+  let NOW = Date.now();
 
   // GitHub's raw CDN keeps files for minutes, so read through the API (fresh,
   // 60 requests/hour per IP) and fall back to raw only when that is throttled.
@@ -521,18 +539,26 @@
   }
 
   function renderHeader() {
-    let working = 0, between = 0, unknown = 0;
-    for (const r of ROLES) {
-      if (!r.live) continue;
-      const tone = roleState(r.id).tone;
-      if (tone === "working") working++;
-      else if (tone === "recent") between++;
-      else unknown++;
+    const deps = (currentState.departments || []).filter(d => d && d.name);
+    const groups = new Map();
+    for (const d of deps) {
+      const s = deptState(d);
+      const key = s.tone + "|" + (s.tone === "working" ? "" : (s.phrase || ""));
+      const g = groups.get(key) || { tone: s.tone, phrase: s.phrase || "", n: 0 };
+      g.n += 1;
+      groups.set(key, g);
     }
-    const bits = [`شغال ${AR(working)}`, `مستني دورته ${AR(between)}`, `مش معروف ${AR(unknown)}`];
-    document.getElementById("summary").textContent = bits.join(" · ");
-    const counts = { working };
-    document.title = counts.working ? `(${counts.working}) مكتب الشركة` : "مكتب الشركة";
+    const order = { working: 0, recent: 1, stale: 2, none: 3 };
+    const parts = [...groups.values()].sort((x, y) => order[x.tone] - order[y.tone]).map(g => {
+      const word = g.n === 1 ? "قسم" : "أقسام";
+      if (g.tone === "working") return `${AR(g.n)} ${word} شغال`;
+      if (g.tone === "recent") return `${AR(g.n)} ${word} آخر إنتاجه ${g.phrase}`;
+      if (g.tone === "stale") return `${AR(g.n)} ${word} مفيش إنتاجه ${g.phrase}`;
+      return `${AR(g.n)} ${word} مفيش إنتاجه متسجل`;
+    });
+    document.getElementById("summary").textContent = parts.length ? parts.join(" · ") : "مفيش أقسام متسجلة";
+    const workingDeps = [...groups.values()].filter(g => g.tone === "working").reduce((n, g) => n + g.n, 0);
+    document.title = workingDeps ? `(${AR(workingDeps)}) مكتب الشركة` : "مكتب الشركة";
   }
 
 
@@ -555,7 +581,7 @@
   }
 
   function stateFromTime(t) {
-    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    const mins = Math.max(0, Math.round((NOW - t) / 60000));
     if (mins < 60) return { tone: "working", label: "شغال", phrase: mins < 2 ? "دلوقتي" : `من ${AR(mins)} دقيقة`, lastAt: t };
     const hours = Math.max(1, Math.round(mins / 60));
     if (hours < 6) return { tone: "recent", label: `آخر إنتاج ${deptPhrase(hours)}`, phrase: deptPhrase(hours), lastAt: t };
@@ -568,41 +594,17 @@
     return stateFromTime(t);
   }
 
-  function deptOfRole(id) {
-    const deps = (currentState.departments || []).filter(d => d && d.name);
-    return deps.find(d => (d.members || []).includes(id)) || null;
-  }
-
-  function roleProdAt(id) {
+  /* a person's record: only what is produced under that person's name */
+  function roleOwn(id) {
     const deliv = Array.isArray(currentState.deliverables) ? currentState.deliverables : [];
-    let best = 0;
+    let best = null;
     for (const x of deliv) {
       if (!x || x.by !== id || !x.at) continue;
       const t = Date.parse(x.at);
-      if (t && t > best) best = t;
+      if (t && (!best || t > best.t)) best = { t: t, title: x.title, at: x.at };
     }
-    return best || null;
+    return best;
   }
-
-  /* one rule for the whole page: own production first, otherwise the department's */
-  function roleState(id) {
-    const role = ROLE_BY_ID[id];
-    if (!role || !role.live) return { tone: "coming", label: "قادم", detail: "", lastAt: null };
-    const own = roleProdAt(id);
-    if (own) {
-      const s = stateFromTime(own);
-      return { tone: s.tone, label: s.label, detail: s.phrase ? `آخر إنتاج منه ${s.phrase}` : "", lastAt: own };
-    }
-    const dep = deptOfRole(id);
-    if (dep) {
-      const s = deptState(dep);
-      const detail = s.tone === "none" ? "مفيش إنتاج متسجل للقسم لسه" : `آخر إنتاج القسم ${s.phrase}`;
-      return { tone: s.tone, label: s.label, detail, lastAt: s.lastAt };
-    }
-    return { tone: "none", label: "مفيش إنتاج متسجل لسه", detail: "مفيش إنتاج متسجل لسه", lastAt: null };
-  }
-
-  const CHIP_CLASS = { working: "working", recent: "waiting", stale: "unknown", none: "unknown", coming: "coming" };
 
   function waitHead(n) {
     if (n === 1) return "مستني قرار عبدالله في حاجة واحدة:";
@@ -679,7 +681,7 @@
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
         if (!r) return "";
-        const ms = CHIP_CLASS[roleState(id).tone] || "idle";
+        const ms = roleOwn(id) ? "working" : "idle";
         return `<span class="m-chip"><i class="${ms}"></i>${esc(r.name)}</span>`;
       }).join("");
       return `<div class="card p-card dept-card">
@@ -699,8 +701,8 @@
     const host = document.getElementById("roster");
     if (!host) return;
     host.innerHTML = ROLES.map((r, i) => {
-      const cls = CHIP_CLASS[roleState(r.id).tone] || "idle";
-      return `<span class="r-chip ${cls}"><b>${i + 1}</b>${esc(r.name)}</span>`;
+      const own = roleOwn(r.id);
+      return `<span class="r-chip${own ? " has-out" : ""}"><b>${i + 1}</b>${esc(r.name)}</span>`;
     }).join("");
   }
 
@@ -708,17 +710,15 @@
     const host = document.getElementById("team");
     host.innerHTML = ROLES.map(r => {
       const st = (currentState.roles || {})[r.id] || {};
-      const rs = roleState(r.id);
-      const task = rs.tone === "coming" ? r.title : (st.task ? "آخر مهمة: " + st.task : "مفيش مهمة مسجلة");
+      const own = roleOwn(r.id);
       return `<div class="card" data-role="${r.id}">
         <div class="avatar">${r.emoji}</div>
         <div class="c-main">
           <div class="c-name">${esc(r.name)}</div>
-          <div class="c-task">${esc(task)}</div>
-          ${rs.detail ? `<div class="c-when">${esc(rs.detail)}</div>` : ""}
+          <div class="c-role">${esc(ROLE_DOES[r.id] || r.title)}</div>
+          ${own ? `<div class="c-task">آخر إنتاج باسمه: ${esc(own.title)} · ${esc(whenAr(own.at))}</div>` : ""}
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
         </div>
-        <span class="c-state ${rs.tone}">${esc(rs.label)}</span>
       </div>`;
     }).join("");
     host.querySelectorAll(".card").forEach(el => el.addEventListener("click", () => openSheet(el.dataset.role)));
@@ -727,16 +727,39 @@
 
 
   /* ---------------- what each department actually produced ---------------- */
+  const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  function whenAr(iso) {
+    const t = Date.parse(iso);
+    if (!t) return "";
+    const d = new Date(t);
+    const h = d.getHours();
+    const ampm = h < 12 ? "ص" : "م";
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${AR(d.getDate())} ${AR_MONTHS[d.getMonth()]} ${AR(h12)}:${AR(String(d.getMinutes()).padStart(2, "0"))} ${ampm}`;
+  }
+
+  function agoAr(t) {
+    if (!t) return "";
+    const mins = Math.max(0, Math.round((NOW - t) / 60000));
+    if (mins < 1) return "دلوقتي";
+    if (mins === 1) return "من دقيقة";
+    if (mins === 2) return "من دقيقتين";
+    if (mins < 60) return `من ${AR(mins)} دقيقة`;
+    const hrs = Math.round(mins / 60);
+    if (hrs === 1) return "من ساعة";
+    if (hrs === 2) return "من ساعتين";
+    if (hrs < 24) return `من ${AR(hrs)} ساعات`;
+    const days = Math.round(hrs / 24);
+    if (days === 1) return "من يوم";
+    if (days === 2) return "من يومين";
+    return `من ${AR(days)} أيام`;
+  }
+
   function fmtWhen(iso) {
     const t = Date.parse(iso);
     if (!t) return "";
-    const mins = Math.round((Date.now() - t) / 60000);
-    if (mins < 1) return "دلوقتي";
-    if (mins < 60) return `من ${AR(mins)} دقيقة`;
-    const hrs = Math.round(mins / 60);
-    if (hrs < 24) return `من ${AR(hrs)} ساعة`;
-    const days = Math.round(hrs / 24);
-    return days === 1 ? "امبارح" : `من ${AR(days)} يوم`;
+    return `${whenAr(iso)} · ${agoAr(t)}`;
   }
 
   function renderOutputs() {
@@ -844,21 +867,19 @@
     document.getElementById("floor-head").innerHTML = `
       <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${ds.tone}">${esc(ds.label)}</span></div>
       <div class="p-head"><b>الرئيس:</b> ${esc(head)}</div>
-      ${dep.now ? `<div class="p-line"><b>شغال عليه:</b> ${esc(dep.now)}</div>` : ""}
-      ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>مستني منه:</b> ${dep.waiting.map(esc).join(" · ")}</div>` : ""}`;
+      ${dep.now ? `<div class="p-line">${esc(dep.now)}</div>` : ""}
+      ${(dep.waiting && dep.waiting.length) ? `<div class="p-wait"><b>${waitHead(dep.waiting.length)}</b><ul class="p-wait-list">${dep.waiting.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}`;
     const members = deptMembers(dep);
     const sceneHost = document.getElementById("floor-scene");
     if (sceneHost) sceneHost.innerHTML = members.length ? miniRoom(members) : "";
     document.getElementById("floor-room").innerHTML = members.length ? members.map(r => {
       const raw = (currentState.roles || {})[r.id] || {};
-      const rs = roleState(r.id);
-      const task = rs.tone === "coming" ? r.title : (raw.task ? "آخر مهمة: " + raw.task : "مفيش مهمة مسجلة");
-      return `<div class="desk-card ${rs.tone}">
-        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span><span class="c-state ${rs.tone}">${esc(rs.label)}</span></div>
+      const own = roleOwn(r.id);
+      return `<div class="desk-card">
+        <div class="dc-top"><span class="dc-emoji">${r.emoji}</span></div>
         <div class="dc-name">${esc(r.name)}</div>
-        <div class="dc-title">${esc(r.title)}</div>
-        <div class="dc-task">${esc(task)}</div>
-        ${rs.detail ? `<div class="c-when">${esc(rs.detail)}</div>` : ""}
+        <div class="dc-title">${esc(ROLE_DOES[r.id] || r.title)}</div>
+        ${own ? `<div class="dc-task">آخر إنتاج باسمه: ${esc(own.title)} · ${esc(whenAr(own.at))}</div>` : ""}
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
     }).join("") : `<div class="p-empty">مفيش موظفين في القسم ده لسه</div>`;
@@ -1094,6 +1115,7 @@
   }
 
   function renderAll() {
+    NOW = Date.now();
     const sceneEl = document.getElementById("scene");
     sceneEl.innerHTML = buildScene();
     applyViewBox(sceneEl);
@@ -1113,7 +1135,9 @@
     renderFeed();
     renderMeetingRoom();
     const stamp = document.getElementById("stamp");
-    stamp.textContent = currentState.updated_at ? "آخر تحديث " + relAr(currentState.updated_at) : "مفيش تحديث";
+    stamp.textContent = currentState.updated_at
+      ? "النسخة المحفوظة من " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")"
+      : "مفيش نسخة محفوظة";
     if (focusId) renderFocusCard();
   }
 
@@ -1220,7 +1244,11 @@
     live.addEventListener("click", tick);
     document.getElementById("stale-refresh").addEventListener("click", tick);
     setInterval(() => {
-      if (currentState.updated_at) document.getElementById("stamp").textContent = "آخر تحديث " + relAr(currentState.updated_at);
+      NOW = Date.now();
+      if (currentState.updated_at) {
+        document.getElementById("stamp").textContent =
+          "النسخة المحفوظة من " + agoAr(Date.parse(currentState.updated_at)) + " (" + whenAr(currentState.updated_at) + ")";
+      }
     }, 20000);
   }
 

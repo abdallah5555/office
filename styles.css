@@ -523,3 +523,8 @@ body{
 .card .c-state.recent,.desk-card .c-state.recent{background:rgba(217,164,65,.18);color:#8a6006}
 .card .c-state.stale,.desk-card .c-state.stale{background:rgba(178,58,46,.14);color:#a33126}
 .card .c-state.none,.desk-card .c-state.none{background:rgba(152,162,179,.16);color:#5b6b83}
+
+/* a person's card: the job, and that person's own production */
+.card .c-role{font-size:10px;font-weight:700;color:#5b6b83;line-height:1.65;margin-top:2px}
+.r-chip.has-out{box-shadow:inset 0 0 0 1px rgba(47,158,107,.45)}
+.desk-card .dc-title{font-size:9.5px;line-height:1.6;color:#5b6b83}
