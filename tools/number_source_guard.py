@@ -51,7 +51,14 @@ EXEMPT_PATTERNS = [
     re.compile(r"`[^`]*`"),  # كود داخل السطر
 ]
 
-NUM_RE = re.compile(r"[0-9٠-٩][0-9٠-٩.,]*")
+# رقم بيستاهل سند: عدد حاجة برّه، أو قياس، أو نسبة تغيير.
+# أعداد حاجاتنا إحنا (قواعد، أدوار، بنود، ملفات، سطور، مهام) مش ادعاء عن الدنيا، فمش محتاجة سند.
+CLAIM_PATTERNS = [
+    re.compile(r"[0-9٠-٩][0-9٠-٩.,]*\s*(محل|محلات|مطعم|مطاعم|تنزيل|تحميل|تنزيلات|مستخدم|مستخدمين|طلب|طلبات|أوردر|أوردرات|كيلو|كم|جنيه|دولار|جيجا|ميجا|بايت|ج\.م|٪|%)"),
+    re.compile(r"[−+\-]\s*[0-9٠-٩][0-9٠-٩.,]*\s*(٪|%)"),      # نسبة تغيير
+    re.compile(r"[0-9٠-٩][0-9٠-٩.,]*\s*(٪|%)"),
+    re.compile(r"(سعر|أسعار|تكلفة|نسبة|معدل)\D{0,14}[0-9٠-٩]"),
+]
 
 
 def strip_exempt(line):
@@ -79,24 +86,25 @@ def check(path, context=1):
             continue
         if in_fence:
             continue
-        # صفوف الجداول: الرقم فيها بيانات، وسندها عنوان الجدول أو الملف
         if line.startswith("|"):
             continue
-        # بنود القرارات (- [ ] / - [x]) ليها مراجعة تانية، ومش نص حر
         if line.startswith("- [ ]") or line.startswith("- [x]"):
             continue
         if not line or line.startswith("#") or set(line) <= set("-|: "):
             continue
+        cleaned = strip_exempt(line)
+        hit = None
+        for rx in CLAIM_PATTERNS:
+            m = rx.search(cleaned)
+            if m:
+                hit = m.group(0).strip()
+                break
+        if not hit:
+            continue
         window = " ".join([line] + lines[i + 1:i + 1 + context])
         if has_source(window):
             continue
-        cleaned = strip_exempt(line)
-        for m in NUM_RE.finditer(cleaned):
-            num = m.group(0).strip(".,")
-            if not any(ch.isdigit() for ch in num):
-                continue
-            problems.append(f"سطر {i + 1}: «{num}» من غير سند — {line[:80]}")
-            break
+        problems.append(f"سطر {i + 1}: «{hit}» من غير سند — {line[:80]}")
     return problems
 
 
