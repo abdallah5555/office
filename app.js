@@ -674,10 +674,11 @@
     const sch = roleSched(id);
     const lastAt = out.length ? Date.parse(out[0].at) : null;
     const info = { at: lastAt, mins: lastAt ? Math.max(0, Math.round((NOW - lastAt) / 60000)) : null, ev: ev, out: out[0] || null, sched: sch };
+    if (!ROLE_BY_ID[id] || !ROLE_BY_ID[id].live) return Object.assign(info, { tone: "coming", label: "قادم" });
     if (!sch) return Object.assign(info, { tone: "nosched", label: "من غير جدولة" });
+    if (lastAt && NOW - lastAt <= 2 * 3600 * 1000) return Object.assign(info, { tone: "active", label: "بيشتغل" });
     const freshRec = sch.rec && (NOW - sch.rec) <= 45 * 60000;
     if (sch.next && sch.next < NOW && freshRec) return Object.assign(info, { tone: "late", label: "متأخر" });
-    if (lastAt && NOW - lastAt <= 2 * 3600 * 1000) return Object.assign(info, { tone: "active", label: "بيشتغل" });
     if (lastAt) return Object.assign(info, { tone: "silent", label: "ساكت من " + silentSpan(NOW - lastAt) });
     return Object.assign(info, { tone: "none", label: "مفيش مخرج" });
   }
