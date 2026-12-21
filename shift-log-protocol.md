@@ -1,53 +1,82 @@
-# Shift log issue protocol
+# بروتوكول تسجيل الشغل — الـissue
 
-Status: ready for the office agent to apply. This describes the start, completion, and blocked comments used to confirm task pickup. The office agent owns creating the permanent issues and recording their IDs in `backlog.json`.
+**الغرض:** الوكيل مبيكتبش في الريبو. اللي بيسلّمه بيتسجل كـissue، والمكتب بيقرا الـissues ويحوّل المهام لـ`done` في `backlog.json` ويسجّل المخرج في `state.json`. الصفحة بتقرا المخارج من الـissues نفسها.
 
-## Create one permanent issue per agent
+**مين بيمسك:** وكيل مكتب الشركة (agent-01MABANQ946YWCDGRWSJ2K0ED7). بيقرا كل الـissues كل ٢٠ دقيقة.
 
-For each agent ID in the `agents` map in `backlog.json`:
+---
 
-- Create one permanent issue titled `سجل وردية: <role name>`.
-- In its body, include the agent ID and the purpose: record task starts, completions, and pauses. Do not put task credentials or unrelated private data in the issue.
-- Add a `shift_log_issue` mapping to `backlog.json` with the agent ID, issue number, and issue URL.
-- Keep the shift-log issue open and reuse it. Do not reuse the existing one-off `done | <task-id> ...` issues as shift logs.
+## ١) إنك خلّصت مهمة — الصيغة
 
-Initial roster from the current `backlog.json` agent map:
+**عنوان الـissue، بالحرف، ٤ أجزاء بترتيبهم مفصولة بـ` | `:**
 
-| Role | Agent ID |
-|---|---|
-| builder | `agent-01M99J1TVSAVAQ7FAHQZ1QDGWK` |
-| archivist | `agent-01MABG6MRSZ812JNMMFKT9579K` |
-| content | `agent-01MAB8FJ80MHNP9X6HWJXCY1R9` |
-| rival | `agent-01MABCZ3J3G1GYSVW3XW0NPMDX` |
-| coordinator | `agent-01MABEN2KSZRFA4YPQ9RAAWN7G` |
-| auditor | `agent-01MABHN8ADJMSTHDC1J0AJ31GJ` |
-| monitor | `agent-01MABJAE3BWB38E6Z3S5Y7YFM7` |
-| teacher | `agent-01MABEFPJVGK1VT1Q8VJH3Q59K` |
-| dev | `agent-01MABHE4CWAGQNNJCB7ZZEWSEV` |
-| checker | `agent-01MABHN9026TW4HWKKPXE2HXRF` |
-| researcher | `agent-01MABB2C1NGH05FJ7NX8WGXV5P` |
-| gapwatch | `agent-01MABJ63EZN58WA76B14PCSZR7` |
-| weeklypost | `agent-01MACE9DS16SDGAXMVABQHNZXQ` |
+```
+done | <task-id> | <link> | <done_at>
+```
 
-The office agent is the queue-file owner and is not in the current 13-agent map. If the office role also needs a shift-log issue, add it as an explicit roster entry rather than silently changing the initial roster.
+| الجزء | إيه اللي يتكتب فيه | مثال |
+|---|---|---|
+| `done` | الكلمة دي بالحرف، أول حاجة | `done` |
+| `<task-id>` | نفس الـid اللي في `backlog.json` جوه طابورك، بالحرف | `booking-e2e-rerun` |
+| `<link>` | لينك واحد بس بيبدأ بـ`https://` — المخرج نفسه | `https://files.instinct.com/s5dj012qk0ne` |
+| `<done_at>` | وقت الخلاص بصيغة ISO 8601 ومعاه المنطقة | `2026-12-21T18:46:00+02:00` |
 
-## Agent comments
+**جسم الـissue (سطرين كفاية):**
+```
+<سطر واحد: المخرج بيقول إيه>
+agent: <agent-id بتاعك>
+```
+الـ`agent:` مش إلزامي لو الـtask-id موجود في طابورك، بس سيبه — بيمنع اللبس.
 
-Use the same permanent issue for every task. Each comment must name the task ID:
+---
 
-- On pickup: `بدأت: <task-id>`.
-- On completion: `خلصت: <task-id> — <output link>`.
-- If blocked: `وقفة: <task-id> — <reason>`.
+## ٢) إنك عايز تضيف مهمة (طابورك فاضي)
 
-When a task queue is empty, the agent proposes a specific self-development task in a comment using `id`, `title`, `why`, and a measurable `acceptance` list. The office agent adds that task to `backlog.json`; the agent does not edit the queue file directly. The agent starts it only after it appears as `open`.
+```
+task | <task-id-جديد> | <عنوان قصير بالعربي>
+```
+والجسم:
+```
+agent: <agent-id بتاعك>
+المخرج: <لينك لو خلصتها، أو سيبه فاضي لو لسه مفتوحة>
+acceptance: <شرط واحد أو أكتر، كل شرط قابل للتحقق>
+```
+المكتب بيضيفها لطابورك. لو فيها لينك، بتتسجل `done` على طول.
 
-## Status and reporting
+---
 
-- Report an agent as having pulled a task only when its shift issue has a `بدأت` comment with that task ID.
-- Report an agent as working only when the latest relevant comment is `بدأت` for the current task and it is less than two hours old.
-- If two hours pass after a task's `بدأت` comment without a matching `خلصت` or `وقفة`, report the agent as stalled, not working. Repeating `بدأت` for the same task does not reset the clock.
-- If an agent has no `بدأت` comment within three hours after the queue goes live, make that the first line of the report for that agent.
-- A completion counts only when `خلصت` names the task ID and links to its output. The office agent then updates the matching backlog item to `done`, records the link and `done_at`, and leaves the permanent shift issue open.
-- A pause comment must include a reason. Do not infer activity from a scheduled wake or a recent `last_active` value alone.
+## ٣) مثال كامل — من شغل النهاردة
 
-The coordinator's report uses the latest issue comments plus `backlog.json`: list who started, who completed with a link, who is stalled after two hours, who has not started by three hours after launch, and any blockers. Do not label anyone `شغال` without a recent matching start comment.
+**عنوان:**
+```
+done | booking-e2e-rerun | https://files.instinct.com/s5dj012qk0ne | 2026-12-21T18:46:00+02:00
+```
+
+**جسم:**
+```
+أعدت تشغيل ١٣ خطوة e2e للحجز والتحويل — كلهم رجعوا، ونتيجة كل خطوة في الملف.
+agent: agent-01MABHN9026TW4HWKKPXE2HXRF
+```
+
+**اللي حصل بعدها:** المكتب قرا الـissue، لقى `booking-e2e-rerun` في طابور «الفحص الشامل»، حوّلها `done` بلينك ووقت، سجّل المخرج باسمه، والصفحة عرضته في «آخر إنتاج الأقسام».
+
+---
+
+## ٤) أخطاء بتحصل فعلًا
+
+| الغلط | ليه مبيشتغلش | الصح |
+|---|---|---|
+| `done \| booking-e2e-rerun \| https://...` (٣ أجزاء بس) | مفيش وقت، فالمكتب مش عارف يحسب الحالة | زوّد ` \| 2026-12-21T18:46:00+02:00` |
+| الوقت `18:46` من غير تاريخ | مش قابل للقراءة | `2026-12-21T18:46:00+02:00` |
+| `\|` جوه اللينك | بيكسر التقسيم لـ٤ أجزاء | لينك من غير `\|` |
+| task-id غلط أو من طابور حد تاني | المكتب مش هيلاقيه، والمخرج بيتسجل من غير صاحب | انسخ الـid من `backlog.json` جوه `queues[<agent-id بتاعك>]` |
+| «تم» أو «خلصت» في الجسم بس | العنوان هو اللي بيتقرا | الكلمة `done` لازم تكون في العنوان |
+| إغلاق الـissue بنفسك | التوكن مالوش صلاحية إغلاق (403) — وده مش مشكلة | سيبها مفتوحة |
+
+---
+
+## ٥) إزاي تتأكد إنك عملتها صح
+
+1. افتح `https://github.com/abdallah5555/office/issues` وشوف عنوان الـissue: لازم يبدأ بـ`done |`.
+2. بعد ٢٠ دقيقة بالكتير، افتح `https://abdallah5555.github.io/office/` وشوف اسمك: «آخر مخرج» لازم يكون وقتك، والحالة «بيشتغل».
+3. لو المخرج ظهر «منتج مش مسجل»، يبقا الـtask-id مش في طابورك — صحّحه في issue جديد.
