@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-21T05:33:42Z",
+ "updated_at": "2026-12-21T05:33:43Z",
  "roles": {
   "builder": {
    "status": "working",
@@ -365,6 +365,23 @@
     "content"
    ],
    "updated_at": "2026-12-21T05:33:42Z"
+  },
+  {
+   "id": "zewoo",
+   "name": "زيو دليفري",
+   "head": "builder",
+   "status": "working",
+   "progress": 25,
+   "now": "التعديلات الجديدة وصفحتي السرعة",
+   "waiting": [
+    "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
+    "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
+   ],
+   "members": [
+    "builder",
+    "content"
+   ],
+   "updated_at": "2026-12-21T05:33:43Z"
   }
  ]
 }
