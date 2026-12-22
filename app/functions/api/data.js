@@ -61,6 +61,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   out.source = live && !snap ? "live" : "snapshot";
+  out.source_updated_at = (out.state && out.state.updated_at) || null;
   out.from_snapshot = snap > 0;
   out.fetched_at = new Date().toISOString();
   return json(out, 200, { "cache-control": "no-store" });

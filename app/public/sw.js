@@ -1,10 +1,17 @@
-/* مكتب الشركة — service worker */
-const V = "office-v8";
+/* سليم جروب — المكتب: service worker
+   رقم الكاش بيتغيّر مع كل نشر (__BUILD_ID__)، والقشرة بتتحدث من الشبكة الأول. */
+const V = "office-__BUILD_ID__";
 const SHELL = [
-  "/", "/index.html", "/styles.css?v=6", "/app.js?v=6", "/manifest.webmanifest",
-  "/icons/office-192.png", "/icons/office-512.png",
-  "/fonts/cairo-arabic.woff2", "/fonts/cairo-latin.woff2"
+  "/index.html",
+  "/app.js?v=__BUILD_ID__",
+  "/styles.css?v=__BUILD_ID__",
+  "/manifest.webmanifest",
+  "/icons/office-192.png",
+  "/icons/office-512.png",
+  "/fonts/cairo-arabic.woff2",
+  "/fonts/cairo-latin.woff2"
 ];
+const STATIC = /\.(png|jpg|jpeg|svg|ico|woff2?)$/i;
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -22,17 +29,34 @@ self.addEventListener("activate", e => {
   })());
 });
 
+async function networkFirst(req, fallbackUrl) {
+  try {
+    const r = await fetch(req);
+    if (r && r.ok) { const c = await caches.open(V); c.put(req, r.clone()); }
+    return r;
+  } catch (_) {
+    const hit = await caches.match(req);
+    if (hit) return hit;
+    if (fallbackUrl) {
+      const f = await caches.match(fallbackUrl);
+      if (f) return f;
+    }
+    return new Response("offline", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (url.pathname.startsWith("/api/data")) {
+  // بيانات المكتب: شبكة الأول، وآخر نسخة ناجحة لو الشبكة وقعت
+  if (url.pathname === "/api/data") {
     e.respondWith((async () => {
       try {
         const r = await fetch(req);
-        if (r.ok) { const c = await caches.open(V); await c.put("/__data", r.clone()); }
+        if (r.ok) { const c = await caches.open(V); c.put("/__data", r.clone()); }
         return r;
       } catch (_) {
         const hit = await caches.match("/__data");
@@ -44,26 +68,30 @@ self.addEventListener("fetch", e => {
   }
   if (url.pathname.startsWith("/api/")) return;
 
-  e.respondWith((async () => {
-    const hit = await caches.match(req);
-    const net = fetch(req).then(r => {
-      if (r && r.ok) caches.open(V).then(c => c.put(req, r.clone()));
+  // أيقونات وخطوط: كاش الأول (نادرًا ما بتتغير)
+  if (STATIC.test(url.pathname)) {
+    e.respondWith((async () => {
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r && r.ok) { const c = await caches.open(V); c.put(req, r.clone()); }
       return r;
-    }).catch(() => null);
-    return hit || (await net) || new Response("offline", { status: 503 });
-  })());
+    })());
+    return;
+  }
+
+  // القشرة (html/js/css): شبكة الأول عشان أي نشر جديد يوصل على طول
+  e.respondWith(networkFirst(req, "/index.html"));
 });
 
 self.addEventListener("push", e => {
   let d = { title: "سليم جروب", body: "فيه جديد في المكتب", url: "/", tag: "office" };
-  try {
-    if (e.data) { const j = e.data.json(); d = Object.assign(d, j); }
-  } catch (_) {
+  try { if (e.data) d = Object.assign(d, e.data.json()); } catch (_) {
     try { if (e.data) d.body = e.data.text(); } catch (__) {}
   }
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title, {
-    body: d.body, icon: "/icons/office-192.png", badge: "/icons/office-192.png",
+      body: d.body, icon: "/icons/office-192.png", badge: "/icons/office-192.png",
       dir: "rtl", lang: "ar", tag: d.tag, renotify: true, data: { url: d.url || "/" }, vibrate: [80, 40, 80]
     });
     const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

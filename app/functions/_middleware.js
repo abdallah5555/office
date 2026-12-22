@@ -5,9 +5,17 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  // مسارات مفتوحة: الدخول، إشعار الوكلاء، قراية البيانات والطابور، وقشرة التطبيق (مفيش فيها بيانات)
   if (path === "/api/unlock") return next();
   if (path === "/api/push/notify") return next();
-  if (path === "/sw.js" || path === "/manifest.webmanifest") return next();
+  if (path === "/api/queue") return next();
+  if (path === "/sw.js" || path === "/manifest.webmanifest" || path === "/offline.html" ||
+      path === "/app.js" || path === "/styles.css" || path === "/index.html") {
+    const res = await next();
+    const h = new Headers(res.headers);
+    h.set("cache-control", "no-cache, must-revalidate");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  }
   if (path.startsWith("/icons/") || path.startsWith("/fonts/") || path === "/favicon.ico") return next();
 
   if (await validSession(request, env)) {

@@ -21,8 +21,9 @@
   /* العلامة بتتولد من اسم القسم اللي في بيانات المكتب، عشان لو الاسم اتغيّر ما تحتاجش كود */
   function deptMark(dep) {
     if (!dep) return "•";
+    if (DEPT_MARK[dep.id]) return DEPT_MARK[dep.id];
     const n = String(dep.name || "").replace(/^ال/, "").trim();
-    return DEPT_MARK[dep.id] && !n ? DEPT_MARK[dep.id] : (n[0] || DEPT_MARK[dep.id] || "•");
+    return n[0] || "•";
   }
   const TONES = ["#b23a2e", "#2f6f9e", "#3f8f7a", "#8a4f7d", "#8f6b4a", "#4a6b8a", "#7a6a3f", "#9e5b2f", "#4f7a5a", "#6a5a8a"];
   function tone(id) {
@@ -193,6 +194,7 @@
     const busy = (working.length ? working : roles.filter(r => r.last).slice(0, 4));
     let h = "";
 
+    h += `<div class="freshness" id="freshness"><span>آخر تحديث ${clock(st.updated_at)} · ${ago(st.updated_at)}</span><button id="refresh-now">تحديث</button></div>`;
     h += `<section class="sec"><div class="strip">${roles.map(faceChip).join("")}</div></section>`;
 
     h += `<section class="sec">

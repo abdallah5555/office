@@ -1,0 +1,1181 @@
+{
+  "v": 1,
+  "updated_at": "2026-12-22T02:23:52Z",
+  "roles": {
+    "builder": {
+      "detail": "",
+      "growth": "بيقلل وقت النشر ويظبط الاختبارات",
+      "schedule": {
+        "next_wake": "2026-12-22T02:29:40Z",
+        "cadence": "كل ٥–١٥ دقيقة",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "دليفري build"
+      }
+    },
+    "content": {
+      "detail": "",
+      "growth": "بيحسّن جودة الكتابة",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل ساعتين · وليلًا ١ و٥",
+        "linked": false,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T01:22:01Z",
+        "agent": "محتوى زيو: كاتب + مصمم"
+      }
+    },
+    "monitor": {
+      "detail": "",
+      "growth": "بيقلل الإنذارات الكدابة",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل يوم ٨ الصبح · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "المراقب"
+      }
+    },
+    "researcher": {
+      "detail": "",
+      "growth": "بيوسّع مصادره",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل اتنين ١٠ الصبح · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "الباحث: جديد يستاهل"
+      }
+    },
+    "teacher": {
+      "detail": "",
+      "growth": "بيحوّل الغلطات لقواعد أسرع",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل يوم ١٠ بالليل · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "المعلّم: قواعد الفريق"
+      }
+    },
+    "coordinator": {
+      "detail": "",
+      "growth": "بيقلل الوقت الضايع بين المشاريع",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل ١٥ دقيقة · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "المنسّق"
+      }
+    },
+    "archivist": {
+      "detail": "",
+      "growth": "بيرتّب الملفات أسرع",
+      "schedule": {
+        "next_wake": "2026-12-22T05:00:00Z",
+        "cadence": "كل ٥ دقايق (٧ص–١١م) · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "أمين الأرشيف"
+      }
+    },
+    "analyst": {
+      "status": "idle",
+      "growth": "بيظبط دقة الأرقام",
+      "updated_at": "2026-12-21T05:27:20Z",
+      "dept": "main"
+    },
+    "auditor": {
+      "detail": "",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل ساعة · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "مدقّق القرارات"
+      }
+    },
+    "checker": {
+      "detail": "",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل ساعتين · وليلًا ١ و٥",
+        "linked": false,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "الفحص الشامل"
+      }
+    },
+    "dev": {
+      "detail": "",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل يوم ٧ الصبح · وليلًا ١ و٥",
+        "linked": false,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "تطوير الشركة"
+      }
+    },
+    "gapwatch": {
+      "detail": "",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل ٣ ساعات · وليلًا ١ و٥",
+        "linked": false,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "راصد النواقص"
+      }
+    },
+    "rival": {
+      "detail": "",
+      "schedule": {
+        "next_wake": "2026-12-22T03:00:00Z",
+        "cadence": "كل يوم ١١ الصبح · وليلًا ١ و٥",
+        "linked": true,
+        "grace_min": 20,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:23:52Z",
+        "agent": "فاحص المنافسين"
+      }
+    }
+  },
+  "events": [
+    {
+      "role": "builder",
+      "kind": "start",
+      "task": "بناء مكتب الشركة الافتراضي",
+      "detail": "المرحلة ١: جدول حالات حقيقي لكل وكيل",
+      "progress": 0,
+      "eta_minutes": 40,
+      "at": "2026-12-21T03:15:16Z"
+    },
+    {
+      "role": "builder",
+      "kind": "progress",
+      "task": "بناء مكتب الشركة الافتراضي",
+      "detail": "الجدول والأمر اللي أي وكيل يكتب بيه حالته",
+      "progress": 35,
+      "eta_minutes": 35,
+      "at": "2026-12-21T03:25:16Z"
+    },
+    {
+      "role": "builder",
+      "kind": "progress",
+      "task": "بناء مكتب الشركة الافتراضي",
+      "detail": "أوضة أيزومترك + شخصيات + فقاعات",
+      "progress": 65,
+      "eta_minutes": 25,
+      "at": "2026-12-21T03:43:16Z"
+    },
+    {
+      "role": "builder",
+      "kind": "progress",
+      "task": "بناء مكتب الشركة الافتراضي",
+      "detail": "بختبر الشكل على مقاس موبايل",
+      "progress": 90,
+      "eta_minutes": 8,
+      "at": "2026-12-21T03:47:07Z"
+    },
+    {
+      "role": "builder",
+      "kind": "wait",
+      "task": "المرحلة ١+٢ خلصوا واتصلحوا — فاضل حركة الشخصيات وغرفة الاجتماعات",
+      "detail": "النسخة الحالية على abdallah5555.github.io/office",
+      "progress": 70,
+      "eta_minutes": 8,
+      "at": "2026-12-21T03:55:07Z"
+    },
+    {
+      "role": "researcher",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:01:07Z"
+    },
+    {
+      "role": "builder",
+      "kind": "start",
+      "task": "الاختبار الشامل — تغطية الأدوار السبعة",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 45,
+      "at": "2026-12-21T04:01:13Z"
+    },
+    {
+      "role": "content",
+      "kind": "start",
+      "task": "باقي بوستات الأسبوع الأول",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 30,
+      "at": "2026-12-21T04:01:15Z"
+    },
+    {
+      "role": "monitor",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:01:16Z"
+    },
+    {
+      "role": "researcher",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:01:18Z"
+    },
+    {
+      "role": "meeting",
+      "kind": "meeting",
+      "task": "خطة الأسبوع الجاي",
+      "detail": "اجتماع مع: builder, content, monitor, researcher",
+      "at": "2026-12-21T04:02:51Z"
+    },
+    {
+      "role": "content",
+      "kind": "idle",
+      "task": "باقي بوستات الأسبوع الأول",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:04:13Z"
+    },
+    {
+      "role": "builder",
+      "kind": "progress",
+      "task": "الاختبار الشامل — تغطية الأدوار السبعة",
+      "detail": null,
+      "progress": 55,
+      "eta_minutes": 30,
+      "at": "2026-12-21T04:04:15Z"
+    },
+    {
+      "role": "meeting",
+      "kind": "meeting",
+      "task": "مراجعة إطلاق الأسبوع",
+      "detail": "اجتماع مع: builder, content, monitor",
+      "at": "2026-12-21T04:06:57Z"
+    },
+    {
+      "role": "meeting",
+      "kind": "meeting",
+      "task": "اختبار الرجوع للمكاتب",
+      "detail": "اجتماع مع: builder, content, monitor",
+      "at": "2026-12-21T04:12:04Z"
+    },
+    {
+      "role": "teacher",
+      "kind": "start",
+      "task": "دفتر الأخطاء وقواعد الفريق",
+      "detail": "lessons.md في ريبو office",
+      "progress": 0,
+      "eta_minutes": 30,
+      "at": "2026-12-21T04:42:05Z"
+    },
+    {
+      "role": "coordinator",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:46:00Z"
+    },
+    {
+      "role": "builder",
+      "kind": "start",
+      "task": "التعديلات الجديدة وصفحتي السرعة",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 45,
+      "at": "2026-12-21T04:47:29Z"
+    },
+    {
+      "role": "content",
+      "kind": "start",
+      "task": "خطة الشهر الأول وتسليم الطابور",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 30,
+      "at": "2026-12-21T04:47:31Z"
+    },
+    {
+      "role": "teacher",
+      "kind": "start",
+      "task": "دفتر القواعد — النسخة النهائية",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 20,
+      "at": "2026-12-21T04:47:33Z"
+    },
+    {
+      "role": "coordinator",
+      "kind": "start",
+      "task": "فحص التعارضات",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": 5,
+      "at": "2026-12-21T04:47:35Z"
+    },
+    {
+      "role": "researcher",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:47:37Z"
+    },
+    {
+      "role": "meeting",
+      "kind": "meeting",
+      "task": "توزيع مهام النهاردة",
+      "detail": "اجتماع مع: builder, content, researcher, teacher, coordinator",
+      "at": "2026-12-21T04:47:38Z"
+    },
+    {
+      "role": "content",
+      "kind": "done",
+      "task": "خطة الشهر الأول وتسليم الطابور",
+      "detail": "خطة الشهر الأول اتسلّمت — ٦٥ بوست + ٦٥ صورة + ملف الناشر",
+      "progress": 100,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:52:32Z"
+    },
+    {
+      "role": "content",
+      "kind": "idle",
+      "task": "خطة الشهر الأول وتسليم الطابور",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:52:33Z"
+    },
+    {
+      "role": "builder",
+      "kind": "progress",
+      "task": "التعديلات الجديدة وصفحتي السرعة",
+      "detail": null,
+      "progress": 25,
+      "eta_minutes": 35,
+      "at": "2026-12-21T04:52:35Z"
+    },
+    {
+      "role": "teacher",
+      "kind": "done",
+      "task": "دفتر القواعد — النسخة النهائية",
+      "detail": "الدفتر اترفع",
+      "progress": 100,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:52:36Z"
+    },
+    {
+      "role": "teacher",
+      "kind": "idle",
+      "task": "دفتر القواعد — النسخة النهائية",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T04:52:37Z"
+    },
+    {
+      "role": "coordinator",
+      "kind": "progress",
+      "task": "فحص التعارضات",
+      "detail": null,
+      "progress": 100,
+      "eta_minutes": 1,
+      "at": "2026-12-21T04:52:39Z"
+    },
+    {
+      "role": "archivist",
+      "kind": "idle",
+      "task": "",
+      "detail": null,
+      "progress": 0,
+      "eta_minutes": null,
+      "at": "2026-12-21T05:03:14Z"
+    }
+  ],
+  "meeting": null,
+  "departments": [
+    {
+      "id": "main",
+      "name": "القسم الرئيسي",
+      "head": "coordinator",
+      "status": "working",
+      "now": "شغال على إدارة الشركة ومتابعة الأقسام.",
+      "members": [
+        "coordinator",
+        "teacher",
+        "researcher",
+        "monitor",
+        "archivist",
+        "analyst"
+      ],
+      "updated_at": "2026-12-21T06:05:03Z",
+      "floors": [
+        2
+      ],
+      "head_label": "كل الرؤساء"
+    },
+    {
+      "id": "zewoo",
+      "name": "قسم التطوير",
+      "head": "builder",
+      "status": "working",
+      "now": "شغال على تسريع أول فتح للتطبيق، وعلى إن النشر مايوقفش التطبيق عند الناس.",
+      "waiting": [
+        "محل حقيقي واحد شغال في المنطقة قبل الإطلاق",
+        "إخفاء المحلات التجريبية قبل أول عميل حقيقي"
+      ],
+      "members": [
+        "builder",
+        "content",
+        "auditor",
+        "checker",
+        "rival"
+      ],
+      "updated_at": "2026-12-21T06:05:03Z",
+      "floors": [
+        1
+      ]
+    },
+    {
+      "id": "company-dev",
+      "name": "تطوير الشركة",
+      "status": "working",
+      "now": "بيحسّن القواعد والتقارير وسرعة الشغل.",
+      "members": [
+        "dev",
+        "gapwatch"
+      ],
+      "updated_at": "2026-12-21T06:05:03Z",
+      "floors": [
+        0
+      ],
+      "head": "dev"
+    }
+  ],
+  "resources": [
+    {
+      "name": "GitHub Actions",
+      "used": "٤٣ دقيقة",
+      "limit": "",
+      "percent": null,
+      "note": "مجاني (ريبو عام) · ٣٢ تشغيل"
+    },
+    {
+      "name": "Cloudflare Pages — zewoo",
+      "used": "٣٣",
+      "limit": "٥٠٠",
+      "percent": 7,
+      "note": ""
+    },
+    {
+      "name": "Cloudflare Pages — delivery",
+      "used": "٣٣",
+      "limit": "٥٠٠",
+      "percent": 7,
+      "note": ""
+    },
+    {
+      "name": "Cloudflare Pages — delivery-updates",
+      "used": "٣٢",
+      "limit": "٥٠٠",
+      "percent": 6,
+      "note": ""
+    },
+    {
+      "name": "Supabase",
+      "used": "مش مقاس",
+      "limit": "",
+      "percent": null,
+      "note": "داتابيز · خروج · تخزين · دوال — محتاج قياس"
+    },
+    {
+      "name": "Expo EAS",
+      "used": "١٥",
+      "limit": "١٥",
+      "percent": 100,
+      "note": "بناء Expo لحد ١ يناير"
+    }
+  ],
+  "resources_at": "٢١ ديسمبر ٧:٥٠",
+  "deliverables": [
+    {
+      "dept": "company-dev",
+      "title": "مبنى الشركة بالأدوار + بلوك «قرارات مفتوحة» على الصفحة",
+      "at": "2026-12-21T07:20:00+02:00",
+      "link": "https://abdallah5555.github.io/office/",
+      "byName": "مكتب الشركة"
+    },
+    {
+      "dept": "company-dev",
+      "title": "دفتر القرارات المفتوحة — decisions.md",
+      "at": "2026-12-21T08:02:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/decisions.md",
+      "access": "open",
+      "byName": "مكتب الشركة"
+    },
+    {
+      "dept": "zewoo",
+      "title": "check_delivery.py — فحص التسليم قبل أي شغل",
+      "at": "2026-12-21T08:02:00+02:00",
+      "link": "https://raw.githubusercontent.com/abdallah5555/office/main/tools/check_delivery.py",
+      "byName": "مكتب الشركة"
+    },
+    {
+      "dept": "main",
+      "title": "قايمة الموظفين الـ١٣ وتقسيمهم على ٣ أقسام",
+      "at": "2026-12-21T07:05:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/team.md",
+      "access": "open",
+      "byName": "مكتب الشركة"
+    },
+    {
+      "dept": "main",
+      "title": "جدول الخدمات المجانية للشركة (استضافة، قاعدة بيانات، صور)",
+      "at": "2026-12-21T06:50:00+02:00",
+      "link": "https://github.com/abdallah5555/office/blob/main/free-services.md",
+      "access": "open",
+      "byName": "مكتب الشركة"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "خصم الكابتن اتسجل في مايغريشن",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0397_captain_cut_trigger.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "نسبة القائد بقت اقتراح والأوبس بس بيكتب النافذة",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0398_captain_rate_is_ops_only.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "صفحة الفريق + قاعدة الحالة بدليل",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/blob/main/supabase/migrations/0399_team_work_items.sql",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "صفحة الفريق شغالة على الموقع الحي",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://zewoo.pages.dev/admin/team",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "حارس النشر + سطور أرباح المندوب",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/b7dde6c",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "تصحيح حالات الشغل بدليل ظاهر على الكارت",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/822f821",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "الشهادة مربوطة في البناء",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/app.config.js",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "النشر بقى fail-closed",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/ota-publish.yml",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "publish-public اتنقل للريبو العام",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/blob/main/.github/workflows/publish-public.yml",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "طلب بناء APK 0.4.38",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/commit/553c38e",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "سبب وقف النشر منع فواتير في جيت هوب مش كود",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/actions/runs/50754734640",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "استهلاك جيت هوب ديسمبر ومفيش وسيلة دفع (**الأرقام في office-private**)",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/settings/billing/usage",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "بوابة الفحوص من ٥ فشل من ١١ لآخر ١٢ نجاح",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/zewoo-build/actions/workflows/regression.yml",
+      "access": "open"
+    },
+    {
+      "dept": "main",
+      "by": "archivist",
+      "title": "بوت أرشيف الشركة شغال",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://t.me/archive_company_bot",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "تصحيح رقم الدعم على صفحة الخصوصية",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://zewoo.pages.dev/privacy",
+      "access": "open"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "الاختبارات على main واقفة بسبب الفواتير",
+      "at": "2026-12-21T11:14:00+02:00",
+      "link": "https://github.com/abdallah5555/delivery/actions/runs/50740704279",
+      "access": "login"
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "رصد النواقص — خط الأساس ومقياس الاكتشاف",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/ip00kj3xoqsj",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "تعارضات قرارات زيو دليفري — ١ مفتوح · ١١ مقفول",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/aptbp4jj649e",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "تقرير المراقب — حدود الخدمات المجانية وصحة النظام",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/g1ajvpn8ro53",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "فحص علامة «زيو» التجارية في مصر",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/ksm514x3xzc8-zewoo",
+      "access": "login"
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "سجل تنفيذ اقتراحات تطوير الشركة — ٢٠٪ منفذ · ٦٠٪ جزئي · ٢٠٪ لسه",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/0z78dj9dnd5r",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "المنافسين الثمانية وأرقامهم — ٨ منافسين و١٢ توصية",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/sz6070zfmk7f",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "قياس زمن أول تحميل التطبيق — ٣.٩ ثانية أول زيارة · ٢.٨ كاش دافي",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/w2t6qmermw8l-3-9",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "archivist",
+      "title": "أرشيف الشركة — ١٧٩ ملف في مكان واحد",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "teacher",
+      "title": "دفتر قواعد الشركة — ٢٥ قاعدة",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/3vgdi7vj45wx",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "خطة الشهر الأول — ٦٥ بوست على ٣٠ يوم",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/6581i3yybbzj",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "تقرير الباحث الأسبوعي — ٧ لاعيبة في المنطقة و٣ توصيات",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/n24y9u4oxv75",
+      "access": "login"
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "تقرير البنزين واقتصاديات المندوب",
+      "at": "2026-12-21T11:17:00+02:00",
+      "link": "https://files.instinct.com/xu1x6h86ebr5",
+      "access": "login"
+    },
+    {
+      "dept": "zewoo",
+      "by": "builder",
+      "title": "مسار الشهادة في app.config.js + حارس الـruntime في ota-publish + نشر 0.4.38 على الرابط الثابت + الجولة البصرية على ٣٩٠",
+      "at": "2026-12-21T11:01:21Z",
+      "link": "https://files.instinct.com/9ik7himpa3vl",
+      "access": "login"
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "خط إنتاج بوست الأسبوع: render.py + check_post.py",
+      "at": "2026-12-21T18:41:01+02:00",
+      "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 14
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "تشغيل check_delivery.py على كل مخرجات النهاردة",
+      "at": "2026-12-21T18:40:00+02:00",
+      "link": "https://files.instinct.com/lwzh96hyengu",
+      "access": "login",
+      "issue": 13
+    },
+    {
+      "dept": "main",
+      "by": "teacher",
+      "title": "القواعد اللي بتتكسر مرتين يبقى ليها فحص ميكانيكي",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/ddq96ph27b6c",
+      "access": "login",
+      "issue": 12
+    },
+    {
+      "dept": "main",
+      "by": "weeklypost",
+      "title": "بوست الأسبوع لزيو",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view",
+      "access": "open",
+      "issue": 11
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "شيك ليست صفحة واحدة لمراجعة البوستات المعتمدة",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/8q0ztztuo7sb",
+      "access": "login",
+      "issue": 9
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "قياس حدود الخدمات المجانية كل يوم وتنبيه قبل السقف",
+      "at": "2026-12-21T18:40:00+02:00",
+      "link": "https://files.instinct.com/3e5b4lla8gc5",
+      "access": "login",
+      "issue": 7
+    },
+    {
+      "dept": "main",
+      "by": "gapwatch",
+      "title": "المحتوى من غير جدولة — تسجيل وتبليغ",
+      "at": "2026-12-21T18:39:00+02:00",
+      "link": "https://files.instinct.com/b3cf4nt0j989",
+      "access": "login",
+      "issue": 5
+    },
+    {
+      "dept": "main",
+      "by": "dev",
+      "title": "رسالة واحدة كاملة لكل وكيل بدل تعليمات مقطّعة",
+      "at": "2026-12-21T18:38:00+02:00",
+      "link": "https://files.instinct.com/1kgf9mxs65ga",
+      "access": "login",
+      "issue": 2
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "منافس واحد بالتفصيل كل يوم",
+      "at": "2026-12-21T15:51:00+02:00",
+      "link": "https://files.instinct.com/p2pwprhxuhkx",
+      "access": "login",
+      "issue": 1
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "خد وهات (شبرا الخيمة)",
+      "at": "2026-12-21T18:12:00+02:00",
+      "link": "https://files.instinct.com/6xfeu4g7p4z8",
+      "access": "login",
+      "issue": 23
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على الرئيسية والعروض وصفحة المحل",
+      "at": "2026-12-21T20:11:00+02:00",
+      "link": "https://files.instinct.com/du4u4nq3top1",
+      "access": "login",
+      "issue": 22
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "سبب رقم الـ٥٤٪",
+      "at": "2026-12-21T20:09:00+02:00",
+      "link": "https://files.instinct.com/jxvampa5bqzj",
+      "access": "login",
+      "issue": 21
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "أول قياس تنفيذ للأربعة المعتمدين",
+      "at": "2026-12-21T20:06:00+02:00",
+      "link": "https://files.instinct.com/d38paklr4ct6",
+      "access": "login",
+      "issue": 20
+    },
+    {
+      "dept": "main",
+      "by": "weeklypost",
+      "title": "قالب تاني للبوست (خلفية كحلية وصورة كاملة فوق) جنب القالب الكريمي",
+      "at": "2026-12-21T20:04:44+02:00",
+      "link": "https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 19
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "إعادة تشغيل ١٣ خطوة e2e للحجز والتحويل",
+      "at": "2026-12-21T18:46:00+02:00",
+      "link": "https://files.instinct.com/s5dj012qk0ne",
+      "access": "login",
+      "issue": 17
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "كل كلمة «مجاني» في أي مستند ليها مصدر من صفحة الخدمة",
+      "at": "2026-12-21T18:42:00+02:00",
+      "link": "https://files.instinct.com/0gk5njtm5d6s",
+      "access": "login",
+      "issue": 15
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "دورة نواقص جديدة بمقياس الفرق",
+      "at": "2026-12-21T20:29:00+02:00",
+      "link": "https://files.instinct.com/nmtklwhaoj93",
+      "access": "login",
+      "issue": 30
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "لقطة أسبوعية لسبعة منافسين محليين (تنزيل، تغطية، سعر مندوب، ميزات)",
+      "at": "2026-12-21T20:21:44+02:00",
+      "link": "https://files.instinct.com/nenl8whsqxsg",
+      "access": "login",
+      "issue": 28
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "كل محتوى بيتنشر للناس يعدي على check_claims.py",
+      "at": "2026-12-21T20:21:00+02:00",
+      "link": "https://files.instinct.com/g07qwacujrjf",
+      "access": "login",
+      "issue": 27
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "كل رقم في decisions.md جنبه مصدره",
+      "at": "2026-12-21T20:20:00+02:00",
+      "link": "https://files.instinct.com/8ghej5tdsd4e",
+      "access": "login",
+      "issue": 26
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "حساب تكلفة الكيلو للمندوب بعد غلو البنزين",
+      "at": "2026-12-21T20:19:50+02:00",
+      "link": "https://files.instinct.com/1pjie9b5gknd",
+      "access": "login",
+      "issue": 25
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "خط أساس لحمولة الشاشات (٦ شاشات)",
+      "at": "2026-12-21T20:22:00+02:00",
+      "link": "https://files.instinct.com/cgl15qe93tzn",
+      "access": "login",
+      "issue": 24
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "خط إنتاج بوست الأسبوع: render.py + check_post.py",
+      "at": "2026-12-21T18:41:01+02:00",
+      "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view",
+      "access": "open",
+      "issue": 14
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "title": "مراجعة الستة",
+      "at": "2026-12-21T22:28:00+02:00",
+      "link": "https://files.instinct.com/062mpxoy9k4d",
+      "access": "login",
+      "issue": 44
+    },
+    {
+      "dept": "zewoo",
+      "by": "checker",
+      "title": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة",
+      "at": "2026-12-21T22:21:00+02:00",
+      "link": "https://files.instinct.com/o52vitm1cvej",
+      "access": "login",
+      "issue": 42
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "title": "مراجعة الـ١٦ بند المفتوحين في دفتر القرارات",
+      "at": "2026-12-21T22:20:00+02:00",
+      "link": "https://files.instinct.com/khn9n3t80udh",
+      "access": "login",
+      "issue": 40
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "الحواجز اللي لو اتعملت العيوب الثمانية مستحيل تحصل",
+      "at": "2026-12-21T22:20:00+02:00",
+      "link": "https://files.instinct.com/edvwz65f2gy2",
+      "access": "login",
+      "issue": 39
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "title": "بحث تنظيمي",
+      "at": "2026-12-21T22:19:39+02:00",
+      "link": "https://files.instinct.com/v8xzn0zlp09b",
+      "access": "login",
+      "issue": 38
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "title": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)",
+      "at": "2026-12-21T22:19:34+02:00",
+      "link": "https://files.instinct.com/c25v3y6hdopn",
+      "access": "login",
+      "issue": 37
+    },
+    {
+      "dept": "company-dev",
+      "by": "dev",
+      "title": "جرد ١٠ عيوب حقيقية من النهاردة مصنّفة بنوعها",
+      "at": "2026-12-21T22:19:00+02:00",
+      "link": "https://files.instinct.com/lwt1ngdv5im9",
+      "access": "login",
+      "issue": 36
+    },
+    {
+      "dept": "zewoo",
+      "by": "rival",
+      "title": "تقرير سلكاوي (بنها)",
+      "at": "2026-12-21T22:34:45.066325+02:00",
+      "link": "https://files.instinct.com/drcczs2hfasn",
+      "access": "login",
+      "issue": 35
+    },
+    {
+      "dept": "main",
+      "by": "weeklypost",
+      "title": "لوجو شفاف من ملف عبدالله الأصلي من غير إعادة رسم (اتشال الكريمي بس)",
+      "at": "2026-12-21T22:15:43+02:00",
+      "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 33
+    },
+    {
+      "dept": "main",
+      "by": "monitor",
+      "title": "عتبات 70% لكل خدمة بالأرقام",
+      "at": "2026-12-21T22:21:18+02:00",
+      "link": "https://files.instinct.com/r1ofwg5bmluz",
+      "access": "login",
+      "issue": 41
+    },
+    {
+      "dept": "main",
+      "by": "weeklypost",
+      "title": "فحص قابلية القراءة بحجم فيد فيسبوك على الموبايل (٤٠٠ و٣٢٠ بكسل)",
+      "at": "2026-12-22T00:13:13+02:00",
+      "link": "https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 50,
+      "byName": "بوست الأسبوع"
+    },
+    {
+      "dept": "company-dev",
+      "by": "gapwatch",
+      "byName": "",
+      "title": "الشركة بتنام ٩ ساعات و٤٠ دقيقة",
+      "at": "2026-12-22T00:25:00+02:00",
+      "link": "https://files.instinct.com/70se0josz105",
+      "access": "login",
+      "issue": 51
+    },
+    {
+      "dept": "zewoo",
+      "by": "auditor",
+      "byName": "",
+      "title": "فحص تقسيم دفتر القرارات بعد النشر",
+      "at": "2026-12-22T01:15:00+02:00",
+      "link": "https://files.instinct.com/v5hcem6bewzu",
+      "access": "login",
+      "issue": 52
+    },
+    {
+      "dept": "main",
+      "by": "researcher",
+      "byName": "",
+      "title": "تدقيق ليلي: ١٤ مصدر من تقارير الأسبوع اتفحصوا",
+      "at": "2026-12-22T01:13:04+02:00",
+      "link": "https://files.instinct.com/8qsfj2ge9v9e",
+      "access": "login",
+      "issue": 53
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "byName": "غير معروف",
+      "title": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل). ا",
+      "at": "2026-12-22T01:20:00+02:00",
+      "link": "https://zewoo.pages.dev/photo-credits",
+      "access": "open",
+      "issue": 61
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "byName": "غير معروف",
+      "title": "سجل الرصد: ١٥ حادثة في يومين",
+      "at": "2026-12-22T01:16:00+02:00",
+      "link": "https://files.instinct.com/un201wl1isb6",
+      "access": "login",
+      "issue": 60
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "byName": "غير معروف",
+      "title": "تدقيق الزوايا الخمسة على bundle الويب الحالي",
+      "at": "2026-12-22T01:15:02+02:00",
+      "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 56
+    },
+    {
+      "dept": "zewoo",
+      "by": "content",
+      "byName": "",
+      "title": "تدقيق ليلي لكل المحتوى (123 مخرج) على قواعد الشيك ليست. صفر «أوردر»",
+      "at": "2026-12-22T01:14:01+02:00",
+      "link": "https://files.instinct.com/i9den4vy305m",
+      "access": "login",
+      "issue": 54
+    }
+  ]
+}
