@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "updated_at": "2026-12-22T02:49:35Z",
+  "updated_at": "2026-12-22T03:09:00Z",
   "roles": {
     "builder": {
       "detail": "",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
-        "next_wake": "2026-12-22T02:57:48Z",
+        "next_wake": "2026-12-22T03:05:59Z",
         "cadence": "كل ٥–١٥ دقيقة",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "دليفري build"
       },
       "does": "بيكتب ويبني كود التطبيق ويصلّح الأعطال وينشر التعديلات.",
@@ -60,12 +60,12 @@
       "detail": "",
       "growth": "بيقلل الإنذارات الكدابة",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل يوم ٨ الصبح · وليلًا ١ و٥",
         "linked": true,
-        "grace_min": 20,
+        "grace_min": 90,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "المراقب"
       },
       "does": "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع.",
@@ -87,12 +87,12 @@
       "detail": "",
       "growth": "بيوسّع مصادره",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل اتنين ١٠ الصبح · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "الباحث: جديد يستاهل"
       },
       "does": "بيدور على معلومات السوق والأسعار ويجيب مصدرها.",
@@ -114,12 +114,12 @@
       "detail": "",
       "growth": "بيحوّل الغلطات لقواعد أسرع",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل يوم ١٠ بالليل · وليلًا ١ و٥",
         "linked": true,
-        "grace_min": 20,
+        "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "المعلّم: قواعد الفريق"
       },
       "does": "بيحوّل كل غلطة حصلت لقاعدة مكتوبة.",
@@ -141,12 +141,12 @@
       "detail": "",
       "growth": "بيقلل الوقت الضايع بين المشاريع",
       "schedule": {
-        "next_wake": "2026-12-22T02:59:15Z",
+        "next_wake": "2026-12-22T03:14:57Z",
         "cadence": "كل ١٥ دقيقة · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "المنسّق"
       },
       "does": "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم.",
@@ -173,7 +173,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "أمين الأرشيف"
       },
       "does": "بيرتّب الملفات والقرارات في مكان واحد.",
@@ -214,12 +214,12 @@
     "auditor": {
       "detail": "",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل ساعة · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "مدقّق القرارات"
       },
       "does": "بيراجع القرارات القديمة ويتأكد إنها لسه صح.",
@@ -240,12 +240,12 @@
     "checker": {
       "detail": "",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل ساعتين · وليلًا ١ و٥",
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "الفحص الشامل"
       },
       "does": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
@@ -266,12 +266,12 @@
     "dev": {
       "detail": "",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل يوم ٧ الصبح · وليلًا ١ و٥",
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "تطوير الشركة"
       },
       "does": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
@@ -292,12 +292,12 @@
     "gapwatch": {
       "detail": "",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل ٣ ساعات · وليلًا ١ و٥",
         "linked": false,
-        "grace_min": 20,
+        "grace_min": 30,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "راصد النواقص"
       },
       "does": "بيدوّر على الناقص قبل ما نحتاجه.",
@@ -318,12 +318,12 @@
     "rival": {
       "detail": "",
       "schedule": {
-        "next_wake": "2026-12-22T03:00:00Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل يوم ١١ الصبح · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T02:49:35Z",
+        "recorded_at": "2026-12-22T03:05:51Z",
         "agent": "فاحص المنافسين"
       },
       "does": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
@@ -976,7 +976,7 @@
     {
       "dept": "main",
       "by": "monitor",
-      "title": "استهلاك جيت هوب ديسمبر ومفيش وسيلة دفع (**الأرقام في office-private**)",
+      "title": "استهلاك جيت هوب ديسمبر ومفيش وسيلة دفع (الأرقام في…",
       "at": "2026-12-21T11:14:00+02:00",
       "link": "https://github.com/settings/billing/usage",
       "access": "login"
@@ -1024,7 +1024,7 @@
     {
       "dept": "zewoo",
       "by": "auditor",
-      "title": "تعارضات قرارات زيو دليفري — ١ مفتوح · ١١ مقفول",
+      "title": "تعارضات قرارات قسم التطوير — ١ مفتوح · ١١ مقفول",
       "at": "2026-12-21T11:17:00+02:00",
       "link": "https://files.instinct.com/aptbp4jj649e",
       "access": "login"
@@ -1112,7 +1112,7 @@
     {
       "dept": "zewoo",
       "by": "builder",
-      "title": "مسار الشهادة في app.config.js + حارس الـruntime في ota-publish + نشر 0.4.38 على الرابط الثابت + الجولة البصرية على ٣٩٠",
+      "title": "مسار الشهادة في app.config.js + حارس الـruntime في ota-publish + نشر…",
       "at": "2026-12-21T11:01:21Z",
       "link": "https://files.instinct.com/9ik7himpa3vl",
       "access": "login"
@@ -1210,7 +1210,7 @@
     {
       "dept": "zewoo",
       "by": "checker",
-      "title": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على الرئيسية والعروض وصفحة المحل",
+      "title": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على…",
       "at": "2026-12-21T20:11:00+02:00",
       "link": "https://files.instinct.com/du4u4nq3top1",
       "access": "login",
@@ -1458,7 +1458,7 @@
       "dept": "main",
       "by": "",
       "byName": "غير معروف",
-      "title": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل). ا",
+      "title": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل)…",
       "at": "2026-12-22T01:20:00+02:00",
       "link": "https://zewoo.pages.dev/photo-credits",
       "access": "open",
@@ -1493,6 +1493,36 @@
       "link": "https://files.instinct.com/i9den4vy305m",
       "access": "login",
       "issue": 54
+    },
+    {
+      "dept": "main",
+      "by": "teacher",
+      "byName": "",
+      "title": "جرد تغطية الحواجز للـ٣٣ قاعدة",
+      "at": "2026-12-22T05:05:47.380009+02:00",
+      "link": "https://files.instinct.com/9zvxevxrsmzt",
+      "access": "login",
+      "issue": 67
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "byName": "غير معروف",
+      "title": "تلات مصادر جديدة اتجربت (Similarweb وAppfigures وTracxn). النتيجة…",
+      "at": "2026-12-22T05:03:47+02:00",
+      "link": "https://files.instinct.com/4rclfzyu30de",
+      "access": "login",
+      "issue": 66
+    },
+    {
+      "dept": "main",
+      "by": "",
+      "byName": "غير معروف",
+      "title": "مسودة بوست الخميس ٣١ ديسمبر بزاوية «روح اطلبلي من محل» على القالب…",
+      "at": "2026-12-22T05:03:32+02:00",
+      "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+      "access": "open",
+      "issue": 65
     }
   ],
   "role_names": {
