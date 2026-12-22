@@ -16,12 +16,19 @@ const json = (o, s) => new Response(JSON.stringify(o), {
   status: s || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
+  const headers = { "user-agent": "selim-group-office" };
   try {
-    const r = await fetch(OFFICE + "/api/inbox" + (url.search || ""), {
-      headers: { "user-agent": "selim-group-office" }, cf: { cacheTtl: 15, cacheEverything: true }
-    });
+    const cookie = await officeCookie(env).catch(() => "");
+    if (cookie) headers.cookie = cookie;
+    if (env.INBOX_KEY) headers["x-inbox-key"] = env.INBOX_KEY;
+    let r = await fetch(OFFICE + "/api/inbox" + (url.search || ""), { headers, cf: { cacheTtl: 10, cacheEverything: true } });
+    if (r.status === 401 && cookie) {                 // الكوكي مات → ادخل تاني
+      cached = { cookie: "", at: 0 };
+      const c2 = await officeCookie(env).catch(() => "");
+      if (c2) { headers.cookie = c2; r = await fetch(OFFICE + "/api/inbox" + (url.search || ""), { headers, cf: { cacheTtl: 10, cacheEverything: true } }); }
+    }
     const t = await r.text();
     return new Response(t, { status: r.status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
   } catch (e) { return json({ ok: false, error: "inbox_unavailable" }, 503); }

@@ -31,7 +31,7 @@ const report = [];
 for (const w of W) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 360 ? 660 : 844, deviceScaleFactor: 2, mobile: true }, s);
   await send('Page.navigate', { url: URL0 }, s); await sleep(3000);
-  for (const tab of ['home', 'team', 'outputs', 'meetings']) {
+  for (const tab of ['home', 'team', 'tasks', 'outputs', 'reports', 'meetings']) {
     await ev(`document.querySelector('.tab[data-tab="${tab}"]').click()`);
     await sleep(700);
     const info = await ev(`({h:document.documentElement.scrollHeight, w:document.documentElement.scrollWidth, vw:document.documentElement.clientWidth, chars:document.body.innerText.length})`);
@@ -43,6 +43,20 @@ for (const w of W) {
     report.push({ tab, w, ...info, shot: p });
   }
 }
+// الصندوق والمحادثة
+await ev(`document.getElementById('btn-inbox').click()`); await sleep(1500);
+{
+  const info = await ev(`({vw:document.documentElement.clientWidth, sw:document.documentElement.scrollWidth, chars:document.body.innerText.length})`);
+  const shot = await send('Page.captureScreenshot', { format: 'png' }, s);
+  writeFileSync(join(SHOTS, 'live-inbox-390.png'), Buffer.from(shot.data, 'base64'));
+  report.push({ tab: 'inbox', w: 390, ...info });
+  await ev(`(()=>{const n=document.querySelector('[data-thread]'); if(n) n.click(); return !!n})()`); await sleep(1800);
+  const ci = await ev(`({vw:document.documentElement.clientWidth, sw:document.documentElement.scrollWidth, chars:document.body.innerText.length})`);
+  const cs = await send('Page.captureScreenshot', { format: 'png' }, s);
+  writeFileSync(join(SHOTS, 'live-chat-390.png'), Buffer.from(cs.data, 'base64'));
+  report.push({ tab: 'chat', w: 390, ...ci });
+}
+await ev(`document.getElementById('backdrop').click()`); await sleep(300);
 // شيت موظف
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, s);
 await ev(`document.querySelector('.tab[data-tab="team"]').click()`); await sleep(500);

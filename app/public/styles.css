@@ -78,7 +78,7 @@ img{max-width:100%;display:block}
 .banner.off{background:#e9eef6;color:#2b4a6e;border-color:#cfdcec}
 
 /* ---------- المحتوى ---------- */
-.main{flex:1;padding:12px 12px calc(var(--tabs-h) + var(--safe-b) + 18px)}
+.main{flex:1;padding:12px 12px calc(var(--tabs-h) + var(--safe-b) + 34px)}
 .view{display:none}
 .view.is-active{display:block}
 

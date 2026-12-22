@@ -47,7 +47,7 @@
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const arNum = n => Number(n || 0).toLocaleString("ar-EG");
 
-  const INBOX = { threads: [], unread: 0, openThread: null, listTimer: null, threadTimer: null, lastMsgs: [] };
+  const INBOX = { threads: [], unread: 0, openThread: null, listTimer: null, threadTimer: null, lastMsgs: [], locked: false };
 
   const APP = {
     data: null, tab: "home", lastFetch: 0, fromCache: false, err: null,
@@ -514,6 +514,30 @@
     openSheet(h);
   }
 
+  /* عناوين المهام اللي جاية إنجليزي في بيانات المكتب — بنعرض العربي وسايبين الإنجليزي في البيانات */
+  const TASK_AR = {
+    "source-audit-week1": "تدقيق مصادر الأسبوع الأول",
+    "one-command-checks": "الفحوص بأمر واحد",
+    "register-restructure-verify": "التحقق من إعادة ترتيب السجل",
+    "dev-barriers-2026-12-21": "عوائق التطوير — ٢١ ديسمبر",
+    "dev-defect-ledger-2026-12-21": "سجل عيوب التطوير — ٢١ ديسمبر",
+    "night-loop-gap-20261222": "نواقص الحلقة الليلية — ٢٢ ديسمبر",
+    "dev-post-pipeline-v4": "خط إنتاج البوستات — النسخة الرابعة",
+    "facebook-compare-60-with-live-65-plan": "مقارنة باقة ٦٠ بوست بخطة الشهر الأول (٦٥)",
+    "content-one-page-post-checklist": "تشيك ليست صفحة واحدة لتنظيم ومراجعة البوستات",
+    "content-night-audit-rules": "قواعد التدقيق الليلي للمحتوى",
+    "video-preproduction-checklist-only": "تشيك ليست التحضير قبل التصوير",
+    "role-encouragement-copy-and-tests": "رسايل تحفيز لكل دور ومعايير اختبارها"
+  };
+  const arTaskTitle = t => {
+    const ar = TASK_AR[t.id];
+    if (ar) return ar;
+    const title = String(t.title || t.id || "");
+    const arabic = (title.match(/[\u0600-\u06FF]/g) || []).length;
+    if (arabic >= 3) return title;
+    return title; // مفيش ترجمة معروفة، بنسيب اللي في البيانات
+  };
+
   /* ---------------- المهام ---------------- */
   const TASK_STATE = {
     done:    { t: "خلص",   cls: "ok" },
@@ -583,7 +607,7 @@
     const st = TASK_STATE[t.state] || TASK_STATE.todo;
     return `<article class="card task-card${t.link ? " tap" : ""}" ${t.link ? `data-link="${esc(t.link)}"` : ""}>
       <div class="tk-top"><span class="tk-state ${st.cls}">${st.t}</span><span class="tk-agent">${esc(t.agent)}</span></div>
-      <div class="tk-title">${esc(t.title)}</div>
+      <div class="tk-title">${esc(arTaskTitle(t))}</div>
       <div class="tk-meta">${t.at ? `<span>آخر تحديث ${clock(t.at)} · ${ago(t.at)}</span>` : `<span>مفيش تحديث مسجّل</span>`}${t.link ? `<span>· افتح المخرج ↗</span>` : ""}</div>
     </article>`;
   }
@@ -623,13 +647,17 @@
       });
       h += `</div></section>`;
     }
-    h += `<section class="sec"><div class="sec-head"><h2>لسه مفتوح</h2><span class="count">${arNum(tasks.length + decs.length)}</span></div><div class="card">`;
-    tasks.slice(0, 6).forEach(t => {
-      h += `<div class="dec-item"><span class="dec-num">•</span><div><div class="dec-t">${esc(t.title)}</div><div class="dec-s">${esc(t.agent)} · ${TASK_STATE[t.state].t}</div></div></div>`;
+    const shownTasks = tasks.slice(0, 10), shownDecs = decs.slice(0, 6);
+    const restCount = (tasks.length - shownTasks.length) + (decs.length - shownDecs.length);
+    const shownRows = shownTasks.length + shownDecs.length + (restCount > 0 ? 1 : 0);
+    h += `<section class="sec"><div class="sec-head"><h2>لسه مفتوح</h2><span class="count">${arNum(shownRows)}</span></div><div class="card">`;
+    shownTasks.forEach(t => {
+      h += `<div class="dec-item"><span class="dec-num">•</span><div><div class="dec-t">${esc(arTaskTitle(t))}</div><div class="dec-s">${esc(t.agent)} · ${TASK_STATE[t.state].t}</div></div></div>`;
     });
-    decs.slice(0, 4).forEach(d => {
+    shownDecs.forEach(d => {
       h += `<div class="dec-item"><span class="dec-num">؟</span><div><div class="dec-t">${esc(d.title)}</div><div class="dec-s">مستني قرار</div></div></div>`;
     });
+    if (restCount > 0) h += `<div class="dec-item"><span class="dec-num">+</span><div><div class="dec-t">و${arNum(restCount)} كمان في تاب المهام</div></div></div>`;
     if (!tasks.length && !decs.length) h += `<p style="font-size:13px;color:var(--muted)">مفيش حاجة مفتوحة.</p>`;
     h += `</div></section>`;
     main.innerHTML = h;
@@ -640,6 +668,7 @@
   async function inboxLoad() {
     try {
       const r = await fetch("/api/inbox", { credentials: "same-origin", cache: "no-store" });
+      INBOX.locked = r.status === 401 || r.status === 403;
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       INBOX.threads = (j.threads || []).slice().sort((a, b) => Date.parse(b.last_at || 0) - Date.parse(a.last_at || 0));
@@ -671,7 +700,12 @@
   }
   function renderThreads() {
     const box = $("#threads-list"); if (!box) return;
-    if (!INBOX.threads.length) { box.innerHTML = `<div class="empty" style="padding:26px 10px"><div class="ic">💬</div><p>مفيش محادثات لسه. افتح كارت أي موظف واضغط «كلّمه».</p></div>`; return; }
+    if (!INBOX.threads.length) {
+      box.innerHTML = INBOX.locked
+        ? `<div class="empty" style="padding:26px 10px"><div class="ic">🔒</div><p>المحادثات مقفولة مؤقتًا</p><span style="font-size:11.5px">الإدارة بتظبط مفتاح الصندوق. جرّب بعد شوية.</span></div>`
+        : `<div class="empty" style="padding:26px 10px"><div class="ic">💬</div><p>مفيش محادثات لسه. افتح كارت أي موظف واضغط «كلّمه».</p></div>`;
+      return;
+    }
     box.innerHTML = INBOX.threads.map(t => {
       const un = Number(t.unread_owner) || 0;
       return `<article class="card tap thread-row" data-thread="${esc(t.thread)}">
