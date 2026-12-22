@@ -1,28 +1,5 @@
 {
  "v": 1,
- "updated_at": "2026-12-22T01:47:49.990Z",
- "items": [
-  {
-   "id": "dec-mxy1jmva-z79mp",
-   "type": "decision",
-   "from": "zewoo-office",
-   "by": "اختبار",
-   "title": "اختبار مسار الكتابة — يتشال",
-   "answer": "تجربة إن POST /api/queue بيكتب في الريبو",
-   "at": "2026-12-22T01:44:32.902Z",
-   "received_at": "2026-12-22T01:44:32.902Z",
-   "status": "new"
-  },
-  {
-   "id": "dec-mxy1nusy-lmyy6",
-   "type": "decision",
-   "from": "zewoo-office",
-   "by": "اختبار",
-   "title": "اختبار مسار الكتابة v3 — يتشال",
-   "answer": "تجربة بعد تثبيت توكن v3",
-   "at": "2026-12-22T01:47:49.810Z",
-   "received_at": "2026-12-22T01:47:49.810Z",
-   "status": "new"
-  }
- ]
+ "updated_at": "2026-12-22T01:47:00Z",
+ "items": []
 }
