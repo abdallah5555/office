@@ -13,6 +13,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "دليفري build"
+      },
+      "does": "بيكتب ويبني كود التطبيق ويصلّح الأعطال وينشر التعديلات.",
+      "permissions": {
+        "read": "كود التطبيق والداتابيز (قراية)",
+        "write": "ريبو التطبيق وفرعه",
+        "publish": "ممنوع من غير موافقة عبدالله",
+        "risk": "عالية"
+      },
+      "metric": {
+        "name": "نسبة الشاشات اللي بتفتح في أقل من ثانيتين",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "content": {
@@ -26,6 +39,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T01:22:01Z",
         "agent": "محتوى زيو: كاتب + مصمم"
+      },
+      "does": "بيكتب إعلانات المحلات والمناديب ويجهّز صورها وفيديوهاتها.",
+      "permissions": {
+        "read": "ملفات المحتوى والأرشيف",
+        "write": "ملفات المحتوى",
+        "publish": "بموافقة عبدالله بس",
+        "risk": "عالية"
+      },
+      "metric": {
+        "name": "عدد المنشورات اللي اتنشرت فعلًا",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "monitor": {
@@ -39,6 +65,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "المراقب"
+      },
+      "does": "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع.",
+      "permissions": {
+        "read": "كل الأنظمة (قراية بس)",
+        "write": "تقاريره",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد الأعطال اللي اتكشفت قبل العميل",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "researcher": {
@@ -52,6 +91,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "الباحث: جديد يستاهل"
+      },
+      "does": "بيدور على معلومات السوق والأسعار ويجيب مصدرها.",
+      "permissions": {
+        "read": "النت والملفات",
+        "write": "تقاريره",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "نسبة الأرقام اللي ليها مصدر",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "teacher": {
@@ -65,6 +117,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "المعلّم: قواعد الفريق"
+      },
+      "does": "بيحوّل كل غلطة حصلت لقاعدة مكتوبة.",
+      "permissions": {
+        "read": "كل التقارير والحوادث",
+        "write": "lessons.md",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "نسبة القواعد اللي ليها فحص ميكانيكي",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "coordinator": {
@@ -78,6 +143,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "المنسّق"
+      },
+      "does": "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم.",
+      "permissions": {
+        "read": "كل الطوابير والتقارير",
+        "write": "تقاريره وخطة الإطلاق",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "عدد المشاريع اللي وقفت أكتر من يوم",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "archivist": {
@@ -91,13 +169,39 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "أمين الأرشيف"
+      },
+      "does": "بيرتّب الملفات والقرارات في مكان واحد.",
+      "permissions": {
+        "read": "الأرشيف كله",
+        "write": "archive/ وفهرسه",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "نسبة الملفات المفهرسة والمتلقية آليًا",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "analyst": {
       "status": "idle",
       "growth": "بيظبط دقة الأرقام",
       "updated_at": "2026-12-21T05:27:20Z",
-      "dept": "main"
+      "dept": "main",
+      "does": "بيحلل أرقام الطلبات والتكاليف ويطلع منها قرار.",
+      "permissions": {
+        "read": "أرقام الطلبات والتكاليف",
+        "write": "تحليلاته",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد التحليلات اللي بقت قرار",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      }
     },
     "auditor": {
       "detail": "",
@@ -109,6 +213,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "مدقّق القرارات"
+      },
+      "does": "بيراجع القرارات القديمة ويتأكد إنها لسه صح.",
+      "permissions": {
+        "read": "decisions.md وconflicts.md",
+        "write": "conflicts.md",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "عدد القرارات اللي رجعت بعد التنفيذ",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "checker": {
@@ -121,6 +238,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "الفحص الشامل"
+      },
+      "does": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
+      "permissions": {
+        "read": "التطبيق والمخرجات",
+        "write": "تقارير الفحص",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد العيوب اللي اتلقطت بعد التسليم",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "dev": {
@@ -133,6 +263,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "تطوير الشركة"
+      },
+      "does": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
+      "permissions": {
+        "read": "كل حاجة",
+        "write": "company-dev/",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "نسبة المهام اللي رجعت للتعديل",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "gapwatch": {
@@ -145,6 +288,19 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "راصد النواقص"
+      },
+      "does": "بيدوّر على الناقص قبل ما نحتاجه.",
+      "permissions": {
+        "read": "كل حاجة",
+        "write": "company-dev/gaps-baseline.md",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "متوسط الفرق بين بداية العطل واكتشافه",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
       }
     },
     "rival": {
@@ -157,6 +313,123 @@
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:23:52Z",
         "agent": "فاحص المنافسين"
+      },
+      "does": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
+      "permissions": {
+        "read": "المنافسين (معلومات عامة)",
+        "write": "تقاريره",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد فروق السعر اللي اتكشفت",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      }
+    },
+    "review-zewoo": {
+      "detail": "",
+      "growth": "",
+      "does": "بيراجع مخرجات قسم التطوير بسياق نضيف قبل ما توصل لعبدالله.",
+      "permissions": {
+        "read": "المخرج والمواصفات بس",
+        "write": "تقرير المراجعة",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "coming",
+      "needs_agent": true,
+      "schedule": {
+        "agent": "مراجع التطوير",
+        "linked": false,
+        "cadence": "",
+        "next_wake": null,
+        "source": "لسه مفيش وكيل"
+      }
+    },
+    "review-main": {
+      "detail": "",
+      "growth": "",
+      "does": "بيراجع مخرجات القسم الرئيسي بسياق نضيف قبل ما توصل لعبدالله.",
+      "permissions": {
+        "read": "المخرج والمواصفات بس",
+        "write": "تقرير المراجعة",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "coming",
+      "needs_agent": true,
+      "schedule": {
+        "agent": "مراجع القسم الرئيسي",
+        "linked": false,
+        "cadence": "",
+        "next_wake": null,
+        "source": "لسه مفيش وكيل"
+      }
+    },
+    "review-company-dev": {
+      "detail": "",
+      "growth": "",
+      "does": "بيراجع مخرجات قسم تطوير الشركة بسياق نضيف قبل ما توصل لعبدالله.",
+      "permissions": {
+        "read": "المخرج والمواصفات بس",
+        "write": "تقرير المراجعة",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "coming",
+      "needs_agent": true,
+      "schedule": {
+        "agent": "مراجع تطوير الشركة",
+        "linked": false,
+        "cadence": "",
+        "next_wake": null,
+        "source": "لسه مفيش وكيل"
+      }
+    },
+    "ops": {
+      "detail": "",
+      "growth": "",
+      "does": "بيسجل كل خطوة في كل مهمة، وبيحفظ جدول صلاحيات كل موظف، وبيوقف أي طلب برّه النطاق.",
+      "permissions": {
+        "read": "كل السجلات والصلاحيات",
+        "write": "سجل الشغل وملف الصلاحيات",
+        "publish": "ممنوع",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "نسبة المهام اللي ليها سجل كامل",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "coming",
+      "needs_agent": true,
+      "schedule": {
+        "agent": "أوبس: السجل والصلاحيات",
+        "linked": false,
+        "cadence": "",
+        "next_wake": null,
+        "source": "لسه مفيش وكيل"
       }
     }
   },
@@ -438,7 +711,9 @@
         "researcher",
         "monitor",
         "archivist",
-        "analyst"
+        "analyst",
+        "review-main",
+        "ops"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
@@ -461,7 +736,8 @@
         "content",
         "auditor",
         "checker",
-        "rival"
+        "rival",
+        "review-zewoo"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
@@ -475,7 +751,8 @@
       "now": "بيحسّن القواعد والتقارير وسرعة الشغل.",
       "members": [
         "dev",
-        "gapwatch"
+        "gapwatch",
+        "review-company-dev"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [

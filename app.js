@@ -16,7 +16,11 @@
     { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "zewoo" },
     { id: "rival",      name: "فاحص المنافسين", title: "بيتابع المنافسين ويقارن", emoji: "🥊", shirt: "#9e5b2f", skin: "#d9a074", live: true, dept: "zewoo" },
     { id: "dev",        name: "تطوير الشركة", title: "بيطوّر الشغل والقواعد", emoji: "🧩", shirt: "#4f7a5a", skin: "#e8b48a", live: true, dept: "company-dev" },
-    { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" }
+    { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" },
+    { id: "review-main", name: "مراجع القسم الرئيسي", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#3f5f8a", skin: "#e8b48a", live: false, dept: "main" },
+    { id: "review-zewoo", name: "مراجع التطوير", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#8a3f4f", skin: "#d9a074", live: false, dept: "zewoo" },
+    { id: "review-company-dev", name: "مراجع تطوير الشركة", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#4f7a5a", skin: "#c98b5e", live: false, dept: "company-dev" },
+    { id: "ops", name: "أوبس", title: "السجل والصلاحيات", emoji: "🗃️", shirt: "#2f6f9e", skin: "#d9a074", live: false, dept: "main" }
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
   function layoutRoster() {
@@ -46,7 +50,11 @@
     "checker": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
     "rival": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
     "dev": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
-    "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه."
+    "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه.",
+    "review-main": "بيراجع مخرجات القسم الرئيسي بسياق نضيف قبل ما توصل لعبدالله.",
+    "review-zewoo": "بيراجع مخرجات قسم التطوير بسياق نضيف قبل ما توصل لعبدالله.",
+    "review-company-dev": "بيراجع مخرجات تطوير الشركة بسياق نضيف قبل ما توصل لعبدالله.",
+    "ops": "بيسجل كل خطوة، وبيمسك جدول صلاحيات كل موظف."
 };
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
