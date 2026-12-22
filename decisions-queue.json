@@ -1,30 +1,5 @@
 {
  "v": 1,
- "updated_at": "2026-12-22T02:49:34Z",
- "items": [
-  {
-   "id": "dec-mxy3tzld-eo4z6",
-   "type": "decision",
-   "from": "zewoo-office",
-   "by": "اختبار",
-   "title": "اختبار قفل مسار الكتابة — يتشال",
-   "answer": "تجربة QUEUE_KEY",
-   "at": "2026-12-22T02:48:35.185Z",
-   "received_at": "2026-12-22T02:48:35.185Z",
-   "status": "written",
-   "written_at": "2026-12-22T02:49:34Z"
-  },
-  {
-   "id": "dec-mxy3u0pd-xksw1",
-   "type": "decision",
-   "from": "zewoo-office",
-   "by": "عبدالله",
-   "title": "z",
-   "answer": "w",
-   "at": "2026-12-22T02:48:36.625Z",
-   "received_at": "2026-12-22T02:48:36.625Z",
-   "status": "written",
-   "written_at": "2026-12-22T02:49:34Z"
-  }
- ]
+ "updated_at": "2026-12-22T02:50:18.176Z",
+ "items": []
 }
