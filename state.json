@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-22T03:14:37Z",
+  "updated_at": "2026-12-22T03:25:03Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -1113,7 +1113,7 @@
       "dept": "zewoo",
       "by": "builder",
       "title": "مسار الشهادة في app.config.js + حارس الـruntime في ota-publish + نشر…",
-      "at": "2026-12-21T11:01:21Z",
+      "at": "2026-12-21T13:01:21+02:00",
       "link": "https://files.instinct.com/9ik7himpa3vl",
       "access": "login"
     },
@@ -1391,7 +1391,7 @@
       "dept": "zewoo",
       "by": "rival",
       "title": "تقرير سلكاوي (بنها)",
-      "at": "2026-12-21T22:34:45.066325+02:00",
+      "at": "2026-12-21T22:34:45+02:00",
       "link": "https://files.instinct.com/drcczs2hfasn",
       "access": "login",
       "issue": 35
@@ -1499,7 +1499,7 @@
       "by": "teacher",
       "byName": "",
       "title": "جرد تغطية الحواجز للـ٣٣ قاعدة",
-      "at": "2026-12-22T05:05:47.380009+02:00",
+      "at": "2026-12-22T05:05:47+02:00",
       "link": "https://files.instinct.com/9zvxevxrsmzt",
       "access": "login",
       "issue": 67
