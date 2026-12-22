@@ -931,8 +931,13 @@
     return (BACKLOG.queues && BACKLOG.queues[agent]) || [];
   }
 
+  /* حالات الشغل: مفتوحة → شغال → مراجعة → خلصت (المراجع بس بيقفل) */
+  const TASK_STATUS_AR = { open: "مفتوحة", working: "شغال", review: "في المراجعة", done: "خلصت" };
+  function taskStatusAr(t) { return TASK_STATUS_AR[(t && t.status) || "open"] || "مفتوحة"; }
+  function inReview(t) { return !!t && t.status === "review"; }
+
   function roleTask(roleId) {
-    const q = backlogQueue(roleId).filter(t => t && t.status !== "done");
+    const q = backlogQueue(roleId).filter(t => t && t.status !== "done" && t.status !== "review");
     if (!q.length) return { now: null, next: null };
     return { now: q[0], next: q[1] || null };
   }
@@ -1328,10 +1333,15 @@
         <div class="stat"><b>${doneToday}</b><span>خلصت النهاردة</span></div>
         <div class="stat"><b>${st.updated_at ? esc(relAr(st.updated_at)) : "—"}</b><span>آخر تحديث</span></div>
       </div>
+      ${(role.live ? backlogQueue(id).filter(inReview) : []).length ? `<p class="sh-sub">في المراجعة</p>
+      <ul class="timeline">
+        ${backlogQueue(id).filter(inReview).slice(0, 3).map(t => `<li><div class="tl-title">${esc(t.title)} <span style="color:#b23a2e;font-weight:700">· ${esc(taskStatusAr(t))}</span></div></li>`).join("")}
+      </ul>` : ""}
       <p class="sh-sub">الطابور</p>
       <ul class="timeline">
-        ${(role.live ? backlogQueue(id).filter(t => t && t.status !== "done").slice(0, 4) : []).map(t => `<li>
-          <div class="tl-title">${esc(t.title)}</div>
+        ${(role.live ? backlogQueue(id).filter(t => t && t.status !== "done" && t.status !== "review").slice(0, 4) : []).map(t => `<li>
+          <div class="tl-title">${esc(t.title)}${t.priority ? ` <span style="color:#b23a2e;font-weight:700">· ${esc(t.priority)}</span>` : ""}</div>
+          ${t.bounced_by === "review" ? `<div class="tl-detail" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(t.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
           ${(t.acceptance || []).length ? `<div class="tl-detail">${esc((t.acceptance || []).slice(0, 2).join(" · "))}</div>` : ""}
         </li>`).join("") || `<li><div class="tl-title" style="color:#7b8798;font-weight:600">مفيش مهمة في الطابور</div></li>`}
       </ul>

@@ -13,11 +13,14 @@
 """
 import argparse
 import json
+import os
+import re
 import sys
 from datetime import datetime, timezone, timedelta
 
 WORKING = {"working", "شغال", "بيشتغل"}
 STALE_AFTER = timedelta(hours=2)
+FRESH_FOR = timedelta(hours=6)
 
 
 def parse_ts(value):
@@ -88,6 +91,40 @@ def main():
         if key in seen:
             warnings.append(f"مخرج مكرر: «{key[0]}»")
         seen[key] = True
+
+    # ٥) state.json قديم عن الوقت الحقيقي
+    real_now = parse_ts(args.now) or datetime.now(timezone.utc)
+    if updated is not None and real_now - updated > FRESH_FOR:
+        problems.append("state.json قديم: آخر تحديث %s وفات عليه %.1f ساعة"
+                        % (state.get("updated_at"), (real_now - updated).total_seconds() / 3600))
+
+    # ٦) عدد الأدوار ميوصلش أقل من team.md
+    team_path = os.path.join(os.path.dirname(os.path.abspath(args.path)), "team.md")
+    if os.path.exists(team_path):
+        with open(team_path, encoding="utf-8") as f:
+            team_roles = set(re.findall(r"\(`([a-z0-9-]+)`\)", f.read()))
+        missing = team_roles - set((state.get("roles") or {}).keys())
+        if missing:
+            problems.append("state.json ناقص أدوار موجودة في team.md: %s" % "، ".join(sorted(missing)))
+
+    # ٧) لينك واحد لمخرج واحد، وكل توقيت بتوقيت القاهرة
+    links = {}
+    for d in state.get("deliverables", []):
+        link = (d.get("link") or "").strip()
+        if link:
+            links.setdefault(link, []).append(d.get("title") or "?")
+        at = str(d.get("at") or "")
+        if at.endswith("Z") or at.endswith("+00:00"):
+            problems.append("توقيت مش بتوقيت القاهرة: «%s» — %s" % (d.get("title", "?"), at))
+    for link, titles in links.items():
+        if len(titles) > 1:
+            problems.append("لينك واحد لأكتر من مخرج (%d): %s" % (len(titles), link))
+
+    # ٨) مهمة في «مراجعة» لازم معاها لينك مخرج
+    for _role, _info in (state.get("roles") or {}).items():
+        for _t in (_info.get("tasks") or []):
+            if str(_t.get("status")) == "review" and not str(_t.get("link") or "").startswith("http"):
+                problems.append("مهمة «%s» في المراجعة من غير لينك مخرج" % _t.get("id"))
 
     for w in warnings:
         print(f"  ! {w}")
