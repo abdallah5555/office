@@ -48,7 +48,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const arNum = n => Number(n || 0).toLocaleString("ar-EG");
+  /* أرقام لاتينية (0-9) مع كلام عربي: الرقم العربي ٥ شبه ٠ على الشاشات الصغيرة،
+     وده لبّس أرقام الموظفين. اللغة والكلام عربي زي ما هما. */
+  const arNum = n => Number(n || 0).toLocaleString("ar-EG-u-nu-latn");
 
   const INBOX = { threads: [], unread: 0, openThread: null, listTimer: null, threadTimer: null, lastMsgs: [], locked: false };
 
@@ -70,7 +72,7 @@
   }
   function clock(iso) {
     const t = Date.parse(iso); if (!t) return "—";
-    return new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(t));
+    return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { hour: "numeric", minute: "2-digit" }).format(new Date(t));
   }
   function dayLabel(iso) {
     const t = Date.parse(iso); if (!t) return "";
@@ -79,7 +81,7 @@
     const y = new Date(now); y.setDate(now.getDate() - 1);
     if (same(d, now)) return "النهاردة";
     if (same(d, y)) return "إمبارح";
-    return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(d);
+    return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long" }).format(d);
   }
   const isStale = iso => { const t = Date.parse(iso); return t ? (Date.now() - t) / 60000 > STALE_MIN : false; };
   const staleData = iso => { const t = Date.parse(iso); return t ? (Date.now() - t) / 60000 > STALE_DATA_MIN : false; };

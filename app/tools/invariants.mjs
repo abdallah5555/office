@@ -30,7 +30,7 @@ const res = await ev(`fetch('/api/data',{cache:'no-store'}).then(r=>r.json()).th
   const st=j.state||{};
   const deps=st.departments||[];
   const roleIds=Object.keys(st.roles||{});
-  const ar=n=>parseInt(String(n).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10);
+  const ar=n=>parseInt(String(n).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,''),10);
   const deptOf=id=>{const by=deps.find(d=>d&&((d.members||[]).includes(id)||d.head===id)); return by?by.id:null};
   const counts={};
   const unknown=[];
