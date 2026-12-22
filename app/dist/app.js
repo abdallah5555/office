@@ -47,6 +47,8 @@
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const arNum = n => Number(n || 0).toLocaleString("ar-EG");
 
+  const INBOX = { threads: [], unread: 0, openThread: null, listTimer: null, threadTimer: null, lastMsgs: [] };
+
   const APP = {
     data: null, tab: "home", lastFetch: 0, fromCache: false, err: null,
     installEvt: null, sub: null, reg: null
@@ -173,7 +175,9 @@
     }
     if (APP.tab === "home") renderHome(main, roles, working);
     else if (APP.tab === "team") renderTeam(main, roles);
+    else if (APP.tab === "tasks") renderTasks(main);
     else if (APP.tab === "outputs") renderOutputs(main);
+    else if (APP.tab === "reports") renderReports(main);
     else renderMeetings(main);
   }
 
@@ -493,6 +497,7 @@
       if (r.sched.next_wake) h += `<div class="sh-row"><span class="k">الدورة الجاية</span><span class="v">${clock(r.sched.next_wake)} · ${ago(r.sched.next_wake).replace("قبل ", "بعد ").replace("دلوقتي", "دلوقتي")}</span></div>`;
       if (r.sched.agent) h += `<div class="sh-row"><span class="k">الوكيل</span><span class="v">${esc(r.sched.agent)}</span></div>`;
     }
+    h += `<button class="btn gold" id="chat-open">كلّمه</button>`;
     if (evs.length) {
       h += `<div class="sh-sec">آخر اللي حصل</div>`;
       evs.forEach(e => {
@@ -509,7 +514,251 @@
     openSheet(h);
   }
 
+  /* ---------------- المهام ---------------- */
+  const TASK_STATE = {
+    done:    { t: "خلص",   cls: "ok" },
+    working: { t: "شغال",  cls: "ok" },
+    stalled: { t: "واقف",  cls: "wait" },
+    todo:    { t: "لسه",   cls: "" }
+  };
+  function buildTasks() {
+    const st = APP.data.state || {};
+    const bl = APP.data.backlog || {};
+    const issues = APP.data.issues || [];
+    const evs = (st.events || []).slice().sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const lastEv = rid => evs.filter(e => e.role === rid).pop();
+    const issueByTask = {};
+    issues.forEach(i => {
+      const p = String(i.title || "").split("|").map(x => x.trim());
+      if (p.length < 2) return;
+      const id = p[1];
+      const at = p[3] || i.created_at;
+      if (!id) return;
+      if (!issueByTask[id] || Date.parse(at) > Date.parse(issueByTask[id].at || 0)) issueByTask[id] = { at, link: p[2] || "" };
+    });
+    const out = [];
+    Object.entries(bl.queues || {}).forEach(([aid, items]) => {
+      const rid = (bl.agents || {})[aid];
+      const ev = rid ? lastEv(rid) : null;
+      const agent = (ROLES[rid] && ROLES[rid].name) || (bl.agentNames || {})[aid] || "فريق";
+      (items || []).forEach(it => {
+        let state = "todo";
+        if (it.status === "done") state = "done";
+        else if (ev && (ev.kind === "start" || ev.kind === "progress")) state = "working";
+        else if (ev && (Date.now() - Date.parse(ev.at)) / 60000 > 75) state = "stalled";
+        const iss = issueByTask[it.id];
+        out.push({
+          id: it.id, title: it.title || it.id, agent, roleId: rid || "", state,
+          at: (iss && iss.at) || (ev && ev.at) || null, link: (iss && iss.link) || "",
+          why: it.why || ""
+        });
+      });
+    });
+    const rank = { working: 0, stalled: 1, todo: 2, done: 3 };
+    out.sort((a, b) => (rank[a.state] - rank[b.state]) || (Date.parse(b.at || 0) - Date.parse(a.at || 0)));
+    return out;
+  }
+
+  function renderTasks(main) {
+    const tasks = buildTasks();
+    const c = { working: 0, stalled: 0, todo: 0, done: 0 };
+    tasks.forEach(t => c[t.state]++);
+    let h = `<div class="freshness"><span>المهام: ${arNum(tasks.length)} · شغال ${arNum(c.working)} · واقف ${arNum(c.stalled)} · لسه ${arNum(c.todo)}</span></div>`;
+    const open = tasks.filter(t => t.state !== "done");
+    const done = tasks.filter(t => t.state === "done");
+    h += `<section class="sec"><div class="sec-head"><h2>مهام مفتوحة</h2><span class="count">${arNum(open.length)}</span></div>`;
+    if (!open.length) h += `<div class="card"><p style="font-size:13px;color:var(--muted)">مفيش مهام مفتوحة دلوقتي.</p></div>`;
+    open.forEach(t => { h += taskCard(t); });
+    h += `</section>`;
+    if (done.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>خلصت</h2><span class="count">${arNum(done.length)}</span></div>`;
+      done.slice(0, 40).forEach(t => { h += taskCard(t); });
+      h += `</section>`;
+    }
+    main.innerHTML = h;
+    wire(main);
+  }
+
+  function taskCard(t) {
+    const st = TASK_STATE[t.state] || TASK_STATE.todo;
+    return `<article class="card task-card${t.link ? " tap" : ""}" ${t.link ? `data-link="${esc(t.link)}"` : ""}>
+      <div class="tk-top"><span class="tk-state ${st.cls}">${st.t}</span><span class="tk-agent">${esc(t.agent)}</span></div>
+      <div class="tk-title">${esc(t.title)}</div>
+      <div class="tk-meta">${t.at ? `<span>آخر تحديث ${clock(t.at)} · ${ago(t.at)}</span>` : `<span>مفيش تحديث مسجّل</span>`}${t.link ? `<span>· افتح المخرج ↗</span>` : ""}</div>
+    </article>`;
+  }
+
+  /* ---------------- التقارير ---------------- */
+  function renderReports(main) {
+    const st = APP.data.state || {};
+    const depts = st.departments || [];
+    const today = (st.deliverables || []).filter(d => dayLabel(d.at) === "النهاردة")
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const fixed = today.filter(d => /صلح|إصلاح|تصليح|اتصلح|fix/i.test(String(d.title || "")));
+    const tasks = buildTasks().filter(t => t.state !== "done");
+    const decs = openDecisions();
+    const byDept = {};
+    today.forEach(d => { (byDept[d.dept || "main"] = byDept[d.dept || "main"] || []).push(d); });
+    const deptName = id => { const x = depts.find(z => z.id === id); return x ? x.name : (id === "main" ? "القسم الرئيسي" : id); };
+
+    let h = `<div class="freshness"><span>النهاردة: ${arNum(today.length)} مخرج · ${arNum(fixed.length)} إصلاح · ${arNum(tasks.length)} شغلة لسه</span></div>`;
+    if (!today.length) {
+      h += `<div class="empty"><div class="ic">🗓️</div><p>مفيش مخرجات مسجّلة النهاردة لسه.</p></div>`;
+    } else {
+      Object.entries(byDept).forEach(([dept, items]) => {
+        h += `<section class="sec"><div class="sec-head"><h2>${esc(deptName(dept))}</h2><span class="count">${arNum(items.length)}</span></div>`;
+        items.slice().reverse().forEach(d => {
+          const who = (ROLES[d.by] && ROLES[d.by].name) || (d.byName && d.byName !== "غير معروف" ? d.byName : "");
+          h += `<article class="out"><div class="body"><div class="t">${esc(d.title || "")}</div>
+            <div class="m">${who ? `<span class="pill navy">${esc(who)}</span>` : ""}<span>${clock(d.at)}</span></div></div>
+            ${d.link ? `<a class="go" href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="افتح">↗</a>` : ""}</article>`;
+        });
+        h += `</section>`;
+      });
+    }
+    if (fixed.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>اتصلح النهاردة</h2><span class="count">${arNum(fixed.length)}</span></div><div class="card">`;
+      fixed.slice().reverse().slice(0, 8).forEach(d => {
+        h += `<div class="dec-item"><span class="dec-num">✓</span><div><div class="dec-t">${esc(d.title || "")}</div><div class="dec-s">${clock(d.at)}</div></div></div>`;
+      });
+      h += `</div></section>`;
+    }
+    h += `<section class="sec"><div class="sec-head"><h2>لسه مفتوح</h2><span class="count">${arNum(tasks.length + decs.length)}</span></div><div class="card">`;
+    tasks.slice(0, 6).forEach(t => {
+      h += `<div class="dec-item"><span class="dec-num">•</span><div><div class="dec-t">${esc(t.title)}</div><div class="dec-s">${esc(t.agent)} · ${TASK_STATE[t.state].t}</div></div></div>`;
+    });
+    decs.slice(0, 4).forEach(d => {
+      h += `<div class="dec-item"><span class="dec-num">؟</span><div><div class="dec-t">${esc(d.title)}</div><div class="dec-s">مستني قرار</div></div></div>`;
+    });
+    if (!tasks.length && !decs.length) h += `<p style="font-size:13px;color:var(--muted)">مفيش حاجة مفتوحة.</p>`;
+    h += `</div></section>`;
+    main.innerHTML = h;
+    wire(main);
+  }
+
+  /* ---------------- الصندوق (المحادثات) ---------------- */
+  async function inboxLoad() {
+    try {
+      const r = await fetch("/api/inbox", { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      INBOX.threads = (j.threads || []).slice().sort((a, b) => Date.parse(b.last_at || 0) - Date.parse(a.last_at || 0));
+      INBOX.unread = INBOX.threads.reduce((n, t) => n + (Number(t.unread_owner) || 0), 0);
+      paintInboxBadge();
+      if (INBOX.openThread) renderChatBody();
+      return INBOX.threads;
+    } catch (e) { return INBOX.threads; }
+  }
+  function paintInboxBadge() {
+    const b = $("#inbox-badge");
+    if (b) { b.hidden = INBOX.unread <= 0; b.textContent = INBOX.unread > 9 ? "٩+" : arNum(INBOX.unread); }
+    const t = $("#tab-home-badge");
+    if (t) { t.hidden = INBOX.unread <= 0; t.textContent = INBOX.unread > 9 ? "٩+" : arNum(INBOX.unread); }
+  }
+  const agentNameOf = id => {
+    const bl = (APP.data && APP.data.backlog) || {};
+    const rid = (bl.agents || {})[id];
+    return (ROLES[rid] && ROLES[rid].name) || (bl.agentNames || {})[id] || id;
+  };
+
+  function openInbox() {
+    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+      <div style="min-width:0"><h2>المحادثات</h2><p>كلّمه ورد عليه من هنا</p></div></div>
+      <div id="threads-list"><p class="btn-note">بيحمّل…</p></div>`;
+    openSheet(h);
+    inboxLoad().then(renderThreads);
+  }
+  function renderThreads() {
+    const box = $("#threads-list"); if (!box) return;
+    if (!INBOX.threads.length) { box.innerHTML = `<div class="empty" style="padding:26px 10px"><div class="ic">💬</div><p>مفيش محادثات لسه. افتح كارت أي موظف واضغط «كلّمه».</p></div>`; return; }
+    box.innerHTML = INBOX.threads.map(t => {
+      const un = Number(t.unread_owner) || 0;
+      return `<article class="card tap thread-row" data-thread="${esc(t.thread)}">
+        <div class="th-top"><span class="th-name">${esc(agentNameOf(t.thread))}</span>${un ? `<span class="th-un">${arNum(un)}</span>` : ""}</div>
+        <div class="th-last">${t.last_text ? esc(String(t.last_text).slice(0, 90)) : "مفيش رسايل لسه — ابدأ انت"}</div>
+        <div class="th-meta">${t.last_at ? ago(t.last_at) + " · " : ""}${t.last_text ? (t.last_from === "employee" ? "من الموظف" : "منك") : ""}</div>
+      </article>`;
+    }).join("");
+    box.querySelectorAll("[data-thread]").forEach(n => { n.onclick = () => openChat(n.dataset.thread); });
+  }
+
+  async function openChat(threadId) {
+    INBOX.openThread = threadId;
+    INBOX.lastMsgs = [];
+    const nm = agentNameOf(threadId);
+    openSheet(`<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy);font-weight:800">${initial(threadId, nm)}</div>
+      <div style="min-width:0"><h2>${esc(nm)}</h2><p id="chat-state">بيحمّل…</p></div>
+      <button class="icon-btn" id="chat-close" style="background:var(--bg-2);color:var(--navy);border-color:var(--line)" aria-label="إغلاق">✕</button></div>
+      <div id="chat-body" class="chat-body"></div>
+      <div class="chat-send"><input id="chat-input" type="text" maxlength="4000" placeholder="اكتب رسالتك…"><button id="chat-send" aria-label="إرسال">↑</button></div>`);
+    const close = $("#chat-close"); if (close) close.onclick = closeSheet;
+    const sendBtn = $("#chat-send"); if (sendBtn) sendBtn.onclick = () => sendChat(threadId);
+    const input = $("#chat-input");
+    if (input) input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); sendChat(threadId); } };
+    await loadChat(threadId, true);
+    markSeen(threadId);
+    if (INBOX.threadTimer) clearInterval(INBOX.threadTimer);
+    INBOX.threadTimer = setInterval(() => { if (!$("#chat-body")) { clearInterval(INBOX.threadTimer); INBOX.openThread = null; return; } loadChat(threadId, false); }, 15000);
+  }
+
+  async function loadChat(threadId, first) {
+    try {
+      const r = await fetch(`/api/inbox?thread=${encodeURIComponent(threadId)}&limit=200`, { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      INBOX.lastMsgs = j.messages || [];
+      renderChatBody(first);
+    } catch (e) {
+      const st = $("#chat-state"); if (st) st.textContent = "مش قادر أجيب الرسايل";
+    }
+  }
+  function renderChatBody(scroll) {
+    const box = $("#chat-body"); if (!box) return;
+    const msgs = INBOX.lastMsgs;
+    const st = $("#chat-state");
+    const mine = msgs.filter(m => m.from === "owner").length;
+    if (st) st.textContent = msgs.length ? `${arNum(msgs.length)} ${msgs.length === 1 ? "رسالة" : "رسايل"}` : "";
+    if (!msgs.length) {
+      box.innerHTML = `<div class="chat-empty"><div class="ic">⏳</div><p>الموظف بيشتغل على طلبك</p><span>أول ما يرد، رسالته هتوصلك هنا.</span></div>`;
+      return;
+    }
+    box.innerHTML = msgs.map(m => {
+      const own = m.from === "owner";
+      return `<div class="msg ${own ? "own" : "them"}"><div class="bubble">${esc(m.text || "")}</div><div class="msg-time">${clock(m.ts)}${own ? "" : " · " + esc(agentNameOf(INBOX.openThread))}</div></div>`;
+    }).join("");
+    if (scroll) box.scrollTop = box.scrollHeight;
+    void mine;
+  }
+
+  async function sendChat(threadId) {
+    const input = $("#chat-input"); if (!input) return;
+    const text = String(input.value || "").trim();
+    if (!text) return;
+    const btn = $("#chat-send"); if (btn) btn.disabled = true;
+    try {
+      const r = await fetch("/api/inbox", {
+        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ thread: threadId, text: text.slice(0, 4000) })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error === "locked" ? "الجلسة انتهت — افتح التطبيق تاني" : "مقدرتش أبعت");
+      input.value = "";
+      await loadChat(threadId, true);
+      inboxLoad();
+    } catch (e) { toast(e.message || "مقدرتش أبعت"); }
+    finally { if (btn) btn.disabled = false; }
+  }
+
+  async function markSeen(threadId) {
+    try {
+      await fetch("/api/inbox", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "seen", thread: threadId }) });
+      inboxLoad();
+    } catch (_) {}
+  }
+
   function wire(root) {
+    root.querySelectorAll("[data-link]").forEach(n => { n.onclick = () => window.open(n.dataset.link, "_blank", "noopener"); });
     root.querySelectorAll("[data-role]").forEach(n => { n.onclick = (e) => { e.stopPropagation(); roleSheet(n.dataset.role); }; });
     root.querySelectorAll("[data-dec]").forEach(n => { n.onclick = () => decSheet(Number(n.dataset.dec)); });
     root.querySelectorAll("[data-dept]").forEach(n => { n.onclick = () => deptSheet(n.dataset.dept); });
@@ -526,6 +775,8 @@
       <button class="btn" id="dec-send">سجّل القرار</button>
       <p class="btn-note">القرار بيتكتب في دفتر القرارات (decisions.md) والفريق بياخده من هناك.</p>`;
     openSheet(h);
+    const chatBtn = $("#chat-open");
+    if (chatBtn) chatBtn.onclick = () => openChat(id);
     const btn = $("#dec-send"), ta = $("#dec-answer");
     if (btn) btn.onclick = async () => {
       const answer = (ta.value || "").trim();
@@ -656,9 +907,13 @@
 
   function boot() {
     const q = new URLSearchParams(location.search).get("tab");
-    if (q && ["home", "team", "outputs", "meetings"].includes(q)) APP.tab = q;
+    if (q && ["home", "team", "tasks", "outputs", "reports", "meetings"].includes(q)) APP.tab = q;
     document.querySelectorAll(".tab").forEach(b => { b.onclick = () => setTab(b.dataset.tab); });
     $("#btn-bell").onclick = notifSheet;
+    const ib = $("#btn-inbox"); if (ib) ib.onclick = openInbox;
+    inboxLoad();
+    if (INBOX.listTimer) clearInterval(INBOX.listTimer);
+    INBOX.listTimer = setInterval(() => { if (!document.hidden) inboxLoad(); }, 60000);
     $("#backdrop").onclick = closeSheet;
     $("#sheet-grip").onclick = closeSheet;
     $(".bar-brand").onclick = () => { toast("بيحدّث…"); loadData(true); };
