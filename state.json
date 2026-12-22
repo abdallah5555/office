@@ -26,7 +26,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "البنّاء"
     },
     "content": {
       "detail": "",
@@ -52,7 +53,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "المحتوى"
     },
     "monitor": {
       "detail": "",
@@ -78,7 +80,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "المراقب"
     },
     "researcher": {
       "detail": "",
@@ -104,7 +107,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "باحث السوق"
     },
     "teacher": {
       "detail": "",
@@ -130,7 +134,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "المعلّم"
     },
     "coordinator": {
       "detail": "",
@@ -156,7 +161,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "المنسّق"
     },
     "archivist": {
       "detail": "",
@@ -182,7 +188,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "أمين الأرشيف"
     },
     "analyst": {
       "status": "idle",
@@ -201,7 +208,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "المحلل"
     },
     "auditor": {
       "detail": "",
@@ -226,7 +234,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "مدقّق القرارات"
     },
     "checker": {
       "detail": "",
@@ -251,7 +260,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "الفحص الشامل"
     },
     "dev": {
       "detail": "",
@@ -276,7 +286,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "تطوير الشركة"
     },
     "gapwatch": {
       "detail": "",
@@ -301,7 +312,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "راصد النواقص"
     },
     "rival": {
       "detail": "",
@@ -326,7 +338,8 @@
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
-      }
+      },
+      "name": "فاحص المنافسين"
     },
     "ops": {
       "detail": "",
@@ -354,7 +367,8 @@
         "recorded_at": "2026-12-22T02:41:56Z"
       },
       "agent": "agent-01MADSY7K7PJQWJCX01RRR2BB7",
-      "updated_at": "2026-12-22T02:41:56Z"
+      "updated_at": "2026-12-22T02:41:56Z",
+      "name": "العمليات"
     },
     "review": {
       "detail": "",
@@ -382,7 +396,8 @@
         "recorded_at": "2026-12-22T02:41:56Z"
       },
       "agent": "agent-01MADSY6Y6414X4MTPH9XJG5HW",
-      "updated_at": "2026-12-22T02:41:56Z"
+      "updated_at": "2026-12-22T02:41:56Z",
+      "name": "المراجع"
     },
     "prospector": {
       "detail": "",
@@ -411,7 +426,8 @@
         "recorded_at": "2026-12-22T02:41:56Z"
       },
       "updated_at": "2026-12-22T02:41:56Z",
-      "dept": "research"
+      "dept": "research",
+      "name": "الباحث عن العملاء"
     },
     "qualifier": {
       "detail": "",
@@ -439,7 +455,8 @@
         "next_wake": null,
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:43:38Z"
-      }
+      },
+      "name": "مؤهّل البيانات"
     }
   },
   "events": [
@@ -1477,5 +1494,24 @@
       "access": "login",
       "issue": 54
     }
-  ]
+  ],
+  "role_names": {
+    "builder": "البنّاء",
+    "content": "المحتوى",
+    "monitor": "المراقب",
+    "researcher": "باحث السوق",
+    "teacher": "المعلّم",
+    "coordinator": "المنسّق",
+    "archivist": "أمين الأرشيف",
+    "analyst": "المحلل",
+    "auditor": "مدقّق القرارات",
+    "checker": "الفحص الشامل",
+    "dev": "تطوير الشركة",
+    "gapwatch": "راصد النواقص",
+    "rival": "فاحص المنافسين",
+    "ops": "العمليات",
+    "review": "المراجع",
+    "prospector": "الباحث عن العملاء",
+    "qualifier": "مؤهّل البيانات"
+  }
 }
