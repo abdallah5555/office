@@ -879,7 +879,7 @@
     const c = { working: 0, stalled: 0, todo: 0, done: 0 };
     tasks.forEach(t => c[t.state]++);
     const openN = tasks.length - c.done;
-    let h = `<div class="freshness"><span>${arNum(tasks.length)} مهمة · ${arNum(openN)} مفتوحة: الموظف شغال على ${arNum(c.working)} · واقف عن ${arNum(c.stalled)} · ${arNum(c.todo)} من غير حركة</span></div>`;
+    let h = `<div class="freshness"><span>${arNum(tasks.length)} مهمة · ${arNum(openN)} مفتوحة · ${arNum(c.working)} عليها موظف شغال · ${arNum(c.stalled)} موظف واقف عنها · ${arNum(c.todo)} من غير حركة</span></div>`;
     const open = tasks.filter(t => t.state !== "done");
     const done = tasks.filter(t => t.state === "done");
     h += `<section class="sec"><div class="sec-head"><h2>مهام مفتوحة</h2><span class="count">${arNum(open.length)}</span></div>`;
