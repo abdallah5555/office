@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* morning.mjs — ملخص الصبح في إشعار واحد */
 import { readFileSync } from 'node:fs';
-const BASE = process.env.OFFICE_BASE || 'https://zewoo-office.pages.dev';
+const BASE = process.env.OFFICE_BASE || 'https://selim-group.pages.dev';
 const RAW = 'https://raw.githubusercontent.com/abdallah5555/office/main/';
 const KEY = readFileSync(process.env.NOTIFY_KEY_FILE || '/home/sandbox/.notify_key.txt', 'utf8').trim();
 const ar = n => Number(n || 0).toLocaleString('ar-EG');

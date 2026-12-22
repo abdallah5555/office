@@ -1,6 +1,6 @@
-# زيو أوفيس — تطبيق مكتب الشركة (PWA)
+# سليم جروب — تطبيق مكتب الشركة (PWA)
 
-بديل صفحة المكتب، موبايل أولًا. اللينك: https://zewoo-office.pages.dev
+بديل صفحة المكتب، موبايل أولًا. اللينك: https://selim-group.pages.dev
 
 ## الهيكل
 
@@ -34,7 +34,7 @@ tools/
   notify.mjs       إرسال إشعار من الطرفية
 ```
 
-## أسرار المشروع على كلاودفلير (Pages → zewoo-office)
+## أسرار المشروع على كلاودفلير (Pages → selim-group)
 
 | الاسم | الغرض |
 |---|---|
@@ -53,7 +53,7 @@ tools/
 cd app
 export CLOUDFLARE_API_TOKEN=$(cat /home/sandbox/.vault/cloudflare-api-token-pages-deploy-05a5ab/password)
 export CLOUDFLARE_ACCOUNT_ID=1f30ccf3d8d7bbf5ee70ce709d28d4eb
-npx --yes wrangler@4 pages deploy public --project-name zewoo-office --branch main --commit-dirty=true
+npx --yes wrangler@4 pages deploy public --project-name selim-group --branch main --commit-dirty=true
 ```
 
 دفع التعديلات على الفرع: `bash app/tools/sync.sh "وصف التغيير"` (بيستخدم deploy key خاص اسمه zewoo-office-app، المفتاح في /home/sandbox/.office_deploy_key).
@@ -69,5 +69,5 @@ CHROME_BIN=/usr/bin/google-chrome node tools/offline.mjs --pwfile /home/sandbox/
 
 - مجاني بالكامل، مفيش أي خدمة مدفوعة.
 - كلمة السر ما تتغيرش.
-- office-7q2m ما يتلمسش لحد ما نقرر نقفل القديم (وقتها يحوّل على زيو أوفيس).
+- office-7q2m ما يتلمسش لحد ما نقرر نقفل القديم (وقتها يحوّل على سليم جروب).
 - أي شاشة جديدة: تتأكد على 320 و390.

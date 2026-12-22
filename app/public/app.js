@@ -454,7 +454,7 @@
     const sub = st.sub || await subscribePush();
     const r = await fetch("/api/push/send", {
       method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ subscription: sub, title: "المكتب", body: "إشعار تجريبي — لو وصلك، الإشعارات شغالة." })
+      body: JSON.stringify({ subscription: sub, title: "سليم جروب", body: "إشعار تجريبي — لو وصلك، الإشعارات شغالة." })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || ("فشل " + r.status));

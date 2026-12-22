@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const A = Object.fromEntries(process.argv.slice(2).reduce((a,c,i,arr)=>{if(c.startsWith('--'))a.push([c.slice(2),arr[i+1]&&!arr[i+1].startsWith('--')?arr[i+1]:'true']);return a;},[]));
-const URL0 = A.url || 'https://zewoo-office.pages.dev/';
+const URL0 = A.url || 'https://selim-group.pages.dev/';
 const PW = A.pwfile ? readFileSync(A.pwfile,'utf8').trim() : '';
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const proc = spawn(process.env.CHROME_BIN||'/usr/bin/google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port=0',`--user-data-dir=${mkdtempSync(join(tmpdir(),'vf-'))}`,'about:blank'],{stdio:['ignore','pipe','pipe']});

@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const A = Object.fromEntries(process.argv.slice(2).reduce((a, c, i, arr) => { if (c.startsWith('--')) a.push([c.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : 'true']); return a; }, []));
-const URL0 = A.url || 'https://zewoo-office.pages.dev/';
+const URL0 = A.url || 'https://selim-group.pages.dev/';
 const W = (A.widths || '320,390').split(',').map(Number);
 const SHOTS = A.shots || '/tmp/shots';
 const PW = A.pwfile ? readFileSync(A.pwfile, 'utf8').trim() : '';

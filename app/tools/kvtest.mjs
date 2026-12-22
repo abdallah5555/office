@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const A=Object.fromEntries(process.argv.slice(2).reduce((a,c,i,arr)=>{if(c.startsWith('--'))a.push([c.slice(2),arr[i+1]&&!arr[i+1].startsWith('--')?arr[i+1]:'true']);return a;},[]));
-const URL0='https://zewoo-office.pages.dev/';
+const URL0='https://selim-group.pages.dev/';
 const PW=readFileSync(A.pwfile,'utf8').trim();
 const KEY=readFileSync('/home/sandbox/.notify_key.txt','utf8').trim();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -23,7 +23,7 @@ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScal
 await send('Page.navigate',{url:URL0},s);await sleep(1800);
 await ev(`(()=>{const i=document.querySelector('#p');if(i){i.value=${JSON.stringify(PW)};document.getElementById('f').requestSubmit();return 1}return 0})()`);
 await sleep(3200);
-await send('Browser.grantPermissions',{origin:'https://zewoo-office.pages.dev',permissions:['notifications']},s).catch(e=>out.grantErr=e.message);
+await send('Browser.grantPermissions',{origin:'https://selim-group.pages.dev',permissions:['notifications']},s).catch(e=>out.grantErr=e.message);
 await send('Page.reload',{},s);await sleep(3200);
 // من الواجهة نفسها: الجرس ← شغّل الإشعارات
 await ev(`document.getElementById('btn-bell').click()`);await sleep(500);

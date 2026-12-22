@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const DRY = process.argv.includes('--dry');
-const BASE = process.env.OFFICE_BASE || 'https://zewoo-office.pages.dev';
+const BASE = process.env.OFFICE_BASE || 'https://selim-group.pages.dev';
 const RAW = 'https://raw.githubusercontent.com/abdallah5555/office/main/';
 const STATE_FILE = process.env.WATCH_STATE || '/workspace/office-app/.state/last.json';
 const KEY_FILE = process.env.NOTIFY_KEY_FILE || '/home/sandbox/.notify_key.txt';

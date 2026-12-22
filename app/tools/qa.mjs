@@ -9,7 +9,7 @@ const A = Object.fromEntries(process.argv.slice(2).reduce((acc, cur, i, arr) => 
   if (cur.startsWith('--')) acc.push([cur.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : 'true']);
   return acc;
 }, []));
-const URL0 = A.url || 'https://zewoo-office.pages.dev/';
+const URL0 = A.url || 'https://selim-group.pages.dev/';
 const WIDTHS = (A.widths || '320,390').split(',').map(w => parseInt(w, 10)).filter(Boolean);
 const SHOTS = A.shots || '/tmp/shots';
 const PW = A.pwfile ? readFileSync(A.pwfile, 'utf8').trim() : '';

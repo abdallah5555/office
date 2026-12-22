@@ -1,7 +1,7 @@
 /* مكتب الشركة — service worker */
-const V = "office-v5";
+const V = "office-v6";
 const SHELL = [
-  "/", "/index.html", "/styles.css?v=3", "/app.js?v=3", "/manifest.webmanifest",
+  "/", "/index.html", "/styles.css?v=4", "/app.js?v=4", "/manifest.webmanifest",
   "/icons/office-192.png", "/icons/office-512.png",
   "/fonts/cairo-arabic.woff2", "/fonts/cairo-latin.woff2"
 ];
@@ -55,7 +55,7 @@ self.addEventListener("fetch", e => {
 });
 
 self.addEventListener("push", e => {
-  let d = { title: "المكتب", body: "فيه جديد في المكتب", url: "/", tag: "office" };
+  let d = { title: "سليم جروب", body: "فيه جديد في المكتب", url: "/", tag: "office" };
   try {
     if (e.data) { const j = e.data.json(); d = Object.assign(d, j); }
   } catch (_) {
