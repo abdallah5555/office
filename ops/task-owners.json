@@ -1,0 +1,49 @@
+{
+  "note": "أصحاب المهام اللي الـissue بتاعتها مفيهاش سطر agent. كل سطر فيه الدور والسبب من محتوى الـissue نفسه.",
+  "owners": {
+    "visual-check-rtl-rule": {
+      "role": "checker",
+      "why": "زوّدت قاعدة سادسة للأداة visual_check.mjs — دي أداة الفحص الشامل"
+    },
+    "rename-boundary-audit": {
+      "role": "auditor",
+      "why": "فحص حد إعادة التسمية (قسم زيو دليفري ← قسم التطوير) — ده ملف مدقّق القرارات"
+    },
+    "new-sources-tested": {
+      "role": "researcher",
+      "why": "تلات مصادر سوق جديدة اتجربت (Similarweb وAppfigures وTracxn)"
+    },
+    "draft-weekly-post-2026-12-31": {
+      "role": "content",
+      "why": "مسودة بوست الخميس ٣١ ديسمبر على القالب الكحلي"
+    },
+    "archive-numbers-sourced": {
+      "role": "archivist",
+      "why": "كل رقم في مخرجات الأرشيف بقى جنبه مصدره"
+    },
+    "public-pages-audit": {
+      "role": "checker",
+      "why": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس)"
+    },
+    "gap-ledger-20261222": {
+      "role": "gapwatch",
+      "why": "سجل الرصد: ١٥ حادثة في يومين — ده سجل راصد النواقص"
+    },
+    "audit-angles-vs-app-2026-12-22": {
+      "role": "auditor",
+      "why": "تدقيق الزوايا الخمسة على bundle الويب الحالي"
+    },
+    "cart-flow-check": {
+      "role": "checker",
+      "why": "جرّبت مسار السلة كعميل على ٣٩٠ لحد صفحة السلة — فحص شامل للشاشات"
+    },
+    "static-rules-scanner": {
+      "role": "checker",
+      "why": "بنيت سكانر آلي بيمشي مع كل جولة ويشيك على ٥ قواعد — أداة الفحص الشامل"
+    },
+    "booking-e2e-rerun": {
+      "role": "builder",
+      "why": "شغّلت scripts/tests/booking-transfer-e2e.sql على قاعدة delivery — كود وتستات التطبيق"
+    }
+  }
+}

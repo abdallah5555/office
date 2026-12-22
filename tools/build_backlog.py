@@ -37,6 +37,15 @@ def to_cairo(value):
     return dt.astimezone(CAIRO).replace(microsecond=0).isoformat()
 
 
+def clamp(value):
+    """مفيش وقت في المستقبل — أقصى حاجة «دلوقتي»."""
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    out = to_cairo(value)
+    if not out:
+        return to_cairo(now)
+    return to_cairo(now) if out > to_cairo(now) else out
+
+
 def arabic_title(task_id, body, old_title):
     if old_title and re.search(r"[\u0600-\u06FF]", old_title):
         return old_title
@@ -64,6 +73,14 @@ def main():
         for t in q:
             old_tasks[t["id"]] = t
             old_owner[t["id"]] = a
+    owners_doc = load(os.path.join(ROOT, "ops", "task-owners.json"), {})
+    role2agent = {v: k for k, v in (old.get("agents") or {}).items()}
+    owner_from_file = {}
+    for tid, info in (owners_doc.get("owners") or {}).items():
+        ag = role2agent.get(info.get("role"))
+        if ag:
+            owner_from_file[tid] = ag
+
     per_task = {}
     for it in issues:
         tid = it.get("task_id")
@@ -77,7 +94,8 @@ def main():
         kinds = [x.get("kind") for x in its]
         agent = (last.get("agent")
                  or next((x.get("agent") for x in reversed(its) if x.get("agent")), None)
-                 or old_owner.get(tid))
+                 or (old_owner.get(tid) if old_owner.get(tid) not in (None, "غير معروف") else None)
+                 or owner_from_file.get(tid))
         if not agent:
             unknown.append(tid)
             agent = "غير معروف"
@@ -103,7 +121,7 @@ def main():
         when = next((x.get("when") for x in reversed(its) if x.get("when")), prev.get("done_at"))
         t = {"id": tid,
              "title": arabic_title(tid, last.get("body"), prev.get("title")),
-             "status": status, "link": link, "done_at": to_cairo(when),
+             "status": status, "link": link, "done_at": clamp(when),
              "issue": last.get("number"),
              "generation": len([x for x in its if x.get("kind") in ("done", "reviewed")]) or 1,
              "acceptance": prev.get("acceptance") or DEFAULT_ACC,

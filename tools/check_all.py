@@ -71,6 +71,18 @@ def main():
     else:
         print("مفيش ملفات للتسليم، اتخطى فحص الملفات.")
 
+    print("\n--- check_backlog.py ---")
+    bl_path = os.path.join(os.path.dirname(HERE), "backlog.json")
+    if os.path.exists(bl_path):
+        if run("check_backlog.py", [bl_path, "--strict"]) != 0:
+            failures.append("طابور المهام (check_backlog)")
+    print("\n--- check_sync.py ---")
+    if run("check_sync.py", []) != 0:
+        failures.append("مزامنة issues/backlog (check_sync)")
+    print("\n--- check_metrics.py ---")
+    if run("check_metrics.py", []) != 0:
+        failures.append("القياس (check_metrics)")
+
     if args.state:
         if run("check_state.py", [args.state]) != 0:
             failures.append("صفحة المكتب (check_state)")
