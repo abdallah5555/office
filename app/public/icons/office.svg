@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#12213a"/>
+  <!-- المبنى -->
+  <rect x="170" y="132" width="172" height="244" rx="14" fill="#d9a441"/>
+  <rect x="330" y="252" width="74" height="124" rx="12" fill="#c08f34"/>
+  <rect x="120" y="372" width="284" height="16" rx="8" fill="#e3b055"/>
+  <!-- شبابيك -->
+  <g fill="#12213a">
+    <rect x="196" y="164" width="34" height="34" rx="6"/>
+    <rect x="244" y="164" width="34" height="34" rx="6"/>
+    <rect x="292" y="164" width="26" height="34" rx="6"/>
+    <rect x="196" y="216" width="34" height="34" rx="6"/>
+    <rect x="244" y="216" width="34" height="34" rx="6"/>
+    <rect x="292" y="216" width="26" height="34" rx="6"/>
+    <rect x="196" y="268" width="34" height="34" rx="6"/>
+    <rect x="244" y="268" width="34" height="34" rx="6"/>
+    <rect x="292" y="268" width="26" height="34" rx="6"/>
+    <rect x="348" y="276" width="38" height="26" rx="6"/>
+    <rect x="348" y="318" width="38" height="26" rx="6"/>
+  </g>
+  <!-- باب -->
+  <path d="M232 376V330a24 24 0 0 1 48 0v46z" fill="#f7f1e7"/>
+</svg>

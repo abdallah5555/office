@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "مكتب الشركة",
+  "name": "المكتب",
   "short_name": "المكتب",
-  "description": "مكتب الشركة الافتراضي — الفريق شغال قدامك، والقرارات اللي مستنياك في مكان واحد.",
+  "description": "المكتب — الفريق شغال قدامك، والقرارات اللي مستنياك في مكان واحد.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
@@ -14,12 +14,12 @@
   "theme_color": "#12213a",
   "categories": ["business", "productivity"],
   "icons": [
-    { "src": "/icons/zewoo-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/zewoo-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/zewoo-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/office-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/office-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/office-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "القرارات المستنية", "url": "/?tab=home", "icons": [{ "src": "/icons/zewoo-icon-192.png", "sizes": "192x192" }] },
-    { "name": "المخرجات", "url": "/?tab=outputs", "icons": [{ "src": "/icons/zewoo-icon-192.png", "sizes": "192x192" }] }
+    { "name": "القرارات المستنية", "url": "/?tab=home", "icons": [{ "src": "/icons/office-192.png", "sizes": "192x192" }] },
+    { "name": "المخرجات", "url": "/?tab=outputs", "icons": [{ "src": "/icons/office-192.png", "sizes": "192x192" }] }
   ]
 }

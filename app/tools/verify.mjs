@@ -19,6 +19,12 @@ const {sessionId:s}=await send('Target.attachToTarget',{targetId,flatten:true});
 await send('Page.enable',{},s);await send('Runtime.enable',{},s);await send('Network.enable',{},s);
 const ev=async(x,a)=>{const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:!!a},s);if(r.exceptionDetails)throw new Error(r.exceptionDetails.text);return r.result.value;};
 const out={};
+// البوابة على 320 قبل الدخول
+await send('Emulation.setDeviceMetricsOverride',{width:320,height:640,deviceScaleFactor:2,mobile:true},s);
+await send('Page.navigate',{url:URL0},s); await sleep(1600);
+let gshot=await send('Page.captureScreenshot',{format:'png'},s);
+writeFileSync('/tmp/shots/gate-320.png',Buffer.from(gshot.data,'base64'));
+out.gate=await ev(`({chars:document.body.innerText.length,logo:(document.querySelector('.logo')||{}).naturalWidth||0})`);
 for (const w of [320,390]) {
   await send('Emulation.setDeviceMetricsOverride',{width:w,height:w<360?640:844,deviceScaleFactor:2,mobile:true},s);
   await send('Page.navigate',{url:URL0},s); await sleep(1700);

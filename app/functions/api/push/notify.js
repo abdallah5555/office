@@ -27,7 +27,14 @@ export async function onRequestPost({ request, env }) {
       const r = await sendWebPush({ subscription: sub, payload, privateJwk, publicKey: env.VAPID_PUBLIC_KEY, ttl: 3600 });
       results.push({ ok: r.ok, status: r.status });
       if (r.status === 404 || r.status === 410) await dropSub(env, sub.endpoint).catch(() => {});
-    } catch (e) { results.push({ ok: false, error: e.message }); }
+    } catch (e) {
+      const msg = String(e.message || "");
+      results.push({ ok: false, error: msg });
+      // اشتراك مكسور (مفتاح غلط أو endpoint مش مسموح) = ميت، يتمسح زي 404/410
+      if (/Invalid point|keys_missing|endpoint_not_allowed|InvalidCharacter|subscription_missing/i.test(msg)) {
+        await dropSub(env, sub.endpoint).catch(() => {});
+      }
+    }
   }
   return json({ ok: true, sent: results.filter(r => r.ok).length, total: results.length, results });
 }

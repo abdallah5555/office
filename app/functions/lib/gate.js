@@ -61,7 +61,7 @@ export function gatePage(msg = "") {
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12213a"><meta name="robots" content="noindex, nofollow">
-<title>مكتب الشركة</title>
+<title>المكتب</title>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/zewoo-icon-192.png">
 <style>
 @font-face{font-family:"Cairo";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/cairo-arabic.woff2") format("woff2")}
@@ -86,14 +86,14 @@ button[disabled]{opacity:.6}
 .foot{margin-top:16px;font-size:11px;color:#a2968a;text-align:center}
 </style></head><body>
 <form class="card" id="f">
-  <img class="logo" src="/icons/zewoo-icon-192.png" alt="">
-  <h1>مكتب الشركة</h1>
+  <img class="logo" src="/icons/office-192.png" alt="">
+  <h1>المكتب</h1>
   <p class="sub">اكتب كلمة السر عشان تدخل</p>
   <label for="p">كلمة السر</label>
   <input id="p" name="password" type="password" inputmode="numeric" autocomplete="current-password" autofocus required>
   <button id="b" type="submit">دخول</button>
   <div class="err" id="e">${msg}</div>
-  <div class="foot">زيو دليفري · المكتب الداخلي</div>
+  <div class="foot">المكتب الداخلي</div>
 </form>
 <script>
 const f=document.getElementById('f'),p=document.getElementById('p'),b=document.getElementById('b'),e=document.getElementById('e');

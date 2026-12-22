@@ -1,8 +1,8 @@
 /* مكتب الشركة — service worker */
-const V = "office-v4";
+const V = "office-v5";
 const SHELL = [
-  "/", "/index.html", "/styles.css?v=2", "/app.js?v=2", "/manifest.webmanifest",
-  "/icons/zewoo-icon-192.png", "/icons/zewoo-icon-512.png",
+  "/", "/index.html", "/styles.css?v=3", "/app.js?v=3", "/manifest.webmanifest",
+  "/icons/office-192.png", "/icons/office-512.png",
   "/fonts/cairo-arabic.woff2", "/fonts/cairo-latin.woff2"
 ];
 
@@ -55,7 +55,7 @@ self.addEventListener("fetch", e => {
 });
 
 self.addEventListener("push", e => {
-  let d = { title: "مكتب الشركة", body: "فيه جديد في المكتب", url: "/", tag: "office" };
+  let d = { title: "المكتب", body: "فيه جديد في المكتب", url: "/", tag: "office" };
   try {
     if (e.data) { const j = e.data.json(); d = Object.assign(d, j); }
   } catch (_) {
@@ -63,7 +63,7 @@ self.addEventListener("push", e => {
   }
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title, {
-    body: d.body, icon: "/icons/zewoo-icon-192.png", badge: "/icons/zewoo-icon-192.png",
+    body: d.body, icon: "/icons/office-192.png", badge: "/icons/office-192.png",
       dir: "rtl", lang: "ar", tag: d.tag, renotify: true, data: { url: d.url || "/" }, vibrate: [80, 40, 80]
     });
     const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
