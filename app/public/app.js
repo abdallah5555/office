@@ -254,30 +254,164 @@
       <div class="m">${named ? `<span class="pill navy">${esc(named)}</span>` : ""}<span>${dayLabel(d.at)} ${clock(d.at)}</span></div></div>${link}</article>`;
   }
 
+  /* ---------------- تبويب الفريق: هيكل الشركة ---------------- */
+  const COMPANY = { name: "سليم جروب", chief: "عبدالله", chiefRole: "رئيس الشركة" };
+  const DEPT_META = {
+    main:          { color: "#1f3754", soft: "#e9eef5", line: "rgba(31,55,84,.20)",  fn: "إدارة الشركة والبحث والمراقبة" },
+    zewoo:         { color: "#b23a2e", soft: "#fbeae7", line: "rgba(178,58,46,.20)", fn: "بناء وتشغيل تطبيق التوصيل" },
+    "company-dev": { color: "#3f6f57", soft: "#e8f2ec", line: "rgba(63,111,87,.20)",  fn: "تطوير طريقة الشغل والقواعد" }
+  };
+
+  /* علامة ثابتة لكل موظف: رمز دوره مرسوم، مش حرف ولا إيموجي */
+  const ROLE_ICON = {
+    builder:    '<path d="M9 8 5 12l4 4"/><path d="M15 8l4 4-4 4"/>',
+    content:    '<rect x="3" y="7" width="12" height="10" rx="2.2"/><path d="M15 11.2 21 8v8l-6-3.2z"/>',
+    monitor:    '<path d="M2.5 12h3.5l2-4.5 3 9 2.2-4.5H21.5"/>',
+    researcher: '<circle cx="11" cy="11" r="6"/><path d="M15.6 15.6 21 21"/>',
+    analyst:    '<path d="M4.5 19v-5.5M10 19V6M15.5 19v-8.5"/><path d="M3 21h18"/>',
+    teacher:    '<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 5.5v15"/>',
+    coordinator:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.4M10.4 12 6.6 16.2M13.6 12l3.8 4.2"/>',
+    archivist:  '<rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v11.2A1.8 1.8 0 0 0 6.8 21h10.4A1.8 1.8 0 0 0 19 19.2V8"/><path d="M10 12.5h4"/>',
+    auditor:    '<path d="M12 3l7.5 3v6c0 4.2-3.1 7.3-7.5 9-4.4-1.7-7.5-4.8-7.5-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    checker:    '<path d="M9 3h6"/><path d="M10 3v6.2L5.2 18.8A2 2 0 0 0 7 22h10a2 2 0 0 0 1.8-3.2L14 9.2V3"/><path d="M8 15.5h8"/>',
+    rival:      '<path d="M6.5 21V3.6"/><path d="M6.5 4.6h10.2l-2.1 3.9 2.1 3.9H6.5"/>',
+    dev:        '<circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+    gapwatch:   '<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v2.2M12 18.2v2.2M3.6 12h2.2M18.2 12h2.2"/><circle cx="14.8" cy="9.2" r="2.3"/>'
+  };
+  function roleIcon(id) {
+    const body = ROLE_ICON[id] || '<circle cx="12" cy="12" r="3"/>';
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  }
+  const DEPT_ICON = {
+    main: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8.5L12 4l8 4.5V21"/><path d="M9.5 21v-6h5v6"/></svg>`,
+    zewoo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h11v8H3z"/><path d="M14 10.5h3.6L21 14v1.5h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>`,
+    "company-dev": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg>`
+  };
+  /* رؤساء الأقسام من بيانات المكتب. القسم الرئيسي لسه من غير رئيس متحدد:
+     البيانات بتحط المنسّق رئيس عليه، والمنسّق مش بيدير حد — فمكانه متساب. */
+  function headIdOf(dep) {
+    if (!dep || dep.id === "main") return null;
+    const hid = dep.head;
+    return hid && ROLES[hid] ? hid : null;
+  }
+  function chiefOf(roleId) {
+    const st = (APP.data && APP.data.state) || {};
+    const dep = (st.departments || []).find(d => d && d.id === (ROLES[roleId] || {}).dept);
+    if (!dep) return COMPANY.chief + " · " + COMPANY.chiefRole;
+    const headId = headIdOf(dep);
+    if (!headId) return COMPANY.chief + " · " + COMPANY.chiefRole;
+    if (headId === roleId) return COMPANY.chief + " · " + COMPANY.chiefRole;
+    return (ROLES[headId] ? ROLES[headId].name : headId) + " · رئيس " + dep.name;
+  }
+  function openTaskOf(roleId) {
+    const bl = (APP.data && APP.data.backlog) || {};
+    const agents = bl.agents || {}, queues = bl.queues || {};
+    for (const a of Object.keys(agents)) {
+      if (agents[a] !== roleId) continue;
+      const q = (queues[a] || []).filter(t => t && t.status !== "done");
+      if (q.length) return q[0];
+    }
+    return null;
+  }
+  function freshOf(r) { return !!r.at && !isStale(r.at); }
+  function empState(r, task) {
+    if (!r.events.length && !r.dels.length && !task) return { k: "coming", label: "قادم", cls: "" };
+    if (r.status === "working" && freshOf(r)) return { k: "working", label: "شغال", cls: "ok" };
+    if (r.status === "waiting" && freshOf(r)) return { k: "waiting", label: "مستني", cls: "wait" };
+    if (task) return { k: "busy", label: "ماسك مهمة", cls: "navy" };
+    return { k: "idle", label: "متاح", cls: "" };
+  }
+  function schedLine(r) {
+    const s = r.sched;
+    if (!s || !s.next_wake) return "";
+    const t = Date.parse(s.next_wake);
+    if (!t) return "";
+    if (t < Date.now()) return "الدورة جاية في ميعادها";
+    return "الدورة الجاية " + clock(s.next_wake);
+  }
+  function empCard(r, isHead, deptColor, teamSize) {
+    const task = openTaskOf(r.id);
+    const st = empState(r, task);
+    const work = task ? `<div class="emp-work"><b>ماسك:</b> ${esc(task.title)}</div>`
+      : r.lastDel ? `<div class="emp-work"><b>آخر شغل:</b> ${esc(r.lastDel.title || "")}</div>`
+      : `<div class="emp-work is-empty">لسه مامسكش شغل</div>`;
+    const bits = [];
+    if (isHead && teamSize) bits.push(`بيتابع ${arNum(teamSize)} موظفين`);
+    if (r.lastDel) bits.push(`آخر مخرج ${ago(r.lastDel.at)}`);
+    else bits.push("مفيش مخرج لسه");
+    const sc = schedLine(r);
+    if (sc) bits.push(sc);
+    return `<article class="emp${isHead ? " emp-head" : ""}" data-role="${esc(r.id)}" style="--dc:${deptColor}">
+      <span class="emp-badge"><span class="emp-ic">${roleIcon(r.id)}</span><i class="emp-dot ${st.k}"></i></span>
+      <div class="emp-main">
+        <div class="emp-row">
+          <span class="emp-name">${esc(r.name)}</span>
+          ${isHead ? `<span class="ribbon">رئيس القسم</span>` : ""}
+          <span class="chip ${st.cls}"><i class="dot"></i>${st.label}</span>
+        </div>
+        <div class="emp-role">${esc(r.does || "")}</div>
+        ${work}
+        <div class="emp-meta">${bits.map(esc).join(" · ")}</div>
+      </div>
+    </article>`;
+  }
+
   function renderTeam(main, roles) {
-    const depts = (APP.data.state.departments || []).map(d => d.id);
-    const groups = {};
-    roles.forEach(r => { (groups[r.dept] = groups[r.dept] || []).push(r); });
-    const order = depts.concat(Object.keys(groups).filter(k => !depts.includes(k)));
-    let h = "";
-    order.forEach(id => {
-      const list = groups[id]; if (!list || !list.length) return;
-      const dept = (APP.data.state.departments || []).find(d => d.id === id);
-      h += `<section class="sec"><div class="sec-head"><h2>${esc(dept ? dept.name : id)}</h2><span class="count">${arNum(list.length)}</span></div>`;
-      list.forEach(r => {
-        h += `<article class="card tap agent-card" data-role="${esc(r.id)}">
-          <div class="av" style="${avStyle(r.id)};font-weight:800;font-size:18px">${initial(r.id, r.name)}</div>
-          <div class="body">
-            <div class="row1"><span class="nm">${esc(r.name)}</span>
-              <span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}"><i class="dot"></i>${STATUS_AR[r.status] || r.status}</span>
-            </div>
-            <div class="task">${esc(r.task || r.does)}</div>
-            <div class="meta">${r.lastDel ? `<span>آخر مخرج ${ago(r.lastDel.at)}</span>` : `<span>مفيش مخرج لسه</span>`}${r.at ? `<span>· آخر حركة ${ago(r.at)}</span>` : ""}</div>
-          </div>
-        </article>`;
-      });
-      h += `</section>`;
+    const st = APP.data.state;
+    const deps = (st.departments || []).filter(d => d && d.name);
+    const working = roles.filter(r => r.status === "working").length;
+    const dels = (st.deliverables || []).length;
+
+    let h = `<section class="org-hero">
+      <div class="org-hero-top"><span class="org-eyebrow">الهيكل التنظيمي</span>
+        <span class="org-live"><i></i>${arNum(working)} شغالين</span></div>
+      <h2 class="org-name">${esc(COMPANY.name)}</h2>
+      <div class="org-metrics">
+        <div class="om"><b>${arNum(roles.length)}</b><span>موظف</span></div>
+        <div class="om"><b>${arNum(deps.length)}</b><span>أقسام</span></div>
+        <div class="om"><b>${arNum(dels)}</b><span>مخرج</span></div>
+      </div>
+    </section>`;
+
+    h += `<div class="org-chief">
+      <span class="chief-badge">${esc(COMPANY.chief.slice(0, 1))}</span>
+      <div class="chief-txt"><div class="chief-name">${esc(COMPANY.chief)}</div><div class="chief-role">${esc(COMPANY.chiefRole)}</div></div>
+      <span class="chip gold">المالك</span>
+    </div>`;
+
+    h += `<div class="org-depts">`;
+    deps.forEach(dep => {
+      const meta = DEPT_META[dep.id] || DEPT_META.main;
+      const list = roles.filter(r => r.dept === dep.id);
+      if (!list.length) return;
+      const headId = headIdOf(dep);
+      const members = headId ? list.filter(r => r.id !== headId) : list;
+      const headRole = headId ? list.find(r => r.id === headId) : null;
+      const busy = list.filter(r => empState(r, openTaskOf(r.id)).k === "working").length;
+      h += `<section class="dept" data-dept="${esc(dep.id)}" style="--dc:${meta.color};--dc-soft:${meta.soft};--dc-line:${meta.line}">
+        <header class="dept-top">
+          <span class="dept-mark">${DEPT_ICON[dep.id] || DEPT_ICON.main}</span>
+          <div class="dept-id"><h3>${esc(dep.name)}</h3><p>${esc(meta.fn)}</p></div>
+          <span class="dept-count">${arNum(list.length)} موظفين</span>
+        </header>
+        <div class="dept-now">${busy ? `<b>${arNum(busy)} شغالين</b> · ` : ""}${esc(dep.now || "شغال على شغل القسم.")}</div>`;
+      if (headRole) {
+        h += empCard(headRole, true, meta.color, members.length);
+      } else {
+        /* القسم الرئيسي تابع لرئيس الشركة نفسه */
+        h += `<div class="emp emp-head emp-chief" style="--dc:${meta.color}">
+          <span class="emp-badge chief"><span class="emp-ic">${esc(COMPANY.chief.slice(0, 1))}</span></span>
+          <div class="emp-main">
+            <div class="emp-row"><span class="emp-name">${esc(COMPANY.chief)}</span><span class="ribbon">رئيس القسم</span></div>
+            <div class="emp-role">رئيس الشركة · القسم الرئيسي تابع له مباشرة</div>
+            <div class="emp-meta">بيتبع ${arNum(list.length)} موظفين</div>
+          </div></div>`;
+      }
+      h += `<div class="emp-list">${members.map(r => empCard(r, false, meta.color)).join("")}</div>
+      </section>`;
     });
+    h += `</div>`;
+
     main.innerHTML = h || `<div class="empty"><div class="ic">👥</div><p>مفيش فريق لسه.</p></div>`;
     wire(main);
   }
@@ -331,6 +465,7 @@
     const dels = r.dels.slice().reverse().slice(0, 5);
     let h = `<div class="sh-head"><div class="av" style="${avStyle(r.id)};font-weight:800;font-size:20px">${initial(r.id, r.name)}</div>
       <div style="min-width:0"><h2>${esc(r.name)}</h2><p>${esc(dept ? dept.name : "")} · ${esc(r.does)}</p></div></div>`;
+    h += `<div class="sh-row"><span class="k">يتبع</span><span class="v">${esc(chiefOf(id))}</span></div>`;
     h += `<div class="sh-row"><span class="k">الحالة</span><span class="v"><span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}">${STATUS_AR[r.status] || r.status}</span></span></div>`;
     if (r.task) h += `<div class="sh-row"><span class="k">الشغل الحالي</span><span class="v">${esc(r.task)}</span></div>`;
     if (r.detail) h += `<div class="sh-row"><span class="k">آخر تفصيل</span><span class="v">${esc(r.detail)}</span></div>`;
@@ -359,7 +494,7 @@
   }
 
   function wire(root) {
-    root.querySelectorAll("[data-role]").forEach(n => { n.onclick = () => roleSheet(n.dataset.role); });
+    root.querySelectorAll("[data-role]").forEach(n => { n.onclick = (e) => { e.stopPropagation(); roleSheet(n.dataset.role); }; });
     root.querySelectorAll("[data-dec]").forEach(n => { n.onclick = () => decSheet(Number(n.dataset.dec)); });
     root.querySelectorAll("[data-dept]").forEach(n => { n.onclick = () => deptSheet(n.dataset.dept); });
   }
