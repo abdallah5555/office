@@ -1,5 +1,11 @@
 [
  {
+  "number": 71,
+  "title": "done | visual-check-rtl-rule | https://github.com/abdallah5555/office/issues/42 | 2026-12-22T05:10:00+02:00",
+  "state": "open",
+  "created_at": "2026-12-22T03:10:44Z"
+ },
+ {
   "number": 70,
   "title": "done | rename-boundary-audit | https://files.instinct.com/aptbp4jj649e | 2026-12-22T05:10:00+02:00",
   "state": "open",
