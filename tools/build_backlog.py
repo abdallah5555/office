@@ -102,22 +102,14 @@ def main():
         link = next((x.get("link") for x in reversed(its) if x.get("link")), prev.get("link"))
         if link and not str(link).startswith("http"):
             link = None
-        status = prev.get("status", "open")
-        if kinds and kinds[-1] == "bounce":
-            status = "working"
-            prev["bounced_by"] = "office"
-        elif "reviewed" in kinds:
+        # الحالة بتيجي من قرار المراجع (sync_issues) — عنوان الـissue مش مصدر حالة
+        status = prev.get("status") or ("review" if link else "open")
+        if prev.get("review_status") == "approved":
             status = "done"
         elif prev.get("bounced_by"):
             status = "working"
-        elif "done" in kinds:
-            if not link:
-                status = "working"
-                prev.setdefault("needs", "المخرج مش لينك — محتاج دليل يتفتح")
-            else:
-                status = "done" if prev.get("pre_review_rule") else "review"
-        elif "task" in kinds:
-            status = "open"
+        elif status == "done":
+            status = "review"
         when = next((x.get("when") for x in reversed(its) if x.get("when")), prev.get("done_at"))
         t = {"id": tid,
              "title": arabic_title(tid, last.get("body"), prev.get("title")),
@@ -127,6 +119,9 @@ def main():
              "acceptance": prev.get("acceptance") or DEFAULT_ACC,
              "why": prev.get("why") or "اتفتحت من issue رقم %s" % last.get("number"),
              "sources": prev.get("sources") or ["https://github.com/abdallah5555/office/issues/%s" % last.get("number")]}
+        for k in ("review_status", "reviewed_by", "reviewed_at"):
+            if prev.get(k) is not None:
+                t[k] = prev[k]
         for k in KEEP:
             if prev.get(k) is not None:
                 t[k] = prev[k]

@@ -58,6 +58,11 @@ def main():
 
     issue_numbers = {i.get("number") for i in issues}
     issue_by_task = {}
+    for tid, entries in tasks.items():
+        for _owner, t in entries:
+            if t.get("status") == "done" and t.get("review_status") != "approved":
+                problems.append(f"J. «{tid}» خلصت من غير قرار مراجع (review_status = {t.get('review_status')})")
+
     for i in issues:
         if i.get("task_id"):
             issue_by_task.setdefault(i["task_id"], []).append(i)
