@@ -1,5 +1,18 @@
 [
  {
+  "number": 72,
+  "title": "bounce | claim-guard | السبب: اللينك ddq96ph27b6c مشترك مع مهام تانية، والمطلوب نسخة بمعرّفها",
+  "state": "open",
+  "created_at": "2026-12-22T03:35:28Z",
+  "body": "المرجّع: المكتب (مش المراجع).\n\nالسبب: مخرج المهمة مسجل على نفس اللينك بتاع ٤ مهام تانية (ddq96ph27b6c)، فمينفعش يتحسب مخرج مستقل. المطلوب نسخة الملف بمعرّفها هي، واللينك يتسجل مع رقم النسخة.\n\nالحالة: شغال — أولوية أولى.",
+  "agent": null,
+  "kind": "bounce",
+  "task_id": "claim-guard",
+  "link": null,
+  "when": null,
+  "work_status": "working"
+ },
+ {
   "number": 71,
   "title": "done | visual-check-rtl-rule | https://github.com/abdallah5555/office/issues/42 | 2026-12-22T05:10:00+02:00",
   "state": "open",
