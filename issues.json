@@ -25,7 +25,11 @@
   "link": "https://github.com/abdallah5555/office/issues/42",
   "when": "2026-12-22T05:10:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "اللينك مش المخرج، والتغيير نفسه مش في الريبو.",
+   "at": "2026-12-22T03:59:22Z"
+  }
  },
  {
   "number": 70,
@@ -39,7 +43,11 @@
   "link": "https://files.instinct.com/aptbp4jj649e",
   "when": "2026-12-22T05:10:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:21Z"
+  }
  },
  {
   "number": 69,
@@ -81,7 +89,11 @@
   "link": "https://files.instinct.com/9zvxevxrsmzt",
   "when": "2026-12-22T07:05:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "الجرد على ٣٣ قاعدة، ودفتر القواعد بقى ٣٤.",
+   "at": "2026-12-22T04:24:33Z"
+  }
  },
  {
   "number": 66,
@@ -95,7 +107,11 @@
   "link": "https://files.instinct.com/4rclfzyu30de",
   "when": "2026-12-22T05:03:47+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:24Z"
+  }
  },
  {
   "number": 65,
@@ -109,7 +125,11 @@
   "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
   "when": "2026-12-22T05:03:32+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:24Z"
+  }
  },
  {
   "number": 64,
@@ -137,7 +157,11 @@
   "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
   "when": "2026-12-22T01:22:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:25Z"
+  }
  },
  {
   "number": 62,
@@ -165,7 +189,11 @@
   "link": "https://zewoo.pages.dev/photo-credits",
   "when": "2026-12-22T01:20:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "اللينك مش مخرج. `zewoo.pages.dev/photo-credits` بيفتح شاشة «بنفتح التطبيق…»، يعني صفحة من التطبيق مش تقرير تدقيق، ومفيش أي حاجة مكتوبة عن اللي بقى صح.",
+   "at": "2026-12-22T03:59:14Z"
+  }
  },
  {
   "number": 60,
@@ -179,7 +207,11 @@
   "link": "https://files.instinct.com/un201wl1isb6",
   "when": "2026-12-22T01:16:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:25Z"
+  }
  },
  {
   "number": 59,
@@ -193,7 +225,11 @@
   "link": "https://files.instinct.com/ddq96ph27b6c",
   "when": "2026-12-22T03:15:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "اللينك مش المخرج. `ddq96ph27b6c` صفحة الحواجز الخمسة، ومفيش فيها `number_source_guard` ولا `banned_values.py`.",
+   "at": "2026-12-22T04:24:53Z"
+  }
  },
  {
   "number": 58,
@@ -207,7 +243,11 @@
   "link": "https://files.instinct.com/3vgdi7vj45wx",
   "when": "2026-12-22T03:15:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "نفس مخرج #4.",
+   "at": "2026-12-22T04:24:48Z"
+  }
  },
  {
   "number": 57,
@@ -235,7 +275,11 @@
   "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
   "when": "2026-12-22T01:15:02+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:40:21Z"
+  }
  },
  {
   "number": 55,
@@ -263,7 +307,11 @@
   "link": "https://files.instinct.com/i9den4vy305m",
   "when": "2026-12-22T01:14:01+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:32Z"
+  }
  },
  {
   "number": 53,
@@ -277,7 +325,11 @@
   "link": "https://files.instinct.com/8qsfj2ge9v9e",
   "when": "2026-12-22T01:13:04+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:32Z"
+  }
  },
  {
   "number": 52,
@@ -291,7 +343,11 @@
   "link": "https://files.instinct.com/v5hcem6bewzu",
   "when": "2026-12-22T01:15:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:29Z"
+  }
  },
  {
   "number": 51,
@@ -305,7 +361,11 @@
   "link": "https://files.instinct.com/70se0josz105",
   "when": "2026-12-22T00:25:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:28Z"
+  }
  },
  {
   "number": 50,
@@ -319,7 +379,11 @@
   "link": "https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
   "when": "2026-12-22T00:13:13+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:54Z"
+  }
  },
  {
   "number": 49,
@@ -333,7 +397,11 @@
   "link": "https://files.instinct.com/3vgdi7vj45wx",
   "when": "2026-12-22T01:10:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "اللينك مش المخرج. `3vgdi7vj45wx` ده دفتر قواعد الشركة، ومفيش فيه أي حاجة عن إصلاح تحويل الفحص البصري.",
+   "at": "2026-12-22T04:24:49Z"
+  }
  },
  {
   "number": 48,
@@ -347,7 +415,11 @@
   "link": "https://files.instinct.com/ddq96ph27b6c",
   "when": "2026-12-22T00:54:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:52Z"
+  }
  },
  {
   "number": 47,
@@ -375,7 +447,11 @@
   "link": "https://files.instinct.com/3vgdi7vj45wx",
   "when": "2026-12-22T00:52:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "bounced",
+   "reason": "نفس مخرج #4، ونفس النقص.",
+   "at": "2026-12-22T04:24:47Z"
+  }
  },
  {
   "number": 45,
@@ -403,7 +479,11 @@
   "link": "https://files.instinct.com/062mpxoy9k4d",
   "when": "2026-12-21T22:28:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:24:27Z"
+  }
  },
  {
   "number": 43,
@@ -417,7 +497,11 @@
   "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
   "when": "2026-12-21T22:23:00+02:00",
   "work_status": "review",
-  "review": null
+  "review": {
+   "decision": "approved",
+   "reason": "",
+   "at": "2026-12-22T04:25:03Z"
+  }
  },
  {
   "number": 42,
