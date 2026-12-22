@@ -88,5 +88,16 @@ python3 tools/office.py show
 | `tools/check_state.py` | مخرج من غير لينك، ودور مكتوب «شغال» وآخر مخرج له قديم | قبل أي كتابة في `state.json` |
 | `tools/check_delivery.py` | ملف اتبعت قبل كده بالبايت، اسم براند غلط، نص مكسور | قبل أي تسليم |
 | `tools/check_claims.py` | ادعاء «أول» أو «وحيد» أو «محدش بيعملها» من غير دليل في نفس السطر أو السطرين اللي بعده | قبل أي محتوى بيتنشر للناس |
+| `tools/check_sql.py` | `select *` في استعلام بيرجّع صفوف، و`set role` من غير `reset role;` في نفس الملف | قبل أي ملف ميجريشن أو SQL |
+| `tools/banned_values.py` | القيم القديمة اللي اتغيرت (النسبة القديمة للعمولة، عدد المحلات الغلط، ٧ كم كحد) | قبل أي نص بيتنشر فيه رقم |
+| `tools/check_publish.py` | «اتنشر» من غير مقارنة بصمة الجافاسكريبت اللي الموقع بيخدمه بالبناء الجديد | قبل ما حد يقول اتنشر |
+
+تشغيل الحاجزين الجداد لوحدهم:
+
+    python3 tools/check_sql.py path/to/migration.sql
+    python3 tools/banned_values.py path/to/post.md      # --list يعرض القيم الممنوعة وسندها
+    python3 tools/check_publish.py --url https://example.pages.dev/ --built-dir dist
+
+الاتنين شغالين جوه `check_all.py` كمان: `check_sql.py` على أي ملف `.sql`، و`banned_values.py` على كل ملف بيتسلّم.
 
 كل حاجز بيتجرب على نصوص سليمة الأول قبل ما يتفرض على الفريق — `check_claims.py` عدّى على ٦ ملفات سليمة (README, decisions, team, free-services, lessons, conflicts) وعلى نص بوست نضيف، ومسك نموذج فيه ادعاءين من غير دليل.

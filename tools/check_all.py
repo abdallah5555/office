@@ -36,6 +36,9 @@ def main():
     ap.add_argument("--state", default=None, help="مسار state.json لفحص صفحة المكتب")
     ap.add_argument("--ledger", default=None, help="ليدجر check_delivery")
     ap.add_argument("--issue-title", default=None, help="عنوان الـissue اللي هيتفتح")
+    ap.add_argument("--publish-url", default=None, help="لينك الموقع اللي المفروض يتأكد إنه اتنشر")
+    ap.add_argument("--publish-dir", default=None, help="مجلد البناء الجديد (dist) للمقارنة")
+    ap.add_argument("--publish-expect", default=None, help="نص لازم يظهر على الموقع")
     ap.add_argument("--issue-body", default=None, help="ملف جسم الـissue")
     ap.add_argument("--url", default=None, help="لينك الصفحة لفحص النص المقطوع")
     ap.add_argument("--number-context", type=int, default=1,
@@ -55,6 +58,14 @@ def main():
         number_args = list(args.files) + ["--context", str(args.number_context)]
         if run("number_source_guard.py", number_args) != 0:
             failures.append("أرقام من غير سند (number_source_guard)")
+        sql_files = [f for f in args.files if f.lower().endswith(".sql")]
+        if sql_files:
+            if run("check_sql.py", sql_files) != 0:
+                failures.append("SQL (check_sql)")
+        else:
+            print("\n--- check_sql.py ---\nمفيش ملفات .sql — اتخطى.")
+        if run("banned_values.py", list(args.files)) != 0:
+            failures.append("قيم قديمة (banned_values)")
     else:
         print("مفيش ملفات للتسليم، اتخطى فحص الملفات.")
 
@@ -80,6 +91,10 @@ def main():
             print((res.stdout or "").strip())
             if res.returncode != 0:
                 failures.append("النص المقطوع (الفحص البصري)")
+
+    if args.publish_url:
+        if run("check_publish.py", ["--url", args.publish_url] + (["--built-dir", args.publish_dir] if args.publish_dir else []) + (["--expect", args.publish_expect] if args.publish_expect else [])) != 0:
+            failures.append("النشر (check_publish)")
 
     if args.issue_title or args.issue_body:
         if not (args.issue_title and args.issue_body):
