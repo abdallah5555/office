@@ -16,7 +16,10 @@
     { id: "checker",    name: "الفحص الشامل", title: "بيفحص الشغل بعد التسليم", emoji: "🧪", shirt: "#7a8a3f", skin: "#c98b5e", live: true, dept: "zewoo" },
     { id: "rival",      name: "فاحص المنافسين", title: "بيتابع المنافسين ويقارن", emoji: "🥊", shirt: "#9e5b2f", skin: "#d9a074", live: true, dept: "zewoo" },
     { id: "dev",        name: "تطوير الشركة", title: "بيطوّر الشغل والقواعد", emoji: "🧩", shirt: "#4f7a5a", skin: "#e8b48a", live: true, dept: "company-dev" },
-    { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" }
+    { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" },
+    { id: "review", name: "المراجع", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#3f5f8a", skin: "#e8b48a", live: true, dept: "main" },
+    { id: "ops", name: "أوبس", title: "السجل والصلاحيات", emoji: "🗃️", shirt: "#2f6f9e", skin: "#d9a074", live: true, dept: "main" },
+    { id: "prospector", name: "الباحث عن العملاء", title: "بيلاقي محلات حقيقية بأرقامها", emoji: "🔖", shirt: "#9e5b2f", skin: "#e8b48a", live: true, dept: "zewoo" }
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
   function layoutRoster() {
@@ -46,7 +49,10 @@
     "checker": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
     "rival": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
     "dev": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
-    "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه."
+    "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه.",
+    "review": "بيراجع مخرجات كل الأقسام بسياق نضيف قبل ما توصل لعبدالله.",
+    "ops": "بيسجل كل خطوة، وبيمسك جدول صلاحيات كل موظف.",
+    "prospector": "بيلاقي محلات حقيقية في المنطقة ويجيب رقمها من مصادر مفتوحة، من غير ما يكلّم حد."
 };
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
