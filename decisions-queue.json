@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated_at": "2026-12-22T02:48:36.821Z",
+ "updated_at": "2026-12-22T02:49:34Z",
  "items": [
   {
    "id": "dec-mxy3tzld-eo4z6",
@@ -11,7 +11,8 @@
    "answer": "تجربة QUEUE_KEY",
    "at": "2026-12-22T02:48:35.185Z",
    "received_at": "2026-12-22T02:48:35.185Z",
-   "status": "new"
+   "status": "written",
+   "written_at": "2026-12-22T02:49:34Z"
   },
   {
    "id": "dec-mxy3u0pd-xksw1",
@@ -22,7 +23,8 @@
    "answer": "w",
    "at": "2026-12-22T02:48:36.625Z",
    "received_at": "2026-12-22T02:48:36.625Z",
-   "status": "new"
+   "status": "written",
+   "written_at": "2026-12-22T02:49:34Z"
   }
  ]
 }
