@@ -11,8 +11,9 @@ ACCOUNT=1f30ccf3d8d7bbf5ee70ce709d28d4eb
 PW_FILE=/home/sandbox/.vault/item-27663b/password
 
 echo "== ١) بناء"
-bash tools/build.sh || { echo "فشل البناء"; exit 1; }
-BUILD=$(grep -o '"build":"[^"]*"' dist/index.html 2>/dev/null | head -1 | cut -d'"' -f4)
+BUILD=$(bash tools/build.sh | awk '/build id/{print $3}') || { echo "فشل البناء"; exit 1; }
+[ -z "$BUILD" ] && { echo "مفيش build id"; exit 1; }
+echo "build: $BUILD"
 
 echo "== ٢) نشر"
 CLOUDFLARE_API_TOKEN="$(cat $TOKEN_FILE)" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
