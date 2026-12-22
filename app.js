@@ -931,8 +931,19 @@
     return (BACKLOG.queues && BACKLOG.queues[agent]) || [];
   }
 
+  /* حالات الشغل: مفتوحة → شغال → مراجعة → خلصت (المراجع بس بيقفل) */
+  const TASK_STATUS_AR = { open: "مفتوحة", working: "شغال", review: "في المراجعة", done: "خلصت" };
+  function taskStatusAr(t) { return TASK_STATUS_AR[(t && t.status) || "open"] || "مفتوحة"; }
+  function inReview(t) { return !!t && t.status === "review"; }
+  /* المرجوع من المراجعة بييجي أول الطابور */
+  function queueFirst(agentId) {
+    return backlogQueue(agentId)
+      .filter(t => t && t.status !== "done" && t.status !== "review")
+      .sort((a, b) => (a.bounced_by === "review" ? 0 : 1) - (b.bounced_by === "review" ? 0 : 1));
+  }
+
   function roleTask(roleId) {
-    const q = backlogQueue(roleId).filter(t => t && t.status !== "done");
+    const q = queueFirst(roleId);
     if (!q.length) return { now: null, next: null };
     return { now: q[0], next: q[1] || null };
   }
@@ -974,6 +985,7 @@
           <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
           <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "الجدولة الجاية: مش معروف" : schedLine(r.id).text)}</div>
           <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
+        ${task.now && task.now.bounced_by === "review" ? `<div class="c-task" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(task.now.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
           <div class="c-task-next">${esc(task.next ? "اللي بعده: " + task.next.title : "")}</div>
           <div class="c-when">${esc(dataUnknown() ? "آخر حدث: مش معروف" : eventLine(act))}</div>
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
@@ -1155,6 +1167,7 @@
         <div class="dc-task">${esc(count)}</div>
         <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "" : schedLine(r.id).text)}</div>
         <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
+        ${task.now && task.now.bounced_by === "review" ? `<div class="c-task" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(task.now.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
         <div class="c-when">${esc(dataUnknown() ? "" : eventLine(act))}</div>
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
@@ -1328,10 +1341,15 @@
         <div class="stat"><b>${doneToday}</b><span>خلصت النهاردة</span></div>
         <div class="stat"><b>${st.updated_at ? esc(relAr(st.updated_at)) : "—"}</b><span>آخر تحديث</span></div>
       </div>
+      ${(role.live ? backlogQueue(id).filter(inReview) : []).length ? `<p class="sh-sub">في المراجعة</p>
+      <ul class="timeline">
+        ${backlogQueue(id).filter(inReview).slice(0, 3).map(t => `<li><div class="tl-title">${esc(t.title)} <span style="color:#b23a2e;font-weight:700">· ${esc(taskStatusAr(t))}</span></div></li>`).join("")}
+      </ul>` : ""}
       <p class="sh-sub">الطابور</p>
       <ul class="timeline">
-        ${(role.live ? backlogQueue(id).filter(t => t && t.status !== "done").slice(0, 4) : []).map(t => `<li>
-          <div class="tl-title">${esc(t.title)}</div>
+        ${(role.live ? queueFirst(id).slice(0, 4) : []).map(t => `<li>
+          <div class="tl-title">${esc(t.title)}${t.priority ? ` <span style="color:#b23a2e;font-weight:700">· ${esc(t.priority)}</span>` : ""}</div>
+          ${t.bounced_by === "review" ? `<div class="tl-detail" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(t.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
           ${(t.acceptance || []).length ? `<div class="tl-detail">${esc((t.acceptance || []).slice(0, 2).join(" · "))}</div>` : ""}
         </li>`).join("") || `<li><div class="tl-title" style="color:#7b8798;font-weight:600">مفيش مهمة في الطابور</div></li>`}
       </ul>
