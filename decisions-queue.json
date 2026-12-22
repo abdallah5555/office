@@ -1,5 +1,17 @@
 {
  "v": 1,
- "updated_at": "2026-12-22T01:47:00Z",
- "items": []
+ "updated_at": "2026-12-22T02:48:35.364Z",
+ "items": [
+  {
+   "id": "dec-mxy3tzld-eo4z6",
+   "type": "decision",
+   "from": "zewoo-office",
+   "by": "اختبار",
+   "title": "اختبار قفل مسار الكتابة — يتشال",
+   "answer": "تجربة QUEUE_KEY",
+   "at": "2026-12-22T02:48:35.185Z",
+   "received_at": "2026-12-22T02:48:35.185Z",
+   "status": "new"
+  }
+ ]
 }
