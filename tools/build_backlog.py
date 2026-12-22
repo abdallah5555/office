@@ -46,8 +46,11 @@ def clamp(value):
     return to_cairo(now) if out > to_cairo(now) else out
 
 
+GENERIC = {"المخرج", "التقرير", "الملف", "الشغل", "النتيجة"}
+
+
 def arabic_title(task_id, body, old_title):
-    if old_title and re.search(r"[\u0600-\u06FF]", old_title):
+    if old_title and re.search(r"[\u0600-\u06FF]", old_title) and old_title.strip() not in GENERIC and len(old_title.strip()) >= 12:
         return old_title
     line = (body or "").strip().split("\n")[0]
     line = re.sub(r"\*\*|__|`+|^#+\s*", "", line).strip()
@@ -119,6 +122,9 @@ def main():
              "acceptance": prev.get("acceptance") or DEFAULT_ACC,
              "why": prev.get("why") or "اتفتحت من issue رقم %s" % last.get("number"),
              "sources": prev.get("sources") or ["https://github.com/abdallah5555/office/issues/%s" % last.get("number")]}
+        t.setdefault("review_status", "pending")
+        t.setdefault("reviewed_by", None)
+        t.setdefault("reviewed_at", None)
         for k in ("review_status", "reviewed_by", "reviewed_at"):
             if prev.get(k) is not None:
                 t[k] = prev[k]
