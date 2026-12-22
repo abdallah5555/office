@@ -43,6 +43,7 @@
     note: { t: "ملاحظة", cls: "" }, meeting: { t: "اجتماع", cls: "navy" }
   };
   const STALE_MIN = 30;
+  const STALE_DATA_MIN = 360; // البانر بتاع الداتا: ٦ ساعات، مش ٣٠ دقيقة
 
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -81,6 +82,7 @@
     return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(d);
   }
   const isStale = iso => { const t = Date.parse(iso); return t ? (Date.now() - t) / 60000 > STALE_MIN : false; };
+  const staleData = iso => { const t = Date.parse(iso); return t ? (Date.now() - t) / 60000 > STALE_DATA_MIN : false; };
 
   /* ---------- قراءة البيانات ---------- */
   async function loadData(force) {
@@ -209,7 +211,7 @@
     // بانر
     const banner = $("#banner");
     if (!navigator.onLine) { banner.hidden = false; banner.className = "banner off"; banner.innerHTML = "مفيش نت — بتشوف آخر نسخة محفوظة"; }
-    else if (APP.fromCache || isStale(st.updated_at)) { banner.hidden = false; banner.className = "banner"; banner.innerHTML = `آخر تحديث ${ago(st.updated_at)} — البيانات ممكن تكون قديمة`; }
+    else if (APP.fromCache || staleData(st.updated_at)) { banner.hidden = false; banner.className = "banner"; banner.innerHTML = `آخر تحديث ${ago(st.updated_at)} — البيانات ممكن تكون قديمة`; }
     else banner.hidden = true;
 
     const pending = openDecisions().length;
@@ -249,6 +251,12 @@
   const IY = (x, y) => (x + y) * KY;
   const r1 = n => Math.round(n * 1000) / 1000;
 
+  function shortOf(r) {
+    if (ROLE_SHORT[r.id]) return ROLE_SHORT[r.id];
+    const d = String(r.does || "").replace(/\.$/, "").trim();
+    const first = d.split(/[،,]/)[0];
+    return first.length > 24 ? first.slice(0, 24) : first;
+  }
   function hallMeta(dep, i) {
     const m = DEPT_META[dep.id];
     if (m) return { color: m.color, soft: m.soft };
@@ -293,57 +301,61 @@
     const n = members.length || 1;
     const g = hallGrid(n);
     const C = g.c, R = g.r, wh = 0.95, slab = 0.30;
-    const padX = 0.62, padTop = 0.42, padBottom = 0.42;
-    const vbX = Math.min(IX(0, R), IX(C, 0)) - padX;
-    const vbW = (C + R) * 0.866 + padX * 2;
+    const GS = 1.3;                      // مسافة الخلية: مساحة أكبر بين المكاتب
+    const CW = (C - 1) * GS + 1, RH = (R - 1) * GS + 1;
+    const padX = 0.62, padTop = n > 4 ? 1.5 : 0.5, padBottom = 0.42;
+    let vbX = Math.min(IX(0, RH), IX(CW, 0)) - padX;
+    let vbW = (CW + RH) * 0.866 + padX * 2;
+    const MIN_W = 5.2;
+    if (vbW < MIN_W) { vbX -= (MIN_W - vbW) / 2; vbW = MIN_W; }
     const vbY = -wh - padTop;
-    const vbH = (C + R) * KY + wh + padTop + padBottom;
+    const vbH = (CW + RH) * KY + wh + padTop + padBottom;
     const pt = (x, y, z) => `${r1(IX(x, y))},${r1(IY(x, y) - (z || 0))}`;
     let s = "";
 
     // أرضية القاعة + سماكة البلاطة
-    const floor = [pt(0, 0), pt(C, 0), pt(C, R), pt(0, R)].join(" ");
-    const edgeL = [pt(0, R), pt(C, R), pt(C, R, -slab), pt(0, R, -slab)].join(" ");
-    const edgeR = [pt(C, 0), pt(C, R), pt(C, R, -slab), pt(C, 0, -slab)].join(" ");
+    const floor = [pt(0, 0), pt(CW, 0), pt(CW, RH), pt(0, RH)].join(" ");
+    const edgeL = [pt(0, RH), pt(CW, RH), pt(CW, RH, -slab), pt(0, RH, -slab)].join(" ");
+    const edgeR = [pt(CW, 0), pt(CW, RH), pt(CW, RH, -slab), pt(CW, 0, -slab)].join(" ");
     s += `<polygon points="${edgeL}" fill="${color}" opacity=".22"/>`;
     s += `<polygon points="${edgeR}" fill="${color}" opacity=".30"/>`;
     s += `<polygon points="${floor}" fill="${soft}" stroke="${color}" stroke-opacity=".35" stroke-width=".02"/>`;
 
     // شبكة خفيفة على الأرض
     let grid = "";
-    for (let i = 1; i < C; i++) grid += `<line x1="${r1(IX(i, 0))}" y1="${r1(IY(i, 0))}" x2="${r1(IX(i, R))}" y2="${r1(IY(i, R))}"/>`;
-    for (let j = 1; j < R; j++) grid += `<line x1="${r1(IX(0, j))}" y1="${r1(IY(0, j))}" x2="${r1(IX(C, j))}" y2="${r1(IY(C, j))}"/>`;
+    for (let i = 1; i < C; i++) grid += `<line x1="${r1(IX(i * GS, 0))}" y1="${r1(IY(i * GS, 0))}" x2="${r1(IX(i * GS, RH))}" y2="${r1(IY(i * GS, RH))}"/>`;
+    for (let j = 1; j < R; j++) grid += `<line x1="${r1(IX(0, j * GS))}" y1="${r1(IY(0, j * GS))}" x2="${r1(IX(CW, j * GS))}" y2="${r1(IY(CW, j * GS))}"/>`;
     s += `<g stroke="${color}" stroke-opacity=".13" stroke-width=".012">${grid}</g>`;
 
     // الحيطة الخلفية (الشمال والغرب)
-    const wall1 = [pt(0, 0), pt(C, 0), pt(C, 0, wh), pt(0, 0, wh)].join(" ");
-    const wall2 = [pt(0, 0), pt(0, R), pt(0, R, wh), pt(0, 0, wh)].join(" ");
+    const wall1 = [pt(0, 0), pt(CW, 0), pt(CW, 0, wh), pt(0, 0, wh)].join(" ");
+    const wall2 = [pt(0, 0), pt(0, RH), pt(0, RH, wh), pt(0, 0, wh)].join(" ");
     s += `<polygon points="${wall1}" fill="#f2ead9"/>`;
     s += `<polygon points="${wall2}" fill="#e5dac6"/>`;
-    s += `<polyline points="${pt(0, 0, wh)} ${pt(C, 0, wh)} ${pt(C, 0)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
-    s += `<polyline points="${pt(0, 0, wh)} ${pt(0, R, wh)} ${pt(0, R)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
-    s += `<polygon points="${[pt(0, 0, wh), pt(C, 0, wh), pt(0, R, wh)].join(" ")}" fill="none"/>`;
+    s += `<polyline points="${pt(0, 0, wh)} ${pt(CW, 0, wh)} ${pt(CW, 0)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
+    s += `<polyline points="${pt(0, 0, wh)} ${pt(0, RH, wh)} ${pt(0, RH)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
+    s += `<polygon points="${[pt(0, 0, wh), pt(CW, 0, wh), pt(0, RH, wh)].join(" ")}" fill="none"/>`;
 
     // شريط ذهبي على الحيطة + لوحة القسم
-    s += `<line x1="${r1(IX(0.15, 0.02))}" y1="${r1(IY(0.15, 0.02) - wh + 0.16)}" x2="${r1(IX(C - 0.15, 0.02))}" y2="${r1(IY(C - 0.15, 0.02) - wh + 0.16)}" stroke="#d9a441" stroke-width=".03" stroke-linecap="round" opacity=".75"/>`;
+    s += `<line x1="${r1(IX(0.15, 0.02))}" y1="${r1(IY(0.15, 0.02) - wh + 0.16)}" x2="${r1(IX(CW - 0.15, 0.02))}" y2="${r1(IY(CW - 0.15, 0.02) - wh + 0.16)}" stroke="#d9a441" stroke-width=".03" stroke-linecap="round" opacity=".75"/>`;
 
     // نبات في الركن
-    const px = IX(0.22, R - 0.22), py = IY(0.22, R - 0.22);
+    const px = IX(0.22, RH - 0.22), py = IY(0.22, RH - 0.22);
     s += `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="0.09" ry="0.05" fill="#b98f5e"/>`;
     s += `<ellipse cx="${r1(px)}" cy="${r1(py - 0.1)}" rx="0.11" ry="0.1" fill="#3f6f57" opacity=".85"/>`;
     s += `<ellipse cx="${r1(px - 0.05)}" cy="${r1(py - 0.16)}" rx="0.07" ry="0.07" fill="#4c856a" opacity=".8"/>`;
 
     // إضاءة من السقف + ظل تحت البلاطة
-    const gid = "hl-" + Math.round(Math.abs(IX(C, R)) * 1000);
+    const gid = "hl-" + Math.round(Math.abs(IX(CW, RH)) * 1000);
     s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient></defs>`;
-    s += `<ellipse cx="${r1(IX(C / 2, R / 2))}" cy="${r1(IY(C / 2, R / 2))}" rx="${r1((C + R) * 0.30)}" ry="${r1((C + R) * 0.17)}" fill="url(#${gid})"/>`;
+    s += `<ellipse cx="${r1(IX(CW / 2, RH / 2))}" cy="${r1(IY(CW / 2, RH / 2))}" rx="${r1((CW + RH) * 0.30)}" ry="${r1((CW + RH) * 0.17)}" fill="url(#${gid})"/>`;
 
     // المكاتب
     members.forEach((r, i) => {
       const gx = i % C, gy = Math.floor(i / C);
-      const cx = gx + 0.5, cy = gy + 0.5;
+      const cx = gx * GS + 0.5, cy = gy * GS + 0.5;
       const working = r.status === "working";
       s += `<g class="desk-hit" data-role="${esc(r.id)}" style="cursor:pointer">
         <polygon points="${[pt(cx - 0.46, cy - 0.46), pt(cx + 0.46, cy - 0.46), pt(cx + 0.46, cy + 0.46), pt(cx - 0.46, cy + 0.46)].join(" ")}" fill="rgba(255,255,255,0)"/>
@@ -357,7 +369,7 @@
       svg: `<svg class="hall-svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`,
       anchors: members.map((r, i) => {
         const gx = i % C, gy = Math.floor(i / C);
-        return { id: r.id, x: IX(gx + 0.5, gy + 0.5), y: IY(gx + 0.5, gy + 0.5) - 0.60,
+        return { id: r.id, x: IX(gx * GS + 0.5, gy * GS + 0.5), y: IY(gx * GS + 0.5, gy * GS + 0.5) - 0.60,
           off: gx === 0 ? -15 : (gx === C - 1 ? 15 : 0) };
       })
     };
@@ -368,20 +380,41 @@
     layoutOffice._t = setTimeout(layoutOffice, 120);
   });
 
-  /* المبنى: أدوار فوق بعضها، كل دور قسم بلونه — تدوس على الدور ينزّلك لقاعته */
-  function buildingBlock(depts, roles) {
-    const rows = depts.map((d, i) => ({
-      d, meta: hallMeta(d, i),
-      floor: (d.floors && d.floors.length ? d.floors[0] : i),
-      n: roles.filter(r => r.dept === d.id).length
-    })).filter(r => r.n).sort((a, b) => b.floor - a.floor);
+  function buildingBlock(halls) {
+    const rows = halls.slice().sort((a, b) => (b.floor - a.floor));
     if (!rows.length) return "";
-    const body = rows.map(r => `<button class="bf" data-dept="${esc(r.d.id)}" style="--dc:${r.meta.color};--dc-soft:${r.meta.soft}">
+    const body = rows.map(r => `<button class="bf${r.dep.id === APP.hall ? " is-active" : ""}" data-hall="${esc(r.dep.id)}" style="--dc:${r.meta.color};--dc-soft:${r.meta.soft}">
         <span class="bf-fl">${arNum(r.floor + 1)}</span>
-        <span class="bf-nm">${esc(r.d.name)}</span>
-        <span class="bf-n">${arNum(r.n)} موظف</span>
+        <span class="bf-nm">${esc(r.dep.name)}</span>
+        <span class="bf-n">${arNum(r.members.length)} موظف</span>
       </button>`).join("");
-    return `<div class="bld"><div class="bld-head"><span>المبنى</span><em>${arNum(rows.length)} أدوار · دوس على الدور</em></div>${body}</div>`;
+    return `<div class="bld"><div class="bld-head"><span>المبنى</span><em>${arNum(rows.length)} أدوار · دوس على الدور تنقلك لقاعته</em></div>${body}</div>`;
+  }
+
+  function hallMarkup(h, selected) {
+    const dep = h.dep, meta = h.meta, members = h.members;
+    const scene = hallSvg(dep, members, meta.color, meta.soft);
+    const busy = members.filter(r => r.status === "working").length;
+    return `<section class="hall" data-dept="${esc(dep.id)}" style="--dc:${meta.color};--dc-soft:${meta.soft}">
+      <button class="hall-plaque" data-dept="${esc(dep.id)}" aria-label="${esc(dep.name)}">
+        <span class="hp-mark">${esc(deptMark(dep))}</span>
+        <span class="hp-name">${esc(dep.name)}</span>
+        ${busy ? `<span class="hp-live"></span>` : ""}
+        <span class="hp-count">${arNum(members.length)} موظف</span>
+      </button>
+      <div class="hall-stage" data-vb="${scene.vb}">
+        ${scene.svg}
+        <div class="pills">${scene.anchors.map(a => {
+      const r = members.find(x => x.id === a.id);
+      const cls = r.status === "working" ? "is-working" : r.status === "waiting" ? "is-waiting" : "";
+      return `<button class="dpill ${cls}" data-role="${esc(r.id)}" data-x="${r1(a.x)}" data-y="${r1(a.y)}" data-off="${a.off || 0}" aria-label="${esc(r.name)}">
+          <i class="pd"></i>
+          <span class="pn">${esc(r.name)}</span>
+          <span class="pr">${esc(shortOf(r))}</span>
+        </button>`;
+    }).join("")}</div>
+      </div>
+    </section>`;
   }
 
   function officeScene(roles, depts, dels) {
@@ -393,35 +426,31 @@
       <div class="ns"><b>${arNum(dels)}</b><span>مخرج</span></div>
     </div>`;
 
-    h += buildingBlock(depts, roles);
+    const halls = depts.map((dep, i) => ({
+      dep, meta: hallMeta(dep, i),
+      floor: (dep.floors && dep.floors.length ? dep.floors[0] : i),
+      members: roles.filter(r => r.dept === dep.id)
+    })).filter(x => x.members.length);
+    if (!halls.length) return h + `</section>`;
+    if (!APP.hall || !halls.some(x => x.dep.id === APP.hall)) {
+      const busy = halls.find(x => x.members.some(r => r.status === "working")) || halls[0];
+      APP.hall = busy.dep.id;
+    }
+    const sel = halls.find(x => x.dep.id === APP.hall);
+
+    h += buildingBlock(halls);
     h += `<div class="office">`;
-    depts.forEach((dep, i) => {
-      const members = roles.filter(r => r.dept === dep.id);
-      if (!members.length) return;
-      const meta = hallMeta(dep, i);
-      const scene = hallSvg(dep, members, meta.color, meta.soft);
-      const busy = members.filter(r => r.status === "working").length;
-      h += `<section class="hall" data-dept="${esc(dep.id)}" style="--dc:${meta.color};--dc-soft:${meta.soft}">
-        <button class="hall-plaque" data-dept="${esc(dep.id)}" aria-label="${esc(dep.name)}">
-          <span class="hp-mark">${esc(deptMark(dep))}</span>
-          <span class="hp-name">${esc(dep.name)}</span>
-          ${busy ? `<span class="hp-live"></span>` : ""}
-          <span class="hp-count">${arNum(members.length)} موظف</span>
-        </button>
-        <div class="hall-stage" data-vb="${scene.vb}">
-          ${scene.svg}
-          <div class="pills">${scene.anchors.map(a => {
-        const r = roles.find(x => x.id === a.id);
-        const cls = r.status === "working" ? "is-working" : r.status === "waiting" ? "is-waiting" : "";
-        return `<button class="dpill ${cls}" data-role="${esc(r.id)}" data-x="${r1(a.x)}" data-y="${r1(a.y)}" data-off="${a.off || 0}" aria-label="${esc(r.name)}">
-            <i class="pd"></i>
-            <span class="pn">${esc(r.name)}</span>
-            <span class="pr">${esc(ROLE_SHORT[r.id] || "")}</span>
-          </button>`;
-      }).join("")}</div>
-        </div>
-      </section>`;
-    });
+    h += hallMarkup(sel, true);
+    const others = halls.filter(x => x !== sel);
+    if (others.length) {
+      h += `<div class="halls-mini">${others.map(x => `
+        <button class="hall-mini" data-hall="${esc(x.dep.id)}" style="--dc:${x.meta.color};--dc-soft:${x.meta.soft}">
+          <span class="hm-dot"></span>
+          <span class="hm-nm">${esc(x.dep.name)}</span>
+          <span class="hm-n">${arNum(x.members.length)} موظف</span>
+          <span class="hm-go">افتح</span>
+        </button>`).join("")}</div>`;
+    }
     h += `</div>`;
     h += `<p class="hall-hint">دوس على أي مكتب تشوف كارته من غير ما تسيب المكتب</p></section>`;
     return h;
@@ -1102,6 +1131,15 @@
     root.querySelectorAll("[data-role]").forEach(n => { n.onclick = (e) => { e.stopPropagation(); roleSheet(n.dataset.role); }; });
     root.querySelectorAll("[data-dec]").forEach(n => { n.onclick = () => decSheet(Number(n.dataset.dec)); });
     root.querySelectorAll("[data-dept]").forEach(n => { n.onclick = () => deptSheet(n.dataset.dept); });
+    root.querySelectorAll("[data-hall]").forEach(n => {
+      n.onclick = (e) => {
+        e.stopPropagation();
+        const y = window.scrollY;
+        APP.hall = n.dataset.hall;
+        render();
+        window.scrollTo(0, y);
+      };
+    });
   }
 
   function decSheet(i) {

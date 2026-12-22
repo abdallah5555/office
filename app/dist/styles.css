@@ -491,12 +491,13 @@ img{max-width:100%;display:block}
 .dpill.is-waiting .pd{background:#dcae4c}
 @keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(75,180,124,.55)}50%{box-shadow:0 0 0 4px rgba(75,180,124,0)}}
 .hall-hint{margin:5px 3px 0;font-size:10px;color:var(--faint);font-weight:700;text-align:center}
-@media (max-width:359px){
+@media (max-width:379px){
   .numstrip{padding:8px 5px;gap:3px}
   .ns b{font-size:13.5px}
   .ns span{font-size:8.5px}
-  .dpill{padding:1px 5px 2px;max-width:66px}
-  .dpill .pn{font-size:9px}
+  /* على الشاشات الضيقة: الاسم بس فوق المكتب — الوظيفة جوه كارت الموظف */
+  .dpill{padding:1px 6px 2px;max-width:74px}
+  .dpill .pn{font-size:9.4px}
   .dpill .pr{display:none}
   .hall-hint{font-size:9.5px}
 }
@@ -522,3 +523,14 @@ img{max-width:100%;display:block}
 .bf-nm{flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--navy);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bf-n{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* المبنى بيفتح القاعة: الدور المختار + سطور باقي الأقسام */
+.bf.is-active{background:linear-gradient(90deg,var(--dc-soft),#fff);border-color:var(--dc);box-shadow:0 0 0 2px var(--dc-soft)}
+.halls-mini{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.hall-mini{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:var(--shadow-sm)}
+.hall-mini:active{background:var(--dc-soft)}
+.hm-dot{width:9px;height:9px;border-radius:3px;background:var(--dc);flex:0 0 auto}
+.hm-nm{flex:1;min-width:0;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-n{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.hm-go{font-size:10px;font-weight:800;color:var(--dc);background:var(--dc-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
