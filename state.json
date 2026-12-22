@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated_at": "2026-12-22T04:53:57Z",
+  "updated_at": "2026-12-22T05:14:56Z",
   "roles": {
     "builder": {
       "detail": "",
@@ -145,7 +145,7 @@
         "note": "مفيش قياس متسجل لسه"
       },
       "name": "المعلّم",
-      "status": "working",
+      "status": "waiting",
       "updated_at": "2026-12-22T05:05:47+02:00"
     },
     "coordinator": {
