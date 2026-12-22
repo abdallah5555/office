@@ -141,7 +141,15 @@
   /* ---------- الحالة المشتقة ---------- */
   function roleView(id) {
     const st = (APP.data && APP.data.state) || {};
-    const info = ROLES[id] || { name: nameOf(id), emoji: "•", dept: "main", does: "" };
+    /* الاسم دايمًا من داتا المكتب (role_names) — ROLES مجرد احتياطي للشكل */
+    const base = ROLES[id] || {};
+    const deptRec = deptOf(id);
+    const info = {
+      name: nameOf(id) || base.name || id,
+      emoji: base.emoji || "•",
+      dept: (deptRec && deptRec.id) || base.dept || "main",
+      does: base.does || ""
+    };
     const evs = (st.events || []).filter(e => e.role === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
     const last = evs[evs.length - 1] || null;
     const dels = (st.deliverables || []).filter(d => d.by === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
@@ -734,7 +742,7 @@
     if (!evs.length) { main.innerHTML = `<div class="empty"><div class="ic">🗣️</div><p>مفيش كلام لسه.</p></div>`; return; }
     let h = `<section class="sec"><div class="card" style="padding:6px 14px">`;
     evs.slice(0, 60).forEach(e => {
-      const info = ROLES[e.role] || { name: nameOf(e.role), emoji: "•" };
+      const info = { name: nameOf(e.role) || e.role, emoji: (ROLES[e.role] || {}).emoji || "•" };
       const k = KIND[e.kind] || { t: e.kind, cls: "" };
       h += `<div class="ev ${esc(e.kind)}"><div class="dotcol"><i></i></div><div class="body">
         <div class="l1"><span class="who" style="color:${tone(e.role)}">${esc(info.name)}</span><span class="pill ${k.cls}">${esc(k.t)}</span><span class="when">${dayLabel(e.at)} ${clock(e.at)}</span></div>

@@ -105,10 +105,51 @@
     $("#main").innerHTML = `<div class="gate-msg"><h2>الجلسة انتهت</h2><p>افتح الصفحة تاني وأدخل كلمة السر.</p><button class="btn" onclick="location.href='/'">رجوع للبوابة</button></div>`;
   }
 
+  /* ---------- الأسماء من الداتا (role_names / roles / departments) ---------- */
+  function nameOf(id) {
+    if (!id) return "";
+    const st = (APP.data && APP.data.state) || {};
+    const rn = (st.role_names || {})[id];
+    if (rn) return rn;
+    const r = (st.roles || {})[id];
+    if (r && r.name) return r.name;
+    if (ROLES[id] && ROLES[id].name) return ROLES[id].name;
+    const bl = (APP.data && APP.data.backlog) || {};
+    return (bl.agentNames || {})[id] || id;
+  }
+  function roleKnown(id) {
+    if (!id) return false;
+    const st = (APP.data && APP.data.state) || {};
+    return !!((st.roles || {})[id] || (st.role_names || {})[id] || ROLES[id]);
+  }
+  /* المكتب بيكتب أحيانًا ids إنجليزي جوه نص التفصيل (زي «اجتماع مع: builder, content»).
+     بنعرّبها وقت العرض بس، من غير ما نلمس الداتا نفسها. */
+  function arDetail(t) {
+    const txt = String(t || "");
+    return txt.replace(/اجتماع مع:\s*([A-Za-z][A-Za-z0-9_-]*(?:\s*,\s*[A-Za-z][A-Za-z0-9_-]*)*)/g,
+      (m, list) => "اجتماع مع: " + list.split(",").map(x => nameOf(x.trim()) || x.trim()).join("، "));
+  }
+  function deptOf(roleId) {
+    const st = (APP.data && APP.data.state) || {};
+    const deps = st.departments || [];
+    const byMember = deps.find(d => d && ((d.members || []).includes(roleId) || d.head === roleId));
+    if (byMember) return byMember;
+    const rid = (ROLES[roleId] || {}).dept;
+    return deps.find(d => d && d.id === rid) || null;
+  }
+
   /* ---------- الحالة المشتقة ---------- */
   function roleView(id) {
     const st = (APP.data && APP.data.state) || {};
-    const info = ROLES[id] || { name: id, emoji: "•", dept: "main", does: "" };
+    /* الاسم دايمًا من داتا المكتب (role_names) — ROLES مجرد احتياطي للشكل */
+    const base = ROLES[id] || {};
+    const deptRec = deptOf(id);
+    const info = {
+      name: nameOf(id) || base.name || id,
+      emoji: base.emoji || "•",
+      dept: (deptRec && deptRec.id) || base.dept || "main",
+      does: base.does || ""
+    };
     const evs = (st.events || []).filter(e => e.role === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
     const last = evs[evs.length - 1] || null;
     const dels = (st.deliverables || []).filter(d => d.by === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
@@ -465,7 +506,7 @@
             <span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}"><i class="dot"></i>${STATUS_AR[r.status] || r.status}</span>
           </div>
           ${r.task ? `<div class="task">${esc(r.task)}</div>` : ""}
-          ${r.detail ? `<div class="meta">${esc(r.detail)}</div>` : ""}
+          ${r.detail ? `<div class="meta">${esc(arDetail(r.detail))}</div>` : ""}
           <div class="meta">
             ${r.at ? `<span>${ago(r.at)}</span>` : ""}
             ${r.eta != null && r.status === "working" ? `<span>· باقي ${arNum(r.eta)} دقيقة</span>` : ""}
@@ -506,7 +547,7 @@
   }
 
   function outCard(d) {
-    const named = (ROLES[d.by] && ROLES[d.by].name) || (d.byName && d.byName !== "غير معروف" ? d.byName : "") || (ROLES[d.by] ? "" : "");
+    const named = nameOf(d.by) || (d.byName && d.byName !== "غير معروف" ? d.byName : "");
     const link = d.link ? `<a class="go" href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="افتح">↗</a>` : "";
     return `<article class="out"><div class="body"><div class="t">${esc(d.title || "")}</div>
       <div class="m">${named ? `<span class="pill navy">${esc(named)}</span>` : ""}<span>${dayLabel(d.at)} ${clock(d.at)}</span></div></div>${link}</article>`;
@@ -559,16 +600,16 @@
   function headIdOf(dep) {
     if (!dep || dep.id === "main") return null;
     const hid = dep.head;
-    return hid && ROLES[hid] ? hid : null;
+    return hid && roleKnown(hid) ? hid : null;
   }
   function chiefOf(roleId) {
     const st = (APP.data && APP.data.state) || {};
-    const dep = (st.departments || []).find(d => d && d.id === (ROLES[roleId] || {}).dept);
+    const dep = deptOf(roleId);
     if (!dep) return COMPANY.chief + " · " + COMPANY.chiefRole;
     const headId = headIdOf(dep);
     if (!headId) return COMPANY.chief + " · " + COMPANY.chiefRole;
     if (headId === roleId) return COMPANY.chief + " · " + COMPANY.chiefRole;
-    return (ROLES[headId] ? ROLES[headId].name : headId) + " · رئيس " + dep.name;
+    return nameOf(headId) + " · رئيس " + dep.name;
   }
   function openTaskOf(roleId) {
     const bl = (APP.data && APP.data.backlog) || {};
@@ -701,12 +742,12 @@
     if (!evs.length) { main.innerHTML = `<div class="empty"><div class="ic">🗣️</div><p>مفيش كلام لسه.</p></div>`; return; }
     let h = `<section class="sec"><div class="card" style="padding:6px 14px">`;
     evs.slice(0, 60).forEach(e => {
-      const info = ROLES[e.role] || { name: e.role, emoji: "•" };
+      const info = { name: nameOf(e.role) || e.role, emoji: (ROLES[e.role] || {}).emoji || "•" };
       const k = KIND[e.kind] || { t: e.kind, cls: "" };
       h += `<div class="ev ${esc(e.kind)}"><div class="dotcol"><i></i></div><div class="body">
         <div class="l1"><span class="who" style="color:${tone(e.role)}">${esc(info.name)}</span><span class="pill ${k.cls}">${esc(k.t)}</span><span class="when">${dayLabel(e.at)} ${clock(e.at)}</span></div>
         ${e.task ? `<div class="txt">${esc(e.task)}</div>` : ""}
-        ${e.detail ? `<div class="d">${esc(e.detail)}</div>` : ""}
+        ${e.detail ? `<div class="d">${esc(arDetail(e.detail))}</div>` : ""}
       </div></div>`;
     });
     h += `</div></section>`;
@@ -738,7 +779,7 @@
     h += `<div class="sh-row"><span class="k">الحالة</span><span class="v"><span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}">${STATUS_AR[r.status] || r.status}</span></span></div>`;
     if (r.task) h += `<div class="sh-row"><span class="k">الشغل الحالي</span><span class="v">${esc(r.task)}</span></div>`;
     if (holding) h += `<div class="sh-row"><span class="k">ماسك</span><span class="v">${esc(holding.title || "")}</span></div>`;
-    if (r.detail) h += `<div class="sh-row"><span class="k">آخر تفصيل</span><span class="v">${esc(r.detail)}</span></div>`;
+    if (r.detail) h += `<div class="sh-row"><span class="k">آخر تفصيل</span><span class="v">${esc(arDetail(r.detail))}</span></div>`;
     if (r.at) h += `<div class="sh-row"><span class="k">آخر تحديث</span><span class="v">${ago(r.at)}</span></div>`;
     if (r.lastDel) h += `<div class="sh-row"><span class="k">آخر مخرج</span><span class="v">${esc(r.lastDel.title || "")} · ${ago(r.lastDel.at)}</span></div>`;
     if (r.sched) {
@@ -754,7 +795,7 @@
         const k = KIND[e.kind] || { t: e.kind, cls: "" };
         h += `<div class="ev ${esc(e.kind)}"><div class="dotcol"><i></i></div><div class="body">
           <div class="l1"><span class="pill ${k.cls}">${esc(k.t)}</span><span class="when">${dayLabel(e.at)} ${clock(e.at)}</span></div>
-          ${e.task ? `<div class="txt">${esc(e.task)}</div>` : ""}${e.detail ? `<div class="d">${esc(e.detail)}</div>` : ""}</div></div>`;
+          ${e.task ? `<div class="txt">${esc(e.task)}</div>` : ""}${e.detail ? `<div class="d">${esc(arDetail(e.detail))}</div>` : ""}</div></div>`;
       });
     }
     if (dels.length) {
@@ -814,7 +855,7 @@
     Object.entries(bl.queues || {}).forEach(([aid, items]) => {
       const rid = (bl.agents || {})[aid];
       const ev = rid ? lastEv(rid) : null;
-      const agent = (ROLES[rid] && ROLES[rid].name) || (bl.agentNames || {})[aid] || "فريق";
+      const agent = nameOf(rid) || (bl.agentNames || {})[aid] || "فريق";
       (items || []).forEach(it => {
         let state = "todo";
         if (it.status === "done") state = "done";
@@ -837,7 +878,8 @@
     const tasks = buildTasks();
     const c = { working: 0, stalled: 0, todo: 0, done: 0 };
     tasks.forEach(t => c[t.state]++);
-    let h = `<div class="freshness"><span>المهام: ${arNum(tasks.length)} · شغال ${arNum(c.working)} · واقف ${arNum(c.stalled)} · لسه ${arNum(c.todo)}</span></div>`;
+    const openN = tasks.length - c.done;
+    let h = `<div class="freshness"><span>${arNum(tasks.length)} مهمة · ${arNum(openN)} مفتوحة: الموظف شغال على ${arNum(c.working)} · واقف عن ${arNum(c.stalled)} · ${arNum(c.todo)} من غير حركة</span></div>`;
     const open = tasks.filter(t => t.state !== "done");
     const done = tasks.filter(t => t.state === "done");
     h += `<section class="sec"><div class="sec-head"><h2>مهام مفتوحة</h2><span class="count">${arNum(open.length)}</span></div>`;
@@ -845,20 +887,34 @@
     open.forEach(t => { h += taskCard(t); });
     h += `</section>`;
     if (done.length) {
-      h += `<section class="sec"><div class="sec-head"><h2>خلصت</h2><span class="count">${arNum(done.length)}</span></div>`;
-      done.slice(0, 40).forEach(t => { h += taskCard(t); });
+      const shown = APP.showAllDone ? done : done.slice(0, 10);
+      h += `<section class="sec"><div class="sec-head"><h2>خلصت</h2><span class="count">${arNum(shown.length)}${APP.showAllDone ? "" : " من " + arNum(done.length)}</span></div>`;
+      shown.forEach(t => { h += taskCard(t); });
+      if (!APP.showAllDone && done.length > shown.length) {
+        h += `<button class="btn ghost" id="show-all-done">اعرض الـ${arNum(done.length)} كلهم</button>`;
+      }
       h += `</section>`;
     }
     main.innerHTML = h;
     wire(main);
   }
 
+  /* شريط المهمة = حالة المهمة نفسها من البيانات (مفتوحة / خلصت).
+     حركة الموظف بتتكتب في سطر تحتها بالعربي الصريح، عشان ميبقاش فيه لبس
+     بين «المهمة واقفة» و«الموظف واقف». */
+  const EMP = {
+    working: { t: "الموظف شغال عليها", cls: "ok" },
+    stalled: { t: "الموظف واقف عنها", cls: "wait" },
+    todo:    { t: "مفيش حركة من الموظف", cls: "" }
+  };
   function taskCard(t) {
-    const st = TASK_STATE[t.state] || TASK_STATE.todo;
+    const done = t.state === "done";
+    const pill = done ? `<span class="tk-state ok">خلصت</span>` : `<span class="tk-state">مفتوحة</span>`;
+    const emp = done ? null : (EMP[t.state] || EMP.todo);
     return `<article class="card task-card${t.link ? " tap" : ""}" ${t.link ? `data-link="${esc(t.link)}"` : ""}>
-      <div class="tk-top"><span class="tk-state ${st.cls}">${st.t}</span><span class="tk-agent">${esc(t.agent)}</span></div>
+      <div class="tk-top">${pill}<span class="tk-agent">${esc(t.agent)}</span></div>
       <div class="tk-title">${esc(arTaskTitle(t))}</div>
-      <div class="tk-meta">${t.at ? `<span>آخر تحديث ${clock(t.at)} · ${ago(t.at)}</span>` : `<span>مفيش تحديث مسجّل</span>`}${t.link ? `<span>· افتح المخرج ↗</span>` : ""}</div>
+      <div class="tk-meta">${emp ? `<span class="tk-emp ${emp.cls}">${emp.t}</span>` : ""}${t.at ? `<span>${emp ? "· " : ""}آخر تحديث ${clock(t.at)} · ${ago(t.at)}</span>` : `<span>${emp ? "· " : ""}مفيش تحديث مسجّل</span>`}${t.link ? `<span>· افتح المخرج ↗</span>` : ""}</div>
     </article>`;
   }
 
@@ -882,7 +938,7 @@
       Object.entries(byDept).forEach(([dept, items]) => {
         h += `<section class="sec"><div class="sec-head"><h2>${esc(deptName(dept))}</h2><span class="count">${arNum(items.length)}</span></div>`;
         items.slice().reverse().forEach(d => {
-          const who = (ROLES[d.by] && ROLES[d.by].name) || (d.byName && d.byName !== "غير معروف" ? d.byName : "");
+          const who = nameOf(d.by) || (d.byName && d.byName !== "غير معروف" ? d.byName : "");
           h += `<article class="out"><div class="body"><div class="t">${esc(d.title || "")}</div>
             <div class="m">${who ? `<span class="pill navy">${esc(who)}</span>` : ""}<span>${clock(d.at)}</span></div></div>
             ${d.link ? `<a class="go" href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="افتح">↗</a>` : ""}</article>`;
@@ -937,7 +993,7 @@
   const agentNameOf = id => {
     const bl = (APP.data && APP.data.backlog) || {};
     const rid = (bl.agents || {})[id];
-    return (ROLES[rid] && ROLES[rid].name) || (bl.agentNames || {})[id] || id;
+    return nameOf(rid) || (bl.agentNames || {})[id] || id;
   };
 
   function openInbox() {
