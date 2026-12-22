@@ -172,11 +172,20 @@
       events: evs, dels
     };
   }
+  /* الأدوار اللي بتتعرض = اللي في داتا المكتب بالظبط (roles + role_names + أعضاء الأقسام).
+     ROLES مجرد شكل احتياطي (إيموجي/وصف)، ومش مصدر أدوار: لو المكتب شال دور، لازم يختفي. */
   function allRoles() {
-    const ids = Object.keys(ROLES);
     const st = (APP.data && APP.data.state) || {};
-    Object.keys(st.roles || {}).forEach(k => { if (!ids.includes(k)) ids.push(k); });
-    return ids.map(roleView);
+    const ids = new Set();
+    Object.keys(st.roles || {}).forEach(k => ids.add(k));
+    (st.departments || []).forEach(d => {
+      if (!d) return;
+      (d.members || []).forEach(m => ids.add(m));
+      if (d.head) ids.add(d.head);
+    });
+    Object.keys(st.role_names || {}).forEach(k => ids.add(k));
+    if (!ids.size) Object.keys(ROLES).forEach(k => ids.add(k)); // مفيش داتا خالص → الشكل الاحتياطي
+    return [...ids].map(roleView);
   }
 
   function openDecisions() {
