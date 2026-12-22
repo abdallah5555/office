@@ -985,6 +985,7 @@
           <div class="c-count ${dataUnknown() ? "unknown" : outs.length ? "has" : "zero"}">${esc(count)}</div>
           <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "الجدولة الجاية: مش معروف" : schedLine(r.id).text)}</div>
           <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
+        ${task.now && task.now.bounced_by === "review" ? `<div class="c-task" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(task.now.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
           <div class="c-task-next">${esc(task.next ? "اللي بعده: " + task.next.title : "")}</div>
           <div class="c-when">${esc(dataUnknown() ? "آخر حدث: مش معروف" : eventLine(act))}</div>
           ${st.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(st.growth)}</div>` : ""}
@@ -1166,6 +1167,7 @@
         <div class="dc-task">${esc(count)}</div>
         <div class="c-next${(!dataUnknown() && schedLine(r.id).warn) ? " is-warn" : ""}">${esc(dataUnknown() ? "" : schedLine(r.id).text)}</div>
         <div class="c-task${task.now ? "" : " is-empty"}">${esc(task.now ? "شغال على: " + task.now.title : "مفيش مهمة في الطابور")}</div>
+        ${task.now && task.now.bounced_by === "review" ? `<div class="c-task" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(task.now.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
         <div class="c-when">${esc(dataUnknown() ? "" : eventLine(act))}</div>
         ${raw.growth ? `<div class="c-growth">بيطوّر نفسه: ${esc(raw.growth)}</div>` : ""}
       </div>`;
