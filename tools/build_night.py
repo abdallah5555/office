@@ -66,10 +66,11 @@ def main():
                 lab = night_label(s.get("schedule_summary") or "")
                 if lab:
                     labels.append(lab)
+        note = ((i.get("schedule") or {}).get("note") or "").strip()
         if labels:
             have.append((name, " · ".join(dict.fromkeys(labels)), does, l))
         else:
-            missing.append((name, does, l))
+            missing.append((name, does, l, note))
     out = [HEAD, "",
            "الجدول ده مستخرج من `wake_schedules` بتاع كل وكيل (نسخة `wake-schedules.json`) — مفيش ساعة مكتوبة بإيد.",
            "",
@@ -77,10 +78,11 @@ def main():
     for name, lab, does, l in have:
         out.append("| %s | %s | %s | %s — %s |" % (name, lab, does,
                    (l[1][:38] if l else "مفيش مخرج مسجل"), (l[0][:10] if l else "")))
-    out += ["", "**مفيش جدولة ليلية — محتاجين واحدة:**", "",
-            "| الدور | بيعمل إيه | آخر مخرج |", "|---|---|---|"]
-    for name, does, l in missing:
-        out.append("| %s | %s | %s |" % (name, does, (l[1][:38] if l else "مفيش مخرج مسجل")))
+    out += ["", "**من غير جدولة ليلية — والسبب مكتوب:**", "",
+            "| الدور | ليه مفيش جدولة | بيعمل إيه | آخر مخرج |", "|---|---|---|---|"]
+    for name, does, l, note in missing:
+        out.append("| %s | %s | %s | %s |" % (name, note or "مفيش سبب مكتوب — محتاج قرار", does,
+                   (l[1][:38] if l else "مفيش مخرج مسجل")))
     out += ["", "**الليل للشغل الخفيف بس:** بحث · تدقيق · فحص · مسودات · قراية · تحليل. وممنوع فيه: نشر · فلوس · أي رسالة تطلع للناس.", ""]
     text = "\n".join(out)
     path = os.path.join(ROOT, "night-loop.md")
