@@ -17,10 +17,27 @@ const RAW = 'https://raw.githubusercontent.com/abdallah5555/office/main/';
 const OFFICE = 'https://office-7q2m.pages.dev';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
+/* نفس منطق /api/data: raw ممكن يرجّع نسخة قديمة، فبنجيب من كذا مصدر وناخد الأحَدث */
+const SRCS = [
+  { id: 'raw', u: f => RAW + f },
+  { id: 'jsdelivr', u: f => `https://cdn.jsdelivr.net/gh/abdallah5555/office@main/${f}` },
+  { id: 'githack', u: f => `https://raw.githack.com/abdallah5555/office/main/${f}` }
+];
+async function freshest(f) {
+  const tries = SRCS.map(s => fetch(s.u(f), { headers: { 'cache-control': 'no-cache' } })
+    .then(r => r.ok ? r.text() : Promise.reject(new Error(s.id + ' ' + r.status)))
+    .then(t => ({ t, id: s.id })));
+  const res = await Promise.allSettled(tries);
+  const ok = res.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if (!ok.length) throw new Error('no source');
+  const score = x => { try { const j = JSON.parse(x.t); return [Date.parse(j.updated_at || 0) || 0, x.t.length]; } catch (_) { return [0, x.t.length]; } };
+  ok.sort((a, b) => { const [aa, al] = score(a), [ba, bl] = score(b); return (ba - aa) || (bl - al); });
+  return ok[0].t;
+}
 async function liveData() {
   const out = {}; const files = { state: 'state.json', backlog: 'backlog.json', issues: 'issues.json', decisions: 'decisions.md' };
   for (const [k, f] of Object.entries(files)) {
-    try { const r = await fetch(RAW + f); const t = await r.text(); out[k] = f.endsWith('.json') ? JSON.parse(t) : t; }
+    try { const t = await freshest(f); out[k] = f.endsWith('.json') ? JSON.parse(t) : t; }
     catch (_) { const t = await readFile(join(ROOT, 'data', f), 'utf8'); out[k] = f.endsWith('.json') ? JSON.parse(t) : t; }
   }
   out.source = 'live'; out.source_updated_at = out.state && out.state.updated_at; out.fetched_at = new Date().toISOString();
@@ -86,7 +103,8 @@ for (const w of WIDTHS) {
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(info.h, 3200), scale: 1 } }, s);
     const p = join(SHOTS, `lq-${t}-${w}.png`);
     writeFileSync(p, Buffer.from(shot.data, 'base64'));
-    out.push({ tab: t, w, ...info, shot: p });
+    const full = A.text ? await ev(`document.body.innerText`) : null;
+    out.push({ tab: t, w, ...info, shot: p, ...(full ? { full } : {}) });
   }
 }
 // الصندوق والمحادثة

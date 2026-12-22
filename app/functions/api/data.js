@@ -9,14 +9,13 @@ const FILES = [
   ["decisions", "decisions.md"]
 ];
 
-async function fromRaw(name, env) {
-  const url = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${name}`;
-  const headers = { "user-agent": "office-app" };
-  if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
-  const r = await fetch(url, { headers, cf: { cacheTtl: 45, cacheEverything: true } });
-  if (!r.ok) throw new Error("raw " + r.status);
-  return await r.text();
-}
+/* أكتر من مصدر: raw بيقعد متأخر على الـCDN بتاعه (شوفناه بيرجّع نسخة قديمة
+   حتى مع كاسر كاش)، فبنجيب من كذا مصدر ونختار الأحَدث فعليًا. */
+const SOURCES = [
+  { id: "raw",      url: n => `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${n}` },
+  { id: "jsdelivr", url: n => `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${n}` },
+  { id: "githack",  url: n => `https://raw.githack.com/${OWNER}/${REPO}/${BRANCH}/${n}` }
+];
 
 async function fromApi(name, env) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${name}?ref=${BRANCH}`;
@@ -26,10 +25,40 @@ async function fromApi(name, env) {
       accept: "application/vnd.github.raw+json",
       authorization: `Bearer ${env.GITHUB_TOKEN}`
     },
-    cf: { cacheTtl: 45, cacheEverything: true }
+    cf: { cacheTtl: 30, cacheEverything: true }
   });
   if (!r.ok) throw new Error("api " + r.status);
   return await r.text();
+}
+
+async function fromSource(src, name, env) {
+  const r = await fetch(src.url(name), {
+    headers: { "user-agent": "office-app", "cache-control": "no-cache" },
+    cf: { cacheTtl: 30, cacheEverything: true }
+  });
+  if (!r.ok) throw new Error(src.id + " " + r.status);
+  return await r.text();
+}
+
+/* بنجيب state من كل المصادر ونرتّب: الأحدث updated_at الأول، ولو الاتنين
+   بنفس التوقيت نختار الأكبر حجمًا (النسخة اللي فيها شغل أكتر). */
+async function freshestState(env) {
+  if (env.GITHUB_TOKEN) {
+    try { return { text: await fromApi("state.json", env), src: null }; } catch (_) {}
+  }
+  const tries = SOURCES.map(src =>
+    fromSource(src, "state.json", env)
+      .then(text => {
+        let at = 0;
+        try { at = Date.parse((JSON.parse(text) || {}).updated_at || 0) || 0; } catch (_) {}
+        return { text, src, at };
+      })
+  );
+  const settled = await Promise.allSettled(tries);
+  const ok = settled.filter(r => r.status === "fulfilled").map(r => r.value)
+    .sort((a, b) => (b.at - a.at) || (b.text.length - a.text.length));
+  if (!ok.length) throw new Error("all sources failed");
+  return { text: ok[0].text, src: ok[0].src };
 }
 
 async function fromSnapshot(name, request, env) {
@@ -41,14 +70,25 @@ async function fromSnapshot(name, request, env) {
 export async function onRequestGet({ request, env }) {
   const out = {};
   let live = 0, snap = 0;
+  const used = {};
+
+  let winner = null;
+  try { winner = await freshestState(env); } catch (_) { winner = null; }
 
   for (const [key, name] of FILES) {
     let text = null;
-    try {
-      text = env.GITHUB_TOKEN ? await fromApi(name, env) : await fromRaw(name, env);
-      live++;
-    } catch (_) {
-      try { text = await fromSnapshot(name, request, env); snap++; } catch (__) { text = null; }
+    if (winner) {
+      if (name === "state.json") { text = winner.text; used[key] = winner.src ? winner.src.id : "api"; }
+      else {
+        const order = winner.src ? [winner.src, ...SOURCES.filter(s => s.id !== winner.src.id)] : SOURCES;
+        for (const src of order) {
+          try { text = await fromSource(src, name, env); used[key] = src.id; break; } catch (_) {}
+        }
+      }
+    }
+    if (text != null) live++;
+    else {
+      try { text = await fromSnapshot(name, request, env); snap++; used[key] = "snapshot"; } catch (__) { text = null; }
     }
     if (text == null) {
       if (key === "state") return json({ error: "data_unavailable" }, 503);
@@ -61,6 +101,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   out.source = live && !snap ? "live" : "snapshot";
+  out.sources = used;
   out.source_updated_at = (out.state && out.state.updated_at) || null;
   out.from_snapshot = snap > 0;
   out.fetched_at = new Date().toISOString();
