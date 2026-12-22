@@ -17,7 +17,13 @@
     dev:        { name: "تطوير الشركة",   emoji: "🧩", dept: "company-dev", does: "بيطوّر شكل المكتب وطريقة الشغل نفسها." },
     gapwatch:   { name: "راصد النواقص",   emoji: "🔭", dept: "company-dev", does: "بيدوّر على الناقص قبل ما نحتاجه." }
   };
-  const DEPT_MARK = { main: "ر", zewoo: "ز", "company-dev": "ط" };
+  const DEPT_MARK = { main: "ر", zewoo: "ت", "company-dev": "ط" };
+  /* العلامة بتتولد من اسم القسم اللي في بيانات المكتب، عشان لو الاسم اتغيّر ما تحتاجش كود */
+  function deptMark(dep) {
+    if (!dep) return "•";
+    const n = String(dep.name || "").replace(/^ال/, "").trim();
+    return DEPT_MARK[dep.id] && !n ? DEPT_MARK[dep.id] : (n[0] || DEPT_MARK[dep.id] || "•");
+  }
   const TONES = ["#b23a2e", "#2f6f9e", "#3f8f7a", "#8a4f7d", "#8f6b4a", "#4a6b8a", "#7a6a3f", "#9e5b2f", "#4f7a5a", "#6a5a8a"];
   function tone(id) {
     let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 997;
@@ -223,7 +229,7 @@
     if (depts.length) {
       h += `<section class="sec"><div class="sec-head"><h2>الأقسام</h2></div>`;
       depts.forEach(d => {
-        h += `<article class="card dept-card tap" data-dept="${esc(d.id)}"><div class="ic">${DEPT_MARK[d.id] || "•"}</div>
+        h += `<article class="card dept-card tap" data-dept="${esc(d.id)}"><div class="ic">${deptMark(d)}</div>
           <div style="min-width:0;flex:1"><div class="nm">${esc(d.name)}</div><div class="now">${esc(d.now || "")}</div></div>
           <span class="pill ${d.status === "working" ? "ok" : ""}">${d.status === "working" ? "شغال" : "هادي"}</span></article>`;
       });
@@ -287,6 +293,13 @@
     zewoo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h11v8H3z"/><path d="M14 10.5h3.6L21 14v1.5h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>`,
     "company-dev": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg>`
   };
+  function deptIcon(dep) {
+    if (!dep) return DEPT_ICON.main;
+    const name = String(dep.name || "");
+    if (dep.id === "main") return DEPT_ICON.main;
+    if (/تطوير/.test(name)) return DEPT_ICON["company-dev"];
+    return DEPT_ICON[dep.id] || DEPT_ICON["company-dev"];
+  }
   /* رؤساء الأقسام من بيانات المكتب. القسم الرئيسي لسه من غير رئيس متحدد:
      البيانات بتحط المنسّق رئيس عليه، والمنسّق مش بيدير حد — فمكانه متساب. */
   function headIdOf(dep) {
@@ -381,7 +394,8 @@
 
     h += `<div class="org-depts">`;
     deps.forEach(dep => {
-      const meta = DEPT_META[dep.id] || DEPT_META.main;
+      const PALETTE = [DEPT_META.main, DEPT_META.zewoo, DEPT_META["company-dev"]];
+      const meta = DEPT_META[dep.id] || PALETTE[Math.abs(String(dep.id).split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % PALETTE.length];
       const list = roles.filter(r => r.dept === dep.id);
       if (!list.length) return;
       const headId = headIdOf(dep);
@@ -390,7 +404,7 @@
       const busy = list.filter(r => empState(r, openTaskOf(r.id)).k === "working").length;
       h += `<section class="dept" data-dept="${esc(dep.id)}" style="--dc:${meta.color};--dc-soft:${meta.soft};--dc-line:${meta.line}">
         <header class="dept-top">
-          <span class="dept-mark">${DEPT_ICON[dep.id] || DEPT_ICON.main}</span>
+          <span class="dept-mark">${deptIcon(dep)}</span>
           <div class="dept-id"><h3>${esc(dep.name)}</h3><p>${esc(meta.fn)}</p></div>
           <span class="dept-count">${arNum(list.length)} موظفين</span>
         </header>
@@ -532,7 +546,7 @@
     const st = APP.data.state;
     const d = (st.departments || []).find(x => x.id === id); if (!d) return;
     const members = (d.members || []).map(roleView);
-    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy);font-weight:800">${DEPT_MARK[id] || "•"}</div>
+    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy);font-weight:800">${deptMark(d)}</div>
       <div style="min-width:0"><h2>${esc(d.name)}</h2><p>${esc(d.now || "")}</p></div></div>`;
     h += `<div class="sh-sec">الأعضاء (${arNum(members.length)})</div>`;
     members.forEach(m => {

@@ -1,7 +1,7 @@
 /* مكتب الشركة — service worker */
-const V = "office-v7";
+const V = "office-v8";
 const SHELL = [
-  "/", "/index.html", "/styles.css?v=5", "/app.js?v=5", "/manifest.webmanifest",
+  "/", "/index.html", "/styles.css?v=6", "/app.js?v=6", "/manifest.webmanifest",
   "/icons/office-192.png", "/icons/office-512.png",
   "/fonts/cairo-arabic.woff2", "/fonts/cairo-latin.woff2"
 ];
