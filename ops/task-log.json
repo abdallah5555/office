@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:36:47+02:00",
+  "generated_at": "2026-12-22T06:39:30+02:00",
   "source": [
     "backlog.json",
     "issues.json"
@@ -235,12 +235,31 @@
       ]
     },
     {
-      "role": "غير معروف",
-      "owner": "غير معروف",
+      "role": "checker",
+      "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
       "tasks": [
         {
-          "role": "غير معروف",
-          "owner": "غير معروف",
+          "role": "checker",
+          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
+          "id": "check-delivery-today",
+          "title": "تشغيل check_delivery.py على كل مخرجات النهاردة",
+          "status": "working",
+          "steps": [
+            {
+              "at": "2026-12-21T16:40:34Z",
+              "issue": 13,
+              "kind": "done",
+              "link": "https://files.instinct.com/lwzh96hyengu",
+              "note": "done | check-delivery-today | https://files.instinct.com/lwzh96hyengu | 2026-12-21T18:40:0"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T16:40:34Z",
+          "last_evidence_link": "https://files.instinct.com/lwzh96hyengu",
+          "resume_from": "آخر دليل: https://files.instinct.com/lwzh96hyengu — يكمّل من هنا، مش من الأول"
+        },
+        {
+          "role": "checker",
+          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
           "id": "public-pages-audit",
           "title": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل).…",
           "status": "working",
@@ -258,8 +277,8 @@
           "resume_from": "آخر دليل: https://zewoo.pages.dev/photo-credits — يكمّل من هنا، مش من الأول"
         },
         {
-          "role": "غير معروف",
-          "owner": "غير معروف",
+          "role": "checker",
+          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
           "id": "visual-check-rtl-rule",
           "title": "زوّدت قاعدة سادسة للأداة visual_check.mjs",
           "status": "working",
@@ -277,282 +296,42 @@
           "resume_from": "آخر دليل: https://github.com/abdallah5555/office/issues/42 — يكمّل من هنا، مش من الأول"
         },
         {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "audit-angles-vs-app-2026-12-22",
-          "title": "تدقيق الزوايا الخمسة على bundle الويب الحالي",
+          "role": "checker",
+          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
+          "id": "static-rules-scanner",
+          "title": "بنيت سكانر آلي (probe",
           "status": "review",
           "steps": [
             {
-              "at": "2026-12-21T23:15:02Z",
-              "issue": 56,
+              "at": "2026-12-21T18:12:00Z",
+              "issue": 22,
               "kind": "done",
-              "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
-              "note": "done | audit-angles-vs-app-2026-12-22 | https://docs.google.com/document/d/1gX7Cd82oy39VWo"
+              "link": "https://files.instinct.com/du4u4nq3top1",
+              "note": "done | static-rules-scanner | https://files.instinct.com/du4u4nq3top1 | 2026-12-21T20:11:0"
             }
           ],
-          "last_evidence_at": "2026-12-21T23:15:02Z",
-          "last_evidence_link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
-          "resume_from": "آخر دليل: https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com — يكمّل من هنا، مش من الأول"
+          "last_evidence_at": "2026-12-21T18:12:00Z",
+          "last_evidence_link": "https://files.instinct.com/du4u4nq3top1",
+          "resume_from": "آخر دليل: https://files.instinct.com/du4u4nq3top1 — يكمّل من هنا، مش من الأول"
         },
         {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "gap-ledger-20261222",
-          "title": "سجل الرصد: ١٥ حادثة في يومين",
+          "role": "checker",
+          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
+          "id": "cart-flow-check",
+          "title": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة",
           "status": "review",
           "steps": [
             {
-              "at": "2026-12-21T23:16:29Z",
-              "issue": 60,
+              "at": "2026-12-21T20:21:34Z",
+              "issue": 42,
               "kind": "done",
-              "link": "https://files.instinct.com/un201wl1isb6",
-              "note": "done | gap-ledger-20261222 | https://files.instinct.com/un201wl1isb6 | 2026-12-22T01:16:00"
+              "link": "https://files.instinct.com/o52vitm1cvej",
+              "note": "done | cart-flow-check | https://files.instinct.com/o52vitm1cvej | 2026-12-21T22:21:00+02:"
             }
           ],
-          "last_evidence_at": "2026-12-21T23:16:29Z",
-          "last_evidence_link": "https://files.instinct.com/un201wl1isb6",
-          "resume_from": "آخر دليل: https://files.instinct.com/un201wl1isb6 — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "archive-numbers-sourced",
-          "title": "كل رقم في مخرجات الأرشيف بقى جنبه مصدره في نفس السطر",
-          "status": "review",
-          "steps": [
-            {
-              "at": "2026-12-21T23:22:44Z",
-              "issue": 63,
-              "kind": "done",
-              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-              "note": "done | archive-numbers-sourced | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-22T"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T23:22:44Z",
-          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-          "resume_from": "آخر دليل: https://files.instinct.com/3tzdz7x2pj7n-179 — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "draft-weekly-post-2026-12-31",
-          "title": "مسودة بوست الخميس ٣١ ديسمبر بزاوية «روح اطلبلي من محل» على القالب…",
-          "status": "review",
-          "steps": [
-            {
-              "at": "2026-12-22T03:03:32Z",
-              "issue": 65,
-              "kind": "done",
-              "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
-              "note": "done | draft-weekly-post-2026-12-31 | https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhP"
-            }
-          ],
-          "last_evidence_at": "2026-12-22T03:03:32Z",
-          "last_evidence_link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
-          "resume_from": "آخر دليل: https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "new-sources-tested",
-          "title": "تلات مصادر جديدة اتجربت (Similarweb وAppfigures وTracxn). النتيجة…",
-          "status": "review",
-          "steps": [
-            {
-              "at": "2026-12-22T03:03:47Z",
-              "issue": 66,
-              "kind": "done",
-              "link": "https://files.instinct.com/4rclfzyu30de",
-              "note": "done | new-sources-tested | https://files.instinct.com/4rclfzyu30de | 2026-12-22T05:03:47+"
-            }
-          ],
-          "last_evidence_at": "2026-12-22T03:03:47Z",
-          "last_evidence_link": "https://files.instinct.com/4rclfzyu30de",
-          "resume_from": "آخر دليل: https://files.instinct.com/4rclfzyu30de — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "غير معروف",
-          "owner": "غير معروف",
-          "id": "rename-boundary-audit",
-          "title": "فحص حد إعادة التسمية",
-          "status": "review",
-          "steps": [
-            {
-              "at": "2026-12-22T03:08:25Z",
-              "issue": 70,
-              "kind": "done",
-              "link": "https://files.instinct.com/aptbp4jj649e",
-              "note": "done | rename-boundary-audit | https://files.instinct.com/aptbp4jj649e | 2026-12-22T05:10:"
-            }
-          ],
-          "last_evidence_at": "2026-12-22T03:08:25Z",
-          "last_evidence_link": "https://files.instinct.com/aptbp4jj649e",
-          "resume_from": "آخر دليل: https://files.instinct.com/aptbp4jj649e — يكمّل من هنا، مش من الأول"
-        }
-      ]
-    },
-    {
-      "role": "content",
-      "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
-      "tasks": [
-        {
-          "role": "content",
-          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
-          "id": "content-one-page-post-checklist",
-          "title": "شيك ليست صفحة واحدة لمراجعة البوستات المعتمدة",
-          "status": "review",
-          "steps": [
-            {
-              "at": "2026-12-21T16:38:50Z",
-              "issue": 9,
-              "kind": "done",
-              "link": "https://files.instinct.com/8q0ztztuo7sb",
-              "note": "done | content-one-page-post-checklist | https://files.instinct.com/8q0ztztuo7sb | 2026-12"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T16:38:50Z",
-          "last_evidence_link": "https://files.instinct.com/8q0ztztuo7sb",
-          "resume_from": "آخر دليل: https://files.instinct.com/8q0ztztuo7sb — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "content",
-          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
-          "id": "content-claims-check-before-publish",
-          "title": "كل محتوى بيتنشر للناس يعدي على check_claims.py",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T18:20:56Z",
-              "issue": 27,
-              "kind": "done",
-              "link": "https://files.instinct.com/g07qwacujrjf",
-              "note": "done | content-claims-check-before-publish | https://files.instinct.com/g07qwacujrjf | 202"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T18:20:56Z",
-          "last_evidence_link": "https://files.instinct.com/g07qwacujrjf",
-          "resume_from": null
-        },
-        {
-          "role": "content",
-          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
-          "id": "content-terminology-talab-not-order",
-          "title": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T20:19:35Z",
-              "issue": 37,
-              "kind": "done",
-              "link": "https://files.instinct.com/c25v3y6hdopn",
-              "note": "done | content-terminology-talab-not-order | https://files.instinct.com/c25v3y6hdopn | 202"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T20:19:35Z",
-          "last_evidence_link": "https://files.instinct.com/c25v3y6hdopn",
-          "resume_from": null
-        },
-        {
-          "role": "content",
-          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
-          "id": "content-night-audit-rules",
-          "title": "تدقيق ليلي لكل المحتوى (123 مخرج) على قواعد الشيك ليست. صفر «أوردر»",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T23:14:02Z",
-              "issue": 54,
-              "kind": "done",
-              "link": "https://files.instinct.com/i9den4vy305m",
-              "note": "done | content-night-audit-rules | https://files.instinct.com/i9den4vy305m | 2026-12-22T01"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T23:14:02Z",
-          "last_evidence_link": "https://files.instinct.com/i9den4vy305m",
-          "resume_from": null
-        }
-      ]
-    },
-    {
-      "role": "researcher",
-      "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
-      "tasks": [
-        {
-          "role": "researcher",
-          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
-          "id": "weekly-three-recommendations",
-          "title": "٣ توصيات أسبوعية بالكتير، كل واحدة بتكلفة صفر",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T16:38:47Z",
-              "issue": 6,
-              "kind": "done",
-              "link": "https://files.instinct.com/n24y9u4oxv75",
-              "note": "done | weekly-three-recommendations | https://files.instinct.com/n24y9u4oxv75 | 2026-12-21"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T16:38:47Z",
-          "last_evidence_link": "https://files.instinct.com/n24y9u4oxv75",
-          "resume_from": null
-        },
-        {
-          "role": "researcher",
-          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
-          "id": "driver-cost-per-km",
-          "title": "حساب تكلفة الكيلو للمندوب بعد غلو البنزين",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T18:19:51Z",
-              "issue": 25,
-              "kind": "done",
-              "link": "https://files.instinct.com/1pjie9b5gknd",
-              "note": "done | driver-cost-per-km | https://files.instinct.com/1pjie9b5gknd | 2026-12-21T20:19:50+"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T18:19:51Z",
-          "last_evidence_link": "https://files.instinct.com/1pjie9b5gknd",
-          "resume_from": null
-        },
-        {
-          "role": "researcher",
-          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
-          "id": "courier-social-protection",
-          "title": "بحث تنظيمي",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T20:19:39Z",
-              "issue": 38,
-              "kind": "done",
-              "link": "https://files.instinct.com/v8xzn0zlp09b",
-              "note": "done | courier-social-protection | https://files.instinct.com/v8xzn0zlp09b | 2026-12-21T22"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T20:19:39Z",
-          "last_evidence_link": "https://files.instinct.com/v8xzn0zlp09b",
-          "resume_from": null
-        },
-        {
-          "role": "researcher",
-          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
-          "id": "source-audit-week1",
-          "title": "تدقيق ليلي: ١٤ مصدر من تقارير الأسبوع اتفحصوا",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T23:13:04Z",
-              "issue": 53,
-              "kind": "done",
-              "link": "https://files.instinct.com/8qsfj2ge9v9e",
-              "note": "done | source-audit-week1 | https://files.instinct.com/8qsfj2ge9v9e | 2026-12-22T01:13:04+"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T23:13:04Z",
-          "last_evidence_link": "https://files.instinct.com/8qsfj2ge9v9e",
-          "resume_from": null
+          "last_evidence_at": "2026-12-21T20:21:34Z",
+          "last_evidence_link": "https://files.instinct.com/o52vitm1cvej",
+          "resume_from": "آخر دليل: https://files.instinct.com/o52vitm1cvej — يكمّل من هنا، مش من الأول"
         }
       ]
     },
@@ -635,6 +414,335 @@
           "last_evidence_at": "2026-12-21T23:12:19Z",
           "last_evidence_link": "https://files.instinct.com/v5hcem6bewzu",
           "resume_from": null
+        },
+        {
+          "role": "auditor",
+          "owner": "agent-01MABHN8ADJMSTHDC1J0AJ31GJ",
+          "id": "audit-angles-vs-app-2026-12-22",
+          "title": "تدقيق الزوايا الخمسة على bundle الويب الحالي",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-21T23:15:02Z",
+              "issue": 56,
+              "kind": "done",
+              "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
+              "note": "done | audit-angles-vs-app-2026-12-22 | https://docs.google.com/document/d/1gX7Cd82oy39VWo"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T23:15:02Z",
+          "last_evidence_link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
+          "resume_from": "آخر دليل: https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com — يكمّل من هنا، مش من الأول"
+        },
+        {
+          "role": "auditor",
+          "owner": "agent-01MABHN8ADJMSTHDC1J0AJ31GJ",
+          "id": "rename-boundary-audit",
+          "title": "فحص حد إعادة التسمية",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-22T03:08:25Z",
+              "issue": 70,
+              "kind": "done",
+              "link": "https://files.instinct.com/aptbp4jj649e",
+              "note": "done | rename-boundary-audit | https://files.instinct.com/aptbp4jj649e | 2026-12-22T05:10:"
+            }
+          ],
+          "last_evidence_at": "2026-12-22T03:08:25Z",
+          "last_evidence_link": "https://files.instinct.com/aptbp4jj649e",
+          "resume_from": "آخر دليل: https://files.instinct.com/aptbp4jj649e — يكمّل من هنا، مش من الأول"
+        }
+      ]
+    },
+    {
+      "role": "researcher",
+      "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+      "tasks": [
+        {
+          "role": "researcher",
+          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+          "id": "weekly-three-recommendations",
+          "title": "٣ توصيات أسبوعية بالكتير، كل واحدة بتكلفة صفر",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T16:38:47Z",
+              "issue": 6,
+              "kind": "done",
+              "link": "https://files.instinct.com/n24y9u4oxv75",
+              "note": "done | weekly-three-recommendations | https://files.instinct.com/n24y9u4oxv75 | 2026-12-21"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T16:38:47Z",
+          "last_evidence_link": "https://files.instinct.com/n24y9u4oxv75",
+          "resume_from": null
+        },
+        {
+          "role": "researcher",
+          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+          "id": "driver-cost-per-km",
+          "title": "حساب تكلفة الكيلو للمندوب بعد غلو البنزين",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T18:19:51Z",
+              "issue": 25,
+              "kind": "done",
+              "link": "https://files.instinct.com/1pjie9b5gknd",
+              "note": "done | driver-cost-per-km | https://files.instinct.com/1pjie9b5gknd | 2026-12-21T20:19:50+"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T18:19:51Z",
+          "last_evidence_link": "https://files.instinct.com/1pjie9b5gknd",
+          "resume_from": null
+        },
+        {
+          "role": "researcher",
+          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+          "id": "courier-social-protection",
+          "title": "بحث تنظيمي",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T20:19:39Z",
+              "issue": 38,
+              "kind": "done",
+              "link": "https://files.instinct.com/v8xzn0zlp09b",
+              "note": "done | courier-social-protection | https://files.instinct.com/v8xzn0zlp09b | 2026-12-21T22"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T20:19:39Z",
+          "last_evidence_link": "https://files.instinct.com/v8xzn0zlp09b",
+          "resume_from": null
+        },
+        {
+          "role": "researcher",
+          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+          "id": "source-audit-week1",
+          "title": "تدقيق ليلي: ١٤ مصدر من تقارير الأسبوع اتفحصوا",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T23:13:04Z",
+              "issue": 53,
+              "kind": "done",
+              "link": "https://files.instinct.com/8qsfj2ge9v9e",
+              "note": "done | source-audit-week1 | https://files.instinct.com/8qsfj2ge9v9e | 2026-12-22T01:13:04+"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T23:13:04Z",
+          "last_evidence_link": "https://files.instinct.com/8qsfj2ge9v9e",
+          "resume_from": null
+        },
+        {
+          "role": "researcher",
+          "owner": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+          "id": "new-sources-tested",
+          "title": "تلات مصادر جديدة اتجربت (Similarweb وAppfigures وTracxn). النتيجة…",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-22T03:03:47Z",
+              "issue": 66,
+              "kind": "done",
+              "link": "https://files.instinct.com/4rclfzyu30de",
+              "note": "done | new-sources-tested | https://files.instinct.com/4rclfzyu30de | 2026-12-22T05:03:47+"
+            }
+          ],
+          "last_evidence_at": "2026-12-22T03:03:47Z",
+          "last_evidence_link": "https://files.instinct.com/4rclfzyu30de",
+          "resume_from": "آخر دليل: https://files.instinct.com/4rclfzyu30de — يكمّل من هنا، مش من الأول"
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+      "tasks": [
+        {
+          "role": "content",
+          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+          "id": "content-one-page-post-checklist",
+          "title": "شيك ليست صفحة واحدة لمراجعة البوستات المعتمدة",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-21T16:38:50Z",
+              "issue": 9,
+              "kind": "done",
+              "link": "https://files.instinct.com/8q0ztztuo7sb",
+              "note": "done | content-one-page-post-checklist | https://files.instinct.com/8q0ztztuo7sb | 2026-12"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T16:38:50Z",
+          "last_evidence_link": "https://files.instinct.com/8q0ztztuo7sb",
+          "resume_from": "آخر دليل: https://files.instinct.com/8q0ztztuo7sb — يكمّل من هنا، مش من الأول"
+        },
+        {
+          "role": "content",
+          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+          "id": "content-claims-check-before-publish",
+          "title": "كل محتوى بيتنشر للناس يعدي على check_claims.py",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T18:20:56Z",
+              "issue": 27,
+              "kind": "done",
+              "link": "https://files.instinct.com/g07qwacujrjf",
+              "note": "done | content-claims-check-before-publish | https://files.instinct.com/g07qwacujrjf | 202"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T18:20:56Z",
+          "last_evidence_link": "https://files.instinct.com/g07qwacujrjf",
+          "resume_from": null
+        },
+        {
+          "role": "content",
+          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+          "id": "content-terminology-talab-not-order",
+          "title": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T20:17:55Z",
+              "issue": 34,
+              "kind": "task",
+              "link": null,
+              "note": "task | agent-01MAB8FJ80MHNP9X6HWJXCY1R9 | content-terminology-talab-not-order | توحيد كلمة"
+            },
+            {
+              "at": "2026-12-21T20:19:35Z",
+              "issue": 37,
+              "kind": "done",
+              "link": "https://files.instinct.com/c25v3y6hdopn",
+              "note": "done | content-terminology-talab-not-order | https://files.instinct.com/c25v3y6hdopn | 202"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T20:19:35Z",
+          "last_evidence_link": "https://files.instinct.com/c25v3y6hdopn",
+          "resume_from": null
+        },
+        {
+          "role": "content",
+          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+          "id": "content-night-audit-rules",
+          "title": "تدقيق ليلي لكل المحتوى (123 مخرج) على قواعد الشيك ليست. صفر «أوردر»",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T23:14:02Z",
+              "issue": 54,
+              "kind": "done",
+              "link": "https://files.instinct.com/i9den4vy305m",
+              "note": "done | content-night-audit-rules | https://files.instinct.com/i9den4vy305m | 2026-12-22T01"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T23:14:02Z",
+          "last_evidence_link": "https://files.instinct.com/i9den4vy305m",
+          "resume_from": null
+        },
+        {
+          "role": "content",
+          "owner": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+          "id": "draft-weekly-post-2026-12-31",
+          "title": "مسودة بوست الخميس ٣١ ديسمبر بزاوية «روح اطلبلي من محل» على القالب…",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-22T03:03:32Z",
+              "issue": 65,
+              "kind": "done",
+              "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+              "note": "done | draft-weekly-post-2026-12-31 | https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhP"
+            }
+          ],
+          "last_evidence_at": "2026-12-22T03:03:32Z",
+          "last_evidence_link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+          "resume_from": "آخر دليل: https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com — يكمّل من هنا، مش من الأول"
+        }
+      ]
+    },
+    {
+      "role": "archivist",
+      "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
+      "tasks": [
+        {
+          "role": "archivist",
+          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
+          "id": "archive-count-truth",
+          "title": "عدد ملفات الأرشيف يبقى مطابق للواقع",
+          "status": "working",
+          "steps": [
+            {
+              "at": "2026-12-21T16:38:31Z",
+              "issue": 3,
+              "kind": "done",
+              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+              "note": "done | archive-count-truth | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T18:3"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T16:38:31Z",
+          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+          "resume_from": "آخر دليل: https://files.instinct.com/3tzdz7x2pj7n-179 — يكمّل من هنا، مش من الأول"
+        },
+        {
+          "role": "archivist",
+          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
+          "id": "intake-dryrun",
+          "title": "تشغيل مسار الاستقبال كامل من غير تيليجرام: 179 سجل، صفر صفوف في inbox",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T18:22:54Z",
+              "issue": 29,
+              "kind": "done",
+              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+              "note": "done | intake-dryrun | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T20:22+02:0"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T18:22:54Z",
+          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+          "resume_from": null
+        },
+        {
+          "role": "archivist",
+          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
+          "id": "archive-health-check",
+          "title": "كتبت health.py بيفحص الأرشيف كله بمصدر الحقيقة",
+          "status": "done",
+          "steps": [
+            {
+              "at": "2026-12-21T20:23:24Z",
+              "issue": 43,
+              "kind": "done",
+              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+              "note": "done | archive-health-check | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T22:"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T20:23:24Z",
+          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+          "resume_from": null
+        },
+        {
+          "role": "archivist",
+          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
+          "id": "archive-numbers-sourced",
+          "title": "كل رقم في مخرجات الأرشيف بقى جنبه مصدره في نفس السطر",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-21T23:22:44Z",
+              "issue": 63,
+              "kind": "done",
+              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+              "note": "done | archive-numbers-sourced | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-22T"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T23:22:44Z",
+          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+          "resume_from": "آخر دليل: https://files.instinct.com/3tzdz7x2pj7n-179 — يكمّل من هنا، مش من الأول"
         }
       ]
     },
@@ -717,6 +825,25 @@
           "last_evidence_at": "2026-12-21T22:25:08Z",
           "last_evidence_link": "https://files.instinct.com/70se0josz105",
           "resume_from": null
+        },
+        {
+          "role": "gapwatch",
+          "owner": "agent-01MABJ63EZN58WA76B14PCSZR7",
+          "id": "gap-ledger-20261222",
+          "title": "سجل الرصد: ١٥ حادثة في يومين",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-21T23:16:29Z",
+              "issue": 60,
+              "kind": "done",
+              "link": "https://files.instinct.com/un201wl1isb6",
+              "note": "done | gap-ledger-20261222 | https://files.instinct.com/un201wl1isb6 | 2026-12-22T01:16:00"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T23:16:29Z",
+          "last_evidence_link": "https://files.instinct.com/un201wl1isb6",
+          "resume_from": "آخر دليل: https://files.instinct.com/un201wl1isb6 — يكمّل من هنا، مش من الأول"
         }
       ]
     },
@@ -809,6 +936,25 @@
         {
           "role": "builder",
           "owner": "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
+          "id": "booking-e2e-rerun",
+          "title": "شغّلت scripts/tests/booking-transfer-e2e",
+          "status": "review",
+          "steps": [
+            {
+              "at": "2026-12-21T16:46:12Z",
+              "issue": 17,
+              "kind": "done",
+              "link": "https://files.instinct.com/s5dj012qk0ne",
+              "note": "done | booking-e2e-rerun | https://files.instinct.com/s5dj012qk0ne | 2026-12-21T18:46:00+0"
+            }
+          ],
+          "last_evidence_at": "2026-12-21T16:46:12Z",
+          "last_evidence_link": "https://files.instinct.com/s5dj012qk0ne",
+          "resume_from": "آخر دليل: https://files.instinct.com/s5dj012qk0ne — يكمّل من هنا، مش من الأول"
+        },
+        {
+          "role": "builder",
+          "owner": "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
           "id": "build-shift-2026-12-21",
           "title": "المخرج",
           "status": "working",
@@ -824,151 +970,6 @@
           "last_evidence_at": "2026-12-21T20:28:30Z",
           "last_evidence_link": "agentmsg-01MAD46R9JBV59685VB4ZEKVC6",
           "resume_from": "آخر دليل: agentmsg-01MAD46R9JBV59685VB4ZEKVC6 — يكمّل من هنا، مش من الأول"
-        }
-      ]
-    },
-    {
-      "role": "archivist",
-      "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
-      "tasks": [
-        {
-          "role": "archivist",
-          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
-          "id": "archive-count-truth",
-          "title": "عدد ملفات الأرشيف يبقى مطابق للواقع",
-          "status": "working",
-          "steps": [
-            {
-              "at": "2026-12-21T16:38:31Z",
-              "issue": 3,
-              "kind": "done",
-              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-              "note": "done | archive-count-truth | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T18:3"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T16:38:31Z",
-          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-          "resume_from": "آخر دليل: https://files.instinct.com/3tzdz7x2pj7n-179 — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "archivist",
-          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
-          "id": "intake-dryrun",
-          "title": "تشغيل مسار الاستقبال كامل من غير تيليجرام: 179 سجل، صفر صفوف في inbox",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T18:22:54Z",
-              "issue": 29,
-              "kind": "done",
-              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-              "note": "done | intake-dryrun | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T20:22+02:0"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T18:22:54Z",
-          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-          "resume_from": null
-        },
-        {
-          "role": "archivist",
-          "owner": "agent-01MABG6MRSZ812JNMMFKT9579K",
-          "id": "archive-health-check",
-          "title": "كتبت health.py بيفحص الأرشيف كله بمصدر الحقيقة",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T20:23:24Z",
-              "issue": 43,
-              "kind": "done",
-              "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-              "note": "done | archive-health-check | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T22:"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T20:23:24Z",
-          "last_evidence_link": "https://files.instinct.com/3tzdz7x2pj7n-179",
-          "resume_from": null
-        }
-      ]
-    },
-    {
-      "role": "checker",
-      "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
-      "tasks": [
-        {
-          "role": "checker",
-          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
-          "id": "check-delivery-today",
-          "title": "تشغيل check_delivery.py على كل مخرجات النهاردة",
-          "status": "working",
-          "steps": [
-            {
-              "at": "2026-12-21T16:40:34Z",
-              "issue": 13,
-              "kind": "done",
-              "link": "https://files.instinct.com/lwzh96hyengu",
-              "note": "done | check-delivery-today | https://files.instinct.com/lwzh96hyengu | 2026-12-21T18:40:0"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T16:40:34Z",
-          "last_evidence_link": "https://files.instinct.com/lwzh96hyengu",
-          "resume_from": "آخر دليل: https://files.instinct.com/lwzh96hyengu — يكمّل من هنا، مش من الأول"
-        },
-        {
-          "role": "checker",
-          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
-          "id": "booking-e2e-rerun",
-          "title": "إعادة تشغيل ١٣ خطوة e2e للحجز والتحويل",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T16:46:12Z",
-              "issue": 17,
-              "kind": "done",
-              "link": "https://files.instinct.com/s5dj012qk0ne",
-              "note": "done | booking-e2e-rerun | https://files.instinct.com/s5dj012qk0ne | 2026-12-21T18:46:00+0"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T16:46:12Z",
-          "last_evidence_link": "https://files.instinct.com/s5dj012qk0ne",
-          "resume_from": null
-        },
-        {
-          "role": "checker",
-          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
-          "id": "static-rules-scanner",
-          "title": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على الرئيسية والعروض وصفحة المحل",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T18:12:00Z",
-              "issue": 22,
-              "kind": "done",
-              "link": "https://files.instinct.com/du4u4nq3top1",
-              "note": "done | static-rules-scanner | https://files.instinct.com/du4u4nq3top1 | 2026-12-21T20:11:0"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T18:12:00Z",
-          "last_evidence_link": "https://files.instinct.com/du4u4nq3top1",
-          "resume_from": null
-        },
-        {
-          "role": "checker",
-          "owner": "agent-01MABHN9026TW4HWKKPXE2HXRF",
-          "id": "cart-flow-check",
-          "title": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة",
-          "status": "done",
-          "steps": [
-            {
-              "at": "2026-12-21T20:21:34Z",
-              "issue": 42,
-              "kind": "done",
-              "link": "https://files.instinct.com/o52vitm1cvej",
-              "note": "done | cart-flow-check | https://files.instinct.com/o52vitm1cvej | 2026-12-21T22:21:00+02:"
-            }
-          ],
-          "last_evidence_at": "2026-12-21T20:21:34Z",
-          "last_evidence_link": "https://files.instinct.com/o52vitm1cvej",
-          "resume_from": null
         }
       ]
     },
