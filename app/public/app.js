@@ -15,7 +15,9 @@
     checker:    { name: "الفحص الشامل",   emoji: "🧪", dept: "zewoo",       does: "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة." },
     rival:      { name: "فاحص المنافسين", emoji: "🥊", dept: "zewoo",       does: "بيتابع المناديب والمنافسين ويقارن أسعارهم." },
     dev:        { name: "تطوير الشركة",   emoji: "🧩", dept: "company-dev", does: "بيطوّر شكل المكتب وطريقة الشغل نفسها." },
-    gapwatch:   { name: "راصد النواقص",   emoji: "🔭", dept: "company-dev", does: "بيدوّر على الناقص قبل ما نحتاجه." }
+    gapwatch:   { name: "راصد النواقص",   emoji: "🔭", dept: "company-dev", does: "بيدوّر على الناقص قبل ما نحتاجه." },
+    ops:        { name: "أوبس",           emoji: "🗃️", dept: "main",        does: "بيسجل كل خطوة في كل مهمة، وبيحفظ جدول صلاحيات كل موظف." },
+    review:     { name: "المراجع",        emoji: "🧾", dept: "main",        does: "بيراجع مخرجات كل الأقسام بسياق نضيف قبل ما توصل لعبدالله." }
   };
   const DEPT_MARK = { main: "ر", zewoo: "ت", "company-dev": "ط" };
   /* العلامة بتتولد من اسم القسم اللي في بيانات المكتب، عشان لو الاسم اتغيّر ما تحتاجش كود */
@@ -151,7 +153,7 @@
     }
     const r = (st.roles && st.roles[id]) || {};
     return {
-      id, name: info.name, emoji: info.emoji, dept: info.dept, does: info.does,
+      id, name: info.name, emoji: info.emoji, dept: info.dept, does: r.does || info.does,
       status, last, lastDel, sched: r.schedule || null, detail: (last && last.detail) || r.detail || "",
       task: last ? last.task : "", progress: last && typeof last.progress === "number" ? last.progress : null,
       eta: last && last.eta_minutes != null ? last.eta_minutes : null, at: last ? last.at : null,
@@ -221,6 +223,256 @@
     </button>`;
   }
 
+  /* ---------------- تبويب المكتب: المكتب الأيزومترك ---------------- */
+  /* وصف قصير لكل وظيفة، مشتق من does اللي فوق — بيتكتب تحت الاسم في فقاعة المكتب */
+  const ROLE_SHORT = {
+    builder: "كود ونشر", content: "إعلانات وصور", monitor: "مراقبة الأعطال", researcher: "بحث وأسعار",
+    analyst: "تحليل الأرقام", teacher: "قواعد ودروس", coordinator: "توزيع الشغل", archivist: "تنظيم الملفات",
+    auditor: "تدقيق القرارات", checker: "فحص الشغل", rival: "متابعة المنافسين", dev: "تطوير المكتب",
+    gapwatch: "رصد النواقص", ops: "سجل وصلاحيات", review: "مراجعة المخرجات"
+  };
+  const HALL_FALLBACK = [
+    { color: "#1f3754", soft: "#dbe4f1" },
+    { color: "#b23a2e", soft: "#f7dcd7" },
+    { color: "#3f6f57", soft: "#e5f0e9" }
+  ];
+  const IX = (x, y) => (x - y) * 0.866;
+  const KY = 0.58;
+  const IY = (x, y) => (x + y) * KY;
+  const r1 = n => Math.round(n * 1000) / 1000;
+
+  function hallMeta(dep, i) {
+    const m = DEPT_META[dep.id];
+    if (m) return { color: m.color, soft: m.soft };
+    return HALL_FALLBACK[i % HALL_FALLBACK.length];
+  }
+  function hallGrid(n) {
+    if (n <= 2) return { c: 2, r: 1 };
+    if (n <= 4) return { c: 2, r: 2 };
+    if (n <= 6) return { c: 2, r: 3 };
+    return { c: 3, r: Math.ceil(n / 3) };
+  }
+
+  /* مكتب واحد: كرسي + شخص قاعد + مكتب بشاشة — كله في مساحة الوحدة الأيزومترك */
+  function deskSvg(cx, cy, color, working, num) {
+    const dh = 0.30, dx = 0.30, dy = 0.19;
+    const p = (x, y, z) => `${r1(IX(x, y))},${r1(IY(x, y) - (z || 0))}`;
+    const top = [p(cx - dx, cy - dy, dh), p(cx + dx, cy - dy, dh), p(cx + dx, cy + dy, dh), p(cx - dx, cy + dy, dh)].join(" ");
+    const frontR = [p(cx - dx, cy + dy, dh), p(cx + dx, cy + dy, dh), p(cx + dx, cy + dy, 0), p(cx - dx, cy + dy, 0)].join(" ");
+    const frontL = [p(cx + dx, cy - dy, dh), p(cx + dx, cy + dy, dh), p(cx + dx, cy + dy, 0), p(cx + dx, cy - dy, 0)].join(" ");
+    const shadow = `<ellipse cx="${r1(IX(cx, cy + 0.04))}" cy="${r1(IY(cx, cy + 0.04))}" rx="0.38" ry="0.18" fill="rgba(18,33,58,.10)"/>`;
+    const chx = IX(cx - 0.02, cy - 0.50), chy = IY(cx - 0.02, cy - 0.50);
+    const chair = `<ellipse cx="${r1(chx)}" cy="${r1(chy)}" rx="0.14" ry="0.07" fill="#c6b9a2"/>` +
+      `<path d="M${r1(chx - 0.11)},${r1(chy - 0.02)} L${r1(chx + 0.11)},${r1(chy - 0.02)} L${r1(chx + 0.085)},${r1(chy - 0.15)} L${r1(chx - 0.085)},${r1(chy - 0.15)} Z" fill="#b3a58d"/>`;
+    const hx = IX(cx - 0.02, cy - 0.40), hy = IY(cx - 0.02, cy - 0.40);
+    const person = `<ellipse cx="${r1(hx)}" cy="${r1(hy - 0.16)}" rx="0.10" ry="0.085" fill="${color}"/>` +
+      `<circle cx="${r1(hx)}" cy="${r1(hy - 0.30)}" r="0.058" fill="#e8b48a"/>`;
+    const scx = IX(cx + 0.03, cy - 0.10), scy = IY(cx + 0.03, cy - 0.10) - dh;
+    const mon = `<polygon points="${r1(scx - 0.115)},${r1(scy - 0.01)} ${r1(scx + 0.115)},${r1(scy - 0.01)} ${r1(scx + 0.115)},${r1(scy - 0.15)} ${r1(scx - 0.115)},${r1(scy - 0.15)}" fill="#2b3f5c"/>` +
+      `<polygon points="${r1(scx - 0.095)},${r1(scy - 0.025)} ${r1(scx + 0.095)},${r1(scy - 0.025)} ${r1(scx + 0.095)},${r1(scy - 0.135)} ${r1(scx - 0.095)},${r1(scy - 0.135)}" fill="${working ? "#5aa2e0" : "#8c99a8"}"/>` +
+      (working ? `<circle cx="${r1(scx)}" cy="${r1(scy - 0.08)}" r="0.022" fill="#dff0ff"/>` : "");
+    const nx = IX(cx - 0.30, cy + 0.16), ny = IY(cx - 0.30, cy + 0.16) - dh + 0.02;
+    const chip = `<circle cx="${r1(nx)}" cy="${r1(ny)}" r="0.088" fill="#fff" stroke="${color}" stroke-width=".018"/>` +
+      `<text x="${r1(nx)}" y="${r1(ny + 0.036)}" font-size=".105" font-weight="700" text-anchor="middle" fill="${color}">${num}</text>`;
+    return `<g class="dz">` + shadow + chair + person +
+      `<polygon points="${frontR}" fill="#e3d7c1"/>` +
+      `<polygon points="${frontL}" fill="#cdbfa5"/>` +
+      `<polygon points="${top}" fill="#fdfaf4" stroke="#d5c8b0" stroke-width=".014"/>` +
+      `<polygon points="${top}" fill="none" stroke="${color}" stroke-width=".02" opacity=".55"/>` + mon + chip + `</g>`;
+  }
+
+  function hallSvg(dep, members, color, soft) {
+    const n = members.length || 1;
+    const g = hallGrid(n);
+    const C = g.c, R = g.r, wh = 0.95, slab = 0.30;
+    const padX = 0.62, padTop = 0.42, padBottom = 0.42;
+    const vbX = Math.min(IX(0, R), IX(C, 0)) - padX;
+    const vbW = (C + R) * 0.866 + padX * 2;
+    const vbY = -wh - padTop;
+    const vbH = (C + R) * KY + wh + padTop + padBottom;
+    const pt = (x, y, z) => `${r1(IX(x, y))},${r1(IY(x, y) - (z || 0))}`;
+    let s = "";
+
+    // أرضية القاعة + سماكة البلاطة
+    const floor = [pt(0, 0), pt(C, 0), pt(C, R), pt(0, R)].join(" ");
+    const edgeL = [pt(0, R), pt(C, R), pt(C, R, -slab), pt(0, R, -slab)].join(" ");
+    const edgeR = [pt(C, 0), pt(C, R), pt(C, R, -slab), pt(C, 0, -slab)].join(" ");
+    s += `<polygon points="${edgeL}" fill="${color}" opacity=".22"/>`;
+    s += `<polygon points="${edgeR}" fill="${color}" opacity=".30"/>`;
+    s += `<polygon points="${floor}" fill="${soft}" stroke="${color}" stroke-opacity=".35" stroke-width=".02"/>`;
+
+    // شبكة خفيفة على الأرض
+    let grid = "";
+    for (let i = 1; i < C; i++) grid += `<line x1="${r1(IX(i, 0))}" y1="${r1(IY(i, 0))}" x2="${r1(IX(i, R))}" y2="${r1(IY(i, R))}"/>`;
+    for (let j = 1; j < R; j++) grid += `<line x1="${r1(IX(0, j))}" y1="${r1(IY(0, j))}" x2="${r1(IX(C, j))}" y2="${r1(IY(C, j))}"/>`;
+    s += `<g stroke="${color}" stroke-opacity=".13" stroke-width=".012">${grid}</g>`;
+
+    // الحيطة الخلفية (الشمال والغرب)
+    const wall1 = [pt(0, 0), pt(C, 0), pt(C, 0, wh), pt(0, 0, wh)].join(" ");
+    const wall2 = [pt(0, 0), pt(0, R), pt(0, R, wh), pt(0, 0, wh)].join(" ");
+    s += `<polygon points="${wall1}" fill="#f2ead9"/>`;
+    s += `<polygon points="${wall2}" fill="#e5dac6"/>`;
+    s += `<polyline points="${pt(0, 0, wh)} ${pt(C, 0, wh)} ${pt(C, 0)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
+    s += `<polyline points="${pt(0, 0, wh)} ${pt(0, R, wh)} ${pt(0, R)}" fill="none" stroke="#d9cdb8" stroke-width=".02"/>`;
+    s += `<polygon points="${[pt(0, 0, wh), pt(C, 0, wh), pt(0, R, wh)].join(" ")}" fill="none"/>`;
+
+    // شريط ذهبي على الحيطة + لوحة القسم
+    s += `<line x1="${r1(IX(0.15, 0.02))}" y1="${r1(IY(0.15, 0.02) - wh + 0.16)}" x2="${r1(IX(C - 0.15, 0.02))}" y2="${r1(IY(C - 0.15, 0.02) - wh + 0.16)}" stroke="#d9a441" stroke-width=".03" stroke-linecap="round" opacity=".75"/>`;
+
+    // نبات في الركن
+    const px = IX(0.22, R - 0.22), py = IY(0.22, R - 0.22);
+    s += `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="0.09" ry="0.05" fill="#b98f5e"/>`;
+    s += `<ellipse cx="${r1(px)}" cy="${r1(py - 0.1)}" rx="0.11" ry="0.1" fill="#3f6f57" opacity=".85"/>`;
+    s += `<ellipse cx="${r1(px - 0.05)}" cy="${r1(py - 0.16)}" rx="0.07" ry="0.07" fill="#4c856a" opacity=".8"/>`;
+
+    // إضاءة من السقف + ظل تحت البلاطة
+    const gid = "hl-" + Math.round(Math.abs(IX(C, R)) * 1000);
+    s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient></defs>`;
+    s += `<ellipse cx="${r1(IX(C / 2, R / 2))}" cy="${r1(IY(C / 2, R / 2))}" rx="${r1((C + R) * 0.30)}" ry="${r1((C + R) * 0.17)}" fill="url(#${gid})"/>`;
+
+    // المكاتب
+    members.forEach((r, i) => {
+      const gx = i % C, gy = Math.floor(i / C);
+      const cx = gx + 0.5, cy = gy + 0.5;
+      const working = r.status === "working";
+      s += `<g class="desk-hit" data-role="${esc(r.id)}" style="cursor:pointer">
+        <polygon points="${[pt(cx - 0.46, cy - 0.46), pt(cx + 0.46, cy - 0.46), pt(cx + 0.46, cy + 0.46), pt(cx - 0.46, cy + 0.46)].join(" ")}" fill="rgba(255,255,255,0)"/>
+        ${deskSvg(cx, cy, color, working, i + 1)}
+      </g>`;
+    });
+
+    const vb = `${r1(vbX)} ${r1(vbY)} ${r1(vbW)} ${r1(vbH)}`;
+    return {
+      vb, vbX, vbY, vbW, vbH,
+      svg: `<svg class="hall-svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`,
+      anchors: members.map((r, i) => {
+        const gx = i % C, gy = Math.floor(i / C);
+        return { id: r.id, x: IX(gx + 0.5, gy + 0.5), y: IY(gx + 0.5, gy + 0.5) - 0.60,
+          off: gx === 0 ? -15 : (gx === C - 1 ? 15 : 0) };
+      })
+    };
+  }
+
+  window.addEventListener("resize", () => {
+    clearTimeout(layoutOffice._t);
+    layoutOffice._t = setTimeout(layoutOffice, 120);
+  });
+
+  /* المبنى: أدوار فوق بعضها، كل دور قسم بلونه — تدوس على الدور ينزّلك لقاعته */
+  function buildingBlock(depts, roles) {
+    const rows = depts.map((d, i) => ({
+      d, meta: hallMeta(d, i),
+      floor: (d.floors && d.floors.length ? d.floors[0] : i),
+      n: roles.filter(r => r.dept === d.id).length
+    })).filter(r => r.n).sort((a, b) => b.floor - a.floor);
+    if (!rows.length) return "";
+    const body = rows.map(r => `<button class="bf" data-dept="${esc(r.d.id)}" style="--dc:${r.meta.color};--dc-soft:${r.meta.soft}">
+        <span class="bf-fl">${arNum(r.floor + 1)}</span>
+        <span class="bf-nm">${esc(r.d.name)}</span>
+        <span class="bf-n">${arNum(r.n)} موظف</span>
+      </button>`).join("");
+    return `<div class="bld"><div class="bld-head"><span>المبنى</span><em>${arNum(rows.length)} أدوار · دوس على الدور</em></div>${body}</div>`;
+  }
+
+  function officeScene(roles, depts, dels) {
+    const working = roles.filter(r => r.status === "working").length;
+    let h = `<section class="sec"><div class="numstrip">
+      <div class="ns"><b>${arNum(roles.length)}</b><span>موظف</span></div>
+      <div class="ns"><b>${arNum(depts.length)}</b><span>أقسام</span></div>
+      <div class="ns"><b>${arNum(working)}</b><span>شغالين</span></div>
+      <div class="ns"><b>${arNum(dels)}</b><span>مخرج</span></div>
+    </div>`;
+
+    h += buildingBlock(depts, roles);
+    h += `<div class="office">`;
+    depts.forEach((dep, i) => {
+      const members = roles.filter(r => r.dept === dep.id);
+      if (!members.length) return;
+      const meta = hallMeta(dep, i);
+      const scene = hallSvg(dep, members, meta.color, meta.soft);
+      const busy = members.filter(r => r.status === "working").length;
+      h += `<section class="hall" data-dept="${esc(dep.id)}" style="--dc:${meta.color};--dc-soft:${meta.soft}">
+        <button class="hall-plaque" data-dept="${esc(dep.id)}" aria-label="${esc(dep.name)}">
+          <span class="hp-mark">${esc(deptMark(dep))}</span>
+          <span class="hp-name">${esc(dep.name)}</span>
+          ${busy ? `<span class="hp-live"></span>` : ""}
+          <span class="hp-count">${arNum(members.length)} موظف</span>
+        </button>
+        <div class="hall-stage" data-vb="${scene.vb}">
+          ${scene.svg}
+          <div class="pills">${scene.anchors.map(a => {
+        const r = roles.find(x => x.id === a.id);
+        const cls = r.status === "working" ? "is-working" : r.status === "waiting" ? "is-waiting" : "";
+        return `<button class="dpill ${cls}" data-role="${esc(r.id)}" data-x="${r1(a.x)}" data-y="${r1(a.y)}" data-off="${a.off || 0}" aria-label="${esc(r.name)}">
+            <i class="pd"></i>
+            <span class="pn">${esc(r.name)}</span>
+            <span class="pr">${esc(ROLE_SHORT[r.id] || "")}</span>
+          </button>`;
+      }).join("")}</div>
+        </div>
+      </section>`;
+    });
+    h += `</div>`;
+    h += `<p class="hall-hint">دوس على أي مكتب تشوف كارته من غير ما تسيب المكتب</p></section>`;
+    return h;
+  }
+
+  /* توزيع الفقاعات فوق المكاتب: أول مكان فاضي حوالين المكتب */
+  function layoutOffice() {
+    document.querySelectorAll(".hall-stage").forEach(stage => {
+      const vb = (stage.dataset.vb || "").split(" ").map(Number);
+      if (vb.length !== 4 || !vb[2]) return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const k = rect.width / vb[2];
+      const pills = Array.from(stage.querySelectorAll(".dpill"));
+      pills.forEach(p => { p.style.opacity = "0"; });
+      const placed = [];
+      const free = (l, t, w, hh) => !placed.some(q =>
+        !(l + w + 3 < q.left || l > q.left + q.w + 3 || t + hh + 2 < q.top || t > q.top + q.h + 2));
+      pills.sort((a, b) => Number(a.dataset.y) - Number(b.dataset.y) || Number(a.dataset.x) - Number(b.dataset.x));
+      pills.forEach(p => {
+        const ax = (Number(p.dataset.x) - vb[0]) * k;
+        const ay = (Number(p.dataset.y) - vb[1]) * k;
+        const w = p.offsetWidth || 66, hh = p.offsetHeight || 24;
+        const maxL = Math.max(2, rect.width - w - 2);
+        const clamp = l => Math.min(Math.max(2, l), maxL);
+        const base = ay - hh;
+        const cands = [];
+        for (const dy of [0, 6, 12, 20]) {
+          for (const dx of [0, 16, -16, 32, -32, 48, -48, 64, -64, 80, -80]) cands.push([dx, dy]);
+        }
+        for (const dy of [30, 40, 52]) for (const dx of [0, 14, -14, 28, -28]) cands.push([dx, dy]);
+        let pick = null;
+        for (const [dx, dy] of cands) {
+          const l = clamp(ax - w / 2 + (Number(p.dataset.off) || 0) + dx);
+          const t = Math.max(1, base - dy);
+          if (free(l, t, w, hh)) { pick = { l, t }; break; }
+        }
+        if (!pick) {
+          let t = base, l = clamp(ax - w / 2);
+          for (let guard = 0; guard < 20; guard++) {
+            const hit = placed.find(q => !(l + w + 3 < q.left || l > q.left + q.w + 3 || t + hh + 2 < q.top || t > q.top + q.h + 2));
+            if (!hit) break;
+            t = hit.top - hh - 3;
+          }
+          pick = { l, t: Math.max(1, t) };
+        }
+        p.style.left = Math.round(pick.l) + "px";
+        p.style.top = Math.round(pick.t) + "px";
+        p.style.opacity = "1";
+        placed.push({ left: pick.l, top: pick.t, w, h: hh });
+      });
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    clearTimeout(layoutOffice._t);
+    layoutOffice._t = setTimeout(layoutOffice, 120);
+  });
+
   function renderHome(main, roles, working) {
     const st = APP.data.state;
     const decs = openDecisions();
@@ -232,7 +484,7 @@
     let h = "";
 
     h += `<div class="freshness" id="freshness"><span>آخر تحديث ${clock(st.updated_at)} · ${ago(st.updated_at)}</span><button id="refresh-now">تحديث</button></div>`;
-    h += `<section class="sec"><div class="strip">${roles.map(faceChip).join("")}</div></section>`;
+    h += officeScene(roles, depts, (st.deliverables || []).length);
 
     h += `<section class="sec">
       <div class="sec-head"><h2>الشغل الحالي</h2><span class="count">${arNum(working.length)} من ${arNum(roles.length)}</span></div>`;
@@ -265,15 +517,6 @@
       </section>`;
     }
 
-    if (depts.length) {
-      h += `<section class="sec"><div class="sec-head"><h2>الأقسام</h2></div>`;
-      depts.forEach(d => {
-        h += `<article class="card dept-card tap" data-dept="${esc(d.id)}"><div class="ic">${deptMark(d)}</div>
-          <div style="min-width:0;flex:1"><div class="nm">${esc(d.name)}</div><div class="now">${esc(d.now || "")}</div></div>
-          <span class="pill ${d.status === "working" ? "ok" : ""}">${d.status === "working" ? "شغال" : "هادي"}</span></article>`;
-      });
-      h += `</section>`;
-    }
 
     if (dels.length) {
       h += `<section class="sec"><div class="sec-head"><h2>آخر المخرجات</h2><span class="count">الكل</span></div>`;
@@ -290,6 +533,9 @@
     }
     main.innerHTML = h;
     wire(main);
+    layoutOffice();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layoutOffice());
+    setTimeout(layoutOffice, 350);
   }
 
   function outCard(d) {
@@ -321,6 +567,8 @@
     checker:    '<path d="M9 3h6"/><path d="M10 3v6.2L5.2 18.8A2 2 0 0 0 7 22h10a2 2 0 0 0 1.8-3.2L14 9.2V3"/><path d="M8 15.5h8"/>',
     rival:      '<path d="M6.5 21V3.6"/><path d="M6.5 4.6h10.2l-2.1 3.9 2.1 3.9H6.5"/>',
     dev:        '<circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+    ops:        '<rect x="3.5" y="5" width="17" height="4" rx="1.2"/><path d="M5.5 9v9.5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>',
+    review:     '<path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V8H18"/><path d="M8.5 13.5l1.6 1.6 3-3.2"/>',
     gapwatch:   '<circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v2.2M12 18.2v2.2M3.6 12h2.2M18.2 12h2.2"/><circle cx="14.8" cy="9.2" r="2.3"/>'
   };
   function roleIcon(id) {
@@ -513,6 +761,7 @@
 
   function roleSheet(id) {
     const r = roleView(id);
+    const holding = openTaskOf(id);
     const dept = (APP.data.state.departments || []).find(d => d.id === r.dept);
     const evs = r.events.slice().reverse().slice(0, 8);
     const dels = r.dels.slice().reverse().slice(0, 5);
@@ -521,6 +770,7 @@
     h += `<div class="sh-row"><span class="k">يتبع</span><span class="v">${esc(chiefOf(id))}</span></div>`;
     h += `<div class="sh-row"><span class="k">الحالة</span><span class="v"><span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}">${STATUS_AR[r.status] || r.status}</span></span></div>`;
     if (r.task) h += `<div class="sh-row"><span class="k">الشغل الحالي</span><span class="v">${esc(r.task)}</span></div>`;
+    if (holding) h += `<div class="sh-row"><span class="k">ماسك</span><span class="v">${esc(holding.title || "")}</span></div>`;
     if (r.detail) h += `<div class="sh-row"><span class="k">آخر تفصيل</span><span class="v">${esc(arDetail(r.detail))}</span></div>`;
     if (r.at) h += `<div class="sh-row"><span class="k">آخر تحديث</span><span class="v">${ago(r.at)}</span></div>`;
     if (r.lastDel) h += `<div class="sh-row"><span class="k">آخر مخرج</span><span class="v">${esc(r.lastDel.title || "")} · ${ago(r.lastDel.at)}</span></div>`;

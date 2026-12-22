@@ -436,3 +436,89 @@ img{max-width:100%;display:block}
 .chat-empty .ic{font-size:26px;margin-bottom:8px}
 .chat-empty p{font-size:13px;font-weight:800;color:var(--text)}
 .chat-empty span{font-size:11.5px;display:block;margin-top:5px}
+/* ---------- تبويب المكتب: المكتب الأيزومترك ---------- */
+.numstrip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:linear-gradient(160deg,#16263f 0%,#12213a 60%,#1b2f4c 100%);
+  border-radius:16px;padding:9px 8px;margin:0 0 12px;box-shadow:0 6px 18px rgba(18,33,58,.16);
+}
+.ns{text-align:center;padding:2px 0}
+.ns b{display:block;font-size:15px;font-weight:900;color:#f0d9a8;line-height:1.2}
+.ns span{font-size:9.5px;font-weight:700;color:#c3cfdd;display:block;margin-top:1px}
+.ns+.ns{border-inline-start:1px solid rgba(255,255,255,.10)}
+
+.office{margin:0 0 14px}
+.hall{position:relative;margin-bottom:10px}
+.hall-plaque{
+  display:flex;align-items:center;gap:7px;width:100%;
+  background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--dc);
+  border-radius:13px;padding:6px 9px;margin-bottom:6px;box-shadow:var(--shadow-sm);
+  text-align:start;
+}
+.hall-plaque:active{background:var(--dc-soft)}
+.hp-mark{
+  flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:var(--dc);color:#fff;font-size:11px;font-weight:900;
+}
+.hp-name{font-size:12.5px;font-weight:900;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-count{font-size:10px;font-weight:800;color:var(--dc);background:var(--dc-soft);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.hp-live{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(47,143,91,.15);flex:0 0 auto}
+
+.hall-stage{position:relative;width:100%;border-radius:16px;overflow:visible;
+  background:radial-gradient(120% 90% at 50% 0%,var(--dc-soft) 0%,#fbf7f0 62%,var(--bg) 100%);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff}
+.hall-svg{display:block;width:100%;height:auto}
+.pills{position:absolute;inset:0;pointer-events:none}
+.dpill{
+  position:absolute;pointer-events:auto;opacity:0;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:rgba(18,33,58,.93);color:#f7f1e7;border:1px solid rgba(217,164,65,.45);
+  border-radius:8px;padding:2px 6px 3px;max-width:78px;
+  box-shadow:0 3px 9px rgba(18,33,58,.22);transform:translateY(2px);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.dpill::after{
+  content:'';position:absolute;bottom:-5px;left:50%;margin-left:-4px;
+  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(18,33,58,.93);
+}
+.dpill .pn{font-size:9.2px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dpill .pr{font-size:7.2px;font-weight:700;color:#c9d4e3;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dpill:active{transform:translateY(2px) scale(.96)}
+.dpill.is-working{border-color:rgba(75,180,124,.75)}
+.dpill.is-waiting{border-color:rgba(224,170,60,.8)}
+.dpill .pd{position:absolute;top:-3px;inset-inline-end:-3px;width:8px;height:8px;border-radius:50%;border:1.5px solid #fbf7f0;background:var(--idle)}
+.dpill.is-working .pd{background:#4bb47c;animation:pd 1.8s ease-in-out infinite}
+.dpill.is-waiting .pd{background:#dcae4c}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(75,180,124,.55)}50%{box-shadow:0 0 0 4px rgba(75,180,124,0)}}
+.hall-hint{margin:5px 3px 0;font-size:10px;color:var(--faint);font-weight:700;text-align:center}
+@media (max-width:359px){
+  .numstrip{padding:8px 5px;gap:3px}
+  .ns b{font-size:13.5px}
+  .ns span{font-size:8.5px}
+  .dpill{padding:1px 5px 2px;max-width:66px}
+  .dpill .pn{font-size:9px}
+  .dpill .pr{display:none}
+  .hall-hint{font-size:9.5px}
+}
+
+/* حركة وعمق: تكبير المكتب عند اللمس + وهج الشاشة الشغالة */
+.desk-hit .dz{transform-box:fill-box;transform-origin:50% 62%;transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+.desk-hit:active .dz{transform:scale(1.07)}
+.hall-svg text{font-family:"Cairo","Segoe UI",system-ui,sans-serif}
+
+/* المبنى: أدوار فوق بعضها */
+.bld{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 9px 9px;
+  margin:0 0 12px;box-shadow:var(--shadow-sm)}
+.bld-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 3px 6px}
+.bld-head span{font-size:12px;font-weight:900;color:var(--navy)}
+.bld-head em{font-size:9.5px;font-style:normal;color:var(--muted);font-weight:700}
+.bf{display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+  background:linear-gradient(90deg,var(--dc-soft),rgba(255,255,255,0));
+  border:1px solid var(--line);border-inline-start:4px solid var(--dc);border-radius:11px;
+  padding:6px 9px;margin-top:5px}
+.bf:active{background:var(--dc-soft)}
+.bf-fl{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  background:var(--dc);color:#fff;font-size:10.5px;font-weight:900}
+.bf-nm{flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--navy);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf-n{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
