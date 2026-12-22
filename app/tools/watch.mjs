@@ -10,6 +10,22 @@ const RAW = 'https://raw.githubusercontent.com/abdallah5555/office/main/';
 const STATE_FILE = process.env.WATCH_STATE || '/workspace/office-app/.state/last.json';
 const KEY_FILE = process.env.NOTIFY_KEY_FILE || '/home/sandbox/.notify_key.txt';
 const STALL_MIN = 75;
+const OFFICE = process.env.OFFICE_API || "https://office-7q2m.pages.dev";
+const PW_FILE = process.env.GATE_PW_FILE || "/home/sandbox/.vault/item-27663b/password";
+
+/* ردود الموظفين الجديدة في الصندوق */
+async function inboxReplies(prev) {
+  try {
+    const pw = readFileSync(PW_FILE, "utf8").trim();
+    const r = await fetch(OFFICE + "/__unlock", { method: "POST", body: new URLSearchParams({ password: pw }), redirect: "manual" });
+    const cookie = ((r.headers.get("set-cookie") || "").match(/office_gate=[^;]+/) || [])[0] || "";
+    const j = await fetch(OFFICE + "/api/inbox", { headers: cookie ? { cookie } : {} }).then(x => x.json());
+    const threads = (j && j.threads) || [];
+    const seen = new Set(prev || []);
+    const fresh = threads.filter(t => Number(t.unread_owner) > 0 && t.last_from === "employee" && !seen.has(t.thread + "|" + t.last_at));
+    return { fresh, keys: threads.map(t => t.thread + "|" + t.last_at) };
+  } catch (e) { return { fresh: [], keys: prev || [], error: e.message }; }
+}
 
 const ar = n => Number(n || 0).toLocaleString('ar-EG');
 const get = async u => { const r = await fetch(u, { headers: { 'user-agent': 'office-watch' } }); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.text(); };
@@ -58,9 +74,14 @@ async function main() {
     if (!seenDel.has(key) && prev) items.push({ tag: 'out', title: 'مخرج جديد', body: d.title || '' });
   }
 
+  // ٤) ردود جديدة من الموظفين
+  const inb = await inboxReplies(prev ? prev.inbox : null);
+  inb.fresh.forEach(t => items.push({ tag: "reply", title: "رد جديد من الموظف", body: String(t.last_text || "").slice(0, 120) }));
+
   const next = {
     decisions: decs,
     deliverables: (state.deliverables || []).map(d => (d.at || '') + '|' + (d.title || '')).slice(-60),
+    inbox: inb.keys,
     stalled: Object.entries(state.roles || {}).flatMap(([id]) => {
       const last = evs.filter(e => e.role === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).pop();
       return last && (last.kind === 'start' || last.kind === 'progress') && (now - Date.parse(last.at)) / 60000 > STALL_MIN ? [id + ':' + last.at] : [];
@@ -69,7 +90,7 @@ async function main() {
   };
 
   if (!prev) items.length = 0; // أول تشغيل = خط أساس، مش إشعارات
-  const out = { checked: { decisions: decs.length, events: evs.length, deliverables: (state.deliverables || []).length }, firstRun: !prev, items };
+  const out = { checked: { decisions: decs.length, events: evs.length, deliverables: (state.deliverables || []).length, replies: inb.fresh.length }, firstRun: !prev, items };
   if (!DRY) {
     writeFileSync(STATE_FILE, JSON.stringify(next, null, 1));
     if (items.length) {

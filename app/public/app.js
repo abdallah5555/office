@@ -595,8 +595,12 @@
     open.forEach(t => { h += taskCard(t); });
     h += `</section>`;
     if (done.length) {
-      h += `<section class="sec"><div class="sec-head"><h2>خلصت</h2><span class="count">${arNum(done.length)}</span></div>`;
-      done.slice(0, 40).forEach(t => { h += taskCard(t); });
+      const shown = APP.showAllDone ? done : done.slice(0, 10);
+      h += `<section class="sec"><div class="sec-head"><h2>خلصت</h2><span class="count">${arNum(shown.length)}${APP.showAllDone ? "" : " من " + arNum(done.length)}</span></div>`;
+      shown.forEach(t => { h += taskCard(t); });
+      if (!APP.showAllDone && done.length > shown.length) {
+        h += `<button class="btn ghost" id="show-all-done">اعرض الـ${arNum(done.length)} كلهم</button>`;
+      }
       h += `</section>`;
     }
     main.innerHTML = h;
