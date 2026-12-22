@@ -1453,12 +1453,16 @@
       writeCache(currentState);
       lastGood = Date.now();
       lastGoodAt = currentState.updated_at;
-      if (got.via === "api") {
+      /* api وraw الاتنين بيقروا من main — نفس مصدر الحقيقة. الفرق إن raw عليه كاش دقايق.
+         البانر يظهر بس لو البيانات نفسها أقدم من ٦ ساعات. */
+      const DATA_OLD_MIN = 6 * 60;
+      const dataAgeMin = lastGoodAt ? (Date.now() - Date.parse(lastGoodAt)) / 60000 : null;
+      if (dataAgeMin !== null && dataAgeMin > DATA_OLD_MIN) {
+        setLive("قديم", "is-stale");
+        showBar("البيانات أقدم من ٦ ساعات — آخر تحديث " + relAr(lastGoodAt) + ". حد من الفريق لازم يشغّل دورة.");
+      } else {
         setLive("لايف", "");
         hideBar();
-      } else {
-        setLive("قديم", "is-stale");
-        showBar("البيانات ممكن تكون متأخرة — بقرا من نسخة قديمة. آخر تحديث: " + relAr(lastGoodAt));
       }
       const nextMeeting = data.meeting || null;
       if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
