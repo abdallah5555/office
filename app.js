@@ -867,7 +867,7 @@
       if (m) cur.items.push(m[2]);
     }
     /* the book now has numbered sections; show every section that still has open items */
-    const live = sections.filter(s => !/اتقفلت|قاعدة الأرقام/.test(s.title) && s.items.length);
+    const live = sections.filter(s => !/اتقفلت|قاعدة الأرقام|قواعد الشركة|الأرقام اللي بتتكرر/.test(s.title) && s.items.length);
     const count = live.reduce((n, s) => n + s.items.length, 0);
     const html = `
       <div class="card dec-card">
