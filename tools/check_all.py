@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--publish-expect", default=None, help="نص لازم يظهر على الموقع")
     ap.add_argument("--issue-body", default=None, help="ملف جسم الـissue")
     ap.add_argument("--url", default=None, help="لينك الصفحة لفحص النص المقطوع")
-    ap.add_argument("--number-context", type=int, default=1,
+    ap.add_argument("--number-context", type=int, default=None,
                     help="عدد السطور اللي بعد الرقم اللي بيتدور فيها على سنده")
     args = ap.parse_args()
 
@@ -55,7 +55,9 @@ def main():
             failures.append("التسليم (check_delivery)")
         if run("check_claims.py", list(args.files)) != 0:
             failures.append("ادعاءات السوق (check_claims)")
-        number_args = list(args.files) + ["--context", str(args.number_context)]
+        number_args = list(args.files)
+        if args.number_context is not None:
+            number_args += ["--context", str(args.number_context)]
         if run("number_source_guard.py", number_args) != 0:
             failures.append("أرقام من غير سند (number_source_guard)")
         sql_files = [f for f in args.files if f.lower().endswith(".sql")]
@@ -114,3 +116,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

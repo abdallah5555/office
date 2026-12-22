@@ -2,7 +2,7 @@
 """number_source_guard.py — أي رقم في ملف نصي لازم جنبه سنده.
 
 القاعدة: رقم من غير سند بيتصدّق غلط وبيتكرر. السكربت بيمسك أي رقم في ملف نصي
-مالوش مصدر في نفس السطر أو السطر اللي بعده، وبيرفض (كود خروج ١) ويقول
+مالوش مصدر في نفس البلوك (البند أو الفقرة)، وبيرفض (كود خروج ١) ويقول
 الملف والسطر والرقم.
 
 الاستخدام:
@@ -72,7 +72,39 @@ def has_source(text):
     return any(m in low for m in SOURCE_MARKERS)
 
 
-def check(path, context=1):
+HEADING_LIKE = re.compile(r"^\*\*.+\*\*:?$")
+
+
+def block_window(lines, i):
+    """السطر i + البلوك اللي حواليه. لو السطر عنوان بولد، السند بيتدور في البلوك
+    اللي تحته كمان — العنوان واللي تحته بند واحد."""
+    out = _contiguous(lines, i)
+    if HEADING_LIKE.match(lines[i].strip()):
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        if j < len(lines) and not lines[j].strip().startswith("#"):
+            out += " " + _contiguous(lines, j)
+    return out
+
+
+def _contiguous(lines, i):
+    start = i
+    while start > 0:
+        prev = lines[start - 1].strip()
+        if not prev or prev.startswith("#") or prev.startswith("```"):
+            break
+        start -= 1
+    end = i
+    while end + 1 < len(lines):
+        nxt = lines[end + 1].strip()
+        if not nxt or nxt.startswith("#") or nxt.startswith("```"):
+            break
+        end += 1
+    return " ".join(lines[start:end + 1])
+
+
+def check(path, context=None):
     ext = "." + path.rsplit(".", 1)[-1].lower() if "." in path else ""
     if ext not in TEXT_EXT:
         return []
@@ -101,7 +133,7 @@ def check(path, context=1):
                 break
         if not hit:
             continue
-        window = " ".join([line] + lines[i + 1:i + 1 + context])
+        window = block_window(lines, i) if context is None else " ".join([line] + lines[i + 1:i + 1 + context])
         if has_source(window):
             continue
         problems.append(f"سطر {i + 1}: «{hit}» من غير سند — {line[:80]}")
@@ -111,8 +143,9 @@ def check(path, context=1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
-    ap.add_argument("--context", type=int, default=1,
-                    help="عدد السطور اللي بعد السطر اللي بيدور فيها على السند (افتراضي ١)")
+    ap.add_argument("--context", type=int, default=None,
+                    help="عدد سطور ثابت للبحث عن السند. الافتراضي: البلوك كله (البند أو الفقرة) "
+                         "لحد سطر فاضي — عشان السند اللي تحت الرقم بسطرين ميتوقفش الملف")
     args = ap.parse_args()
 
     failed = 0
