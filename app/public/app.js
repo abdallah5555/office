@@ -151,7 +151,7 @@
     const roles = allRoles();
     const working = roles.filter(r => r.status === "working");
     $("#sub").textContent = working.length
-      ? `${arNum(working.length)} شغالين دلوقتي · ${ago(st.updated_at)}`
+      ? `${working.length === 1 ? "١ شغال" : arNum(working.length) + " شغالين"} دلوقتي · ${ago(st.updated_at)}`
       : `مفيش حد شغال دلوقتي · ${ago(st.updated_at)}`;
 
     // بانر
