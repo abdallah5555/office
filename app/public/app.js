@@ -1,0 +1,536 @@
+/* مكتب الشركة — تطبيق الموبايل */
+(() => {
+  "use strict";
+
+  const ROLES = {
+    builder:    { name: "البنّاء",        emoji: "🛠️", dept: "zewoo",       does: "بيكتب الكود ويصلّح الأعطال وينشر التعديلات." },
+    content:    { name: "المحتوى",        emoji: "🎬", dept: "zewoo",       does: "بيكتب إعلانات المحلات والمناديب ويجهّز صورها." },
+    monitor:    { name: "المراقب",        emoji: "👁️", dept: "main",        does: "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع." },
+    researcher: { name: "الباحث",         emoji: "🔎", dept: "main",        does: "بيدور على معلومات السوق والأسعار ويجيب مصدرها." },
+    analyst:    { name: "المحلل",         emoji: "📊", dept: "main",        does: "بيحلل أرقام الطلبات والتكاليف ويطلع منها قرار." },
+    teacher:    { name: "المعلّم",        emoji: "🎓", dept: "main",        does: "بيحوّل كل غلطة حصلت لقاعدة مكتوبة." },
+    coordinator:{ name: "المنسّق",        emoji: "🧭", dept: "main",        does: "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم." },
+    archivist:  { name: "أمين الأرشيف",   emoji: "🗂️", dept: "main",        does: "بيرتّب الملفات والقرارات في مكان واحد." },
+    auditor:    { name: "مدقّق القرارات", emoji: "🔍", dept: "zewoo",       does: "بيراجع القرارات القديمة ويتأكد إنها لسه صح." },
+    checker:    { name: "الفحص الشامل",   emoji: "🧪", dept: "zewoo",       does: "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة." },
+    rival:      { name: "فاحص المنافسين", emoji: "🥊", dept: "zewoo",       does: "بيتابع المناديب والمنافسين ويقارن أسعارهم." },
+    dev:        { name: "تطوير الشركة",   emoji: "🧩", dept: "company-dev", does: "بيطوّر شكل المكتب وطريقة الشغل نفسها." },
+    gapwatch:   { name: "راصد النواقص",   emoji: "🔭", dept: "company-dev", does: "بيدوّر على الناقص قبل ما نحتاجه." }
+  };
+  const DEPT_MARK = { main: "ر", zewoo: "ز", "company-dev": "ط" };
+  const TONES = ["#b23a2e", "#2f6f9e", "#3f8f7a", "#8a4f7d", "#8f6b4a", "#4a6b8a", "#7a6a3f", "#9e5b2f", "#4f7a5a", "#6a5a8a"];
+  function tone(id) {
+    let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 997;
+    return TONES[h % TONES.length];
+  }
+  const MARKS = { builder: "بن", content: "مح", monitor: "رق", researcher: "بح", analyst: "تح", teacher: "عل",
+    coordinator: "نس", archivist: "أر", auditor: "دق", checker: "فح", rival: "من", dev: "تط", gapwatch: "نو" };
+  const initial = (id, name) => MARKS[id] || (String(name || "").trim().replace(/^ال/, "")[0] || "•");
+  function avStyle(id) { return `background:${tone(id)}1a;color:${tone(id)};border:1px solid ${tone(id)}33`; }
+  const KIND = {
+    start: { t: "بدأ", cls: "ok" }, progress: { t: "شغّال", cls: "ok" },
+    done: { t: "خلص", cls: "" }, wait: { t: "مستني", cls: "wait" },
+    blocked: { t: "متوقف", cls: "wait" }, idle: { t: "فضي", cls: "" },
+    note: { t: "ملاحظة", cls: "" }, meeting: { t: "اجتماع", cls: "navy" }
+  };
+  const STALE_MIN = 30;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const arNum = n => Number(n || 0).toLocaleString("ar-EG");
+
+  const APP = {
+    data: null, tab: "home", lastFetch: 0, fromCache: false, err: null,
+    installEvt: null, sub: null, reg: null
+  };
+
+  /* ---------- وقت ---------- */
+  function ago(iso) {
+    const t = Date.parse(iso); if (!t) return "";
+    const m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return "دلوقتي";
+    if (m < 60) return `قبل ${arNum(m)} دقيقة`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `قبل ${arNum(h)} ساعة`;
+    const d = Math.round(h / 24);
+    return `قبل ${arNum(d)} يوم`;
+  }
+  function clock(iso) {
+    const t = Date.parse(iso); if (!t) return "—";
+    return new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(t));
+  }
+  function dayLabel(iso) {
+    const t = Date.parse(iso); if (!t) return "";
+    const d = new Date(t), now = new Date();
+    const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const y = new Date(now); y.setDate(now.getDate() - 1);
+    if (same(d, now)) return "النهاردة";
+    if (same(d, y)) return "إمبارح";
+    return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(d);
+  }
+  const isStale = iso => { const t = Date.parse(iso); return t ? (Date.now() - t) / 60000 > STALE_MIN : false; };
+
+  /* ---------- قراءة البيانات ---------- */
+  async function loadData(force) {
+    try {
+      const r = await fetch("/api/data" + (force ? "?f=1" : ""), { cache: "no-store", credentials: "same-origin" });
+      if (r.status === 401) { sessionLost(); return; }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      if (!j || !j.state) throw new Error("بيانات ناقصة");
+      APP.data = j; APP.lastFetch = Date.now(); APP.fromCache = !!j.from_snapshot; APP.err = null;
+    } catch (e) {
+      APP.err = e.message || "مش قادر أحمّل";
+      if (!APP.data) {
+        const c = await caches.match("/__data");
+        if (c) { try { APP.data = await c.json(); APP.fromCache = true; APP.err = null; } catch (_) {} }
+      }
+    }
+    render();
+  }
+
+  function sessionLost() {
+    $("#main").innerHTML = `<div class="gate-msg"><h2>الجلسة انتهت</h2><p>افتح الصفحة تاني وأدخل كلمة السر.</p><button class="btn" onclick="location.href='/'">رجوع للبوابة</button></div>`;
+  }
+
+  /* ---------- الحالة المشتقة ---------- */
+  function roleView(id) {
+    const st = (APP.data && APP.data.state) || {};
+    const info = ROLES[id] || { name: id, emoji: "•", dept: "main", does: "" };
+    const evs = (st.events || []).filter(e => e.role === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const last = evs[evs.length - 1] || null;
+    const dels = (st.deliverables || []).filter(d => d.by === id).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const lastDel = dels[dels.length - 1] || null;
+    let status = "idle";
+    if (last) {
+      if (last.kind === "start" || last.kind === "progress") status = "working";
+      else if (last.kind === "wait" || last.kind === "blocked") status = "waiting";
+    }
+    const r = (st.roles && st.roles[id]) || {};
+    return {
+      id, name: info.name, emoji: info.emoji, dept: info.dept, does: info.does,
+      status, last, lastDel, sched: r.schedule || null, detail: (last && last.detail) || r.detail || "",
+      task: last ? last.task : "", progress: last && typeof last.progress === "number" ? last.progress : null,
+      eta: last && last.eta_minutes != null ? last.eta_minutes : null, at: last ? last.at : null,
+      events: evs, dels
+    };
+  }
+  function allRoles() {
+    const ids = Object.keys(ROLES);
+    const st = (APP.data && APP.data.state) || {};
+    Object.keys(st.roles || {}).forEach(k => { if (!ids.includes(k)) ids.push(k); });
+    return ids.map(roleView);
+  }
+
+  function openDecisions() {
+    const md = (APP.data && APP.data.decisions) || "";
+    const parts = md.split(/^## /m);
+    const sec = parts.find(p => /^١\)/.test(p.trim())) || "";
+    return sec.split("\n").filter(l => /^\s*-\s*\[\s*\]/.test(l)).map(l => {
+      const clean = l.replace(/^\s*-\s*\[\s*\]\s*/, "").replace(/\*\*/g, "").trim();
+      const bits = clean.split("—").map(s => s.trim()).filter(Boolean);
+      return { title: bits[0] || clean, sub: bits.slice(1).join(" · "), full: clean };
+    });
+  }
+
+  const STATUS_AR = { working: "شغال", waiting: "مستني", idle: "فاضي" };
+
+  /* ---------- الرسم ---------- */
+  function render() {
+    const main = $("#main");
+    if (!APP.data) {
+      if (APP.err) {
+        main.innerHTML = `<div class="empty"><div class="ic">📡</div><p>${esc(APP.err)}</p><button class="btn ghost" id="retry">جرّب تاني</button></div>`;
+        const b = $("#retry"); if (b) b.onclick = () => { main.innerHTML = '<div class="skel-wrap"><div class="skel skel-hero"></div><div class="skel skel-row"></div></div>'; loadData(true); };
+        return;
+      }
+      return;
+    }
+    const st = APP.data.state;
+    const roles = allRoles();
+    const working = roles.filter(r => r.status === "working");
+    $("#sub").textContent = working.length
+      ? `${arNum(working.length)} شغالين دلوقتي · ${ago(st.updated_at)}`
+      : `مفيش حد شغال دلوقتي · ${ago(st.updated_at)}`;
+
+    // بانر
+    const banner = $("#banner");
+    if (!navigator.onLine) { banner.hidden = false; banner.className = "banner off"; banner.innerHTML = "مفيش نت — بتشوف آخر نسخة محفوظة"; }
+    else if (APP.fromCache || isStale(st.updated_at)) { banner.hidden = false; banner.className = "banner"; banner.innerHTML = `آخر تحديث ${ago(st.updated_at)} — البيانات ممكن تكون قديمة`; }
+    else banner.hidden = true;
+
+    const pending = openDecisions().length;
+    if ("setAppBadge" in navigator) {
+      try { pending > 0 ? navigator.setAppBadge(pending) : navigator.clearAppBadge(); } catch (_) {}
+    }
+    if (APP.tab === "home") renderHome(main, roles, working);
+    else if (APP.tab === "team") renderTeam(main, roles);
+    else if (APP.tab === "outputs") renderOutputs(main);
+    else renderMeetings(main);
+  }
+
+  function faceChip(r) {
+    return `<button class="face ${r.status}" data-role="${esc(r.id)}">
+      <span class="av" style="${avStyle(r.id)};font-weight:800;font-size:19px">${initial(r.id, r.name)}<i class="ring"></i></span>
+      <span class="nm">${esc(r.name)}</span>
+    </button>`;
+  }
+
+  function renderHome(main, roles, working) {
+    const st = APP.data.state;
+    const decs = openDecisions();
+    const depts = st.departments || [];
+    const res = st.resources || [];
+    const dels = (st.deliverables || []).slice().sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 4);
+
+    const busy = (working.length ? working : roles.filter(r => r.last).slice(0, 4));
+    let h = "";
+
+    h += `<section class="sec"><div class="strip">${roles.map(faceChip).join("")}</div></section>`;
+
+    h += `<section class="sec">
+      <div class="sec-head"><h2>الشغل الحالي</h2><span class="count">${arNum(working.length)} من ${arNum(roles.length)}</span></div>`;
+    if (!busy.length) h += `<div class="card"><p style="font-size:13px;color:var(--muted)">مفيش حد شغال دلوقتي.</p></div>`;
+    busy.slice(0, 6).forEach(r => {
+      const pct = r.progress == null ? null : Math.max(0, Math.min(100, r.progress));
+      h += `<article class="card tap agent-card" data-role="${esc(r.id)}">
+        <div class="av" style="${avStyle(r.id)};font-weight:800;font-size:18px">${initial(r.id, r.name)}</div>
+        <div class="body">
+          <div class="row1"><span class="nm">${esc(r.name)}</span>
+            <span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}"><i class="dot"></i>${STATUS_AR[r.status] || r.status}</span>
+          </div>
+          ${r.task ? `<div class="task">${esc(r.task)}</div>` : ""}
+          ${r.detail ? `<div class="meta">${esc(r.detail)}</div>` : ""}
+          <div class="meta">
+            ${r.at ? `<span>${ago(r.at)}</span>` : ""}
+            ${r.eta != null && r.status === "working" ? `<span>· باقي ${arNum(r.eta)} دقيقة</span>` : ""}
+            ${pct != null ? `<span>· ${arNum(pct)}٪</span>` : ""}
+          </div>
+          ${pct != null ? `<div class="bar-track"><div class="bar-fill ${r.status === "working" ? "ok" : ""}" style="width:${pct}%"></div></div>` : ""}
+        </div>
+      </article>`;
+    });
+    h += `</section>`;
+
+    if (decs.length) {
+      h += `<section class="sec">
+        <div class="sec-head"><h2>محتاج قرارك</h2><span class="count">${arNum(decs.length)}</span></div>
+        <div class="card">${decs.map((d, i) => `<div class="dec-item" data-dec="${i}"><span class="dec-num">${arNum(i + 1)}</span><div><div class="dec-t">${esc(d.title)}</div>${d.sub ? `<div class="dec-s">${esc(d.sub)}</div>` : ""}</div></div>`).join("")}</div>
+      </section>`;
+    }
+
+    if (depts.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>الأقسام</h2></div>`;
+      depts.forEach(d => {
+        h += `<article class="card dept-card tap" data-dept="${esc(d.id)}"><div class="ic">${DEPT_MARK[d.id] || "•"}</div>
+          <div style="min-width:0;flex:1"><div class="nm">${esc(d.name)}</div><div class="now">${esc(d.now || "")}</div></div>
+          <span class="pill ${d.status === "working" ? "ok" : ""}">${d.status === "working" ? "شغال" : "هادي"}</span></article>`;
+      });
+      h += `</section>`;
+    }
+
+    if (dels.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>آخر المخرجات</h2><span class="count">الكل</span></div>`;
+      dels.forEach(d => { h += outCard(d); });
+      h += `</section>`;
+    }
+
+    if (res.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>الموارد المجانية</h2><span class="count">${esc(st.resources_at || "")}</span></div><div class="card">`;
+      res.forEach(r => {
+        h += `<div class="res"><div style="min-width:0;flex:1"><div class="nm">${esc(r.name)}</div>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</div><div class="used">${esc(r.used || "")}</div></div>`;
+      });
+      h += `</div></section>`;
+    }
+    main.innerHTML = h;
+    wire(main);
+  }
+
+  function outCard(d) {
+    const named = (ROLES[d.by] && ROLES[d.by].name) || (d.byName && d.byName !== "غير معروف" ? d.byName : "") || (ROLES[d.by] ? "" : "");
+    const link = d.link ? `<a class="go" href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="افتح">↗</a>` : "";
+    return `<article class="out"><div class="body"><div class="t">${esc(d.title || "")}</div>
+      <div class="m">${named ? `<span class="pill navy">${esc(named)}</span>` : ""}<span>${dayLabel(d.at)} ${clock(d.at)}</span></div></div>${link}</article>`;
+  }
+
+  function renderTeam(main, roles) {
+    const depts = (APP.data.state.departments || []).map(d => d.id);
+    const groups = {};
+    roles.forEach(r => { (groups[r.dept] = groups[r.dept] || []).push(r); });
+    const order = depts.concat(Object.keys(groups).filter(k => !depts.includes(k)));
+    let h = "";
+    order.forEach(id => {
+      const list = groups[id]; if (!list || !list.length) return;
+      const dept = (APP.data.state.departments || []).find(d => d.id === id);
+      h += `<section class="sec"><div class="sec-head"><h2>${esc(dept ? dept.name : id)}</h2><span class="count">${arNum(list.length)}</span></div>`;
+      list.forEach(r => {
+        h += `<article class="card tap agent-card" data-role="${esc(r.id)}">
+          <div class="av" style="${avStyle(r.id)};font-weight:800;font-size:18px">${initial(r.id, r.name)}</div>
+          <div class="body">
+            <div class="row1"><span class="nm">${esc(r.name)}</span>
+              <span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}"><i class="dot"></i>${STATUS_AR[r.status] || r.status}</span>
+            </div>
+            <div class="task">${esc(r.task || r.does)}</div>
+            <div class="meta">${r.lastDel ? `<span>آخر مخرج ${ago(r.lastDel.at)}</span>` : `<span>مفيش مخرج لسه</span>`}${r.at ? `<span>· آخر حركة ${ago(r.at)}</span>` : ""}</div>
+          </div>
+        </article>`;
+      });
+      h += `</section>`;
+    });
+    main.innerHTML = h || `<div class="empty"><div class="ic">👥</div><p>مفيش فريق لسه.</p></div>`;
+    wire(main);
+  }
+
+  function renderOutputs(main) {
+    const dels = (APP.data.state.deliverables || []).slice().sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    if (!dels.length) { main.innerHTML = `<div class="empty"><div class="ic">📄</div><p>مفيش مخرجات لسه.</p></div>`; return; }
+    let h = "", cur = "";
+    dels.slice(0, 80).forEach(d => {
+      const day = dayLabel(d.at);
+      if (day !== cur) { h += `<div class="out-day">${esc(day)}</div>`; cur = day; }
+      h += outCard(d);
+    });
+    main.innerHTML = h;
+  }
+
+  function renderMeetings(main) {
+    const evs = (APP.data.state.events || []).slice().sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    if (!evs.length) { main.innerHTML = `<div class="empty"><div class="ic">🗣️</div><p>مفيش كلام لسه.</p></div>`; return; }
+    let h = `<section class="sec"><div class="card" style="padding:6px 14px">`;
+    evs.slice(0, 60).forEach(e => {
+      const info = ROLES[e.role] || { name: e.role, emoji: "•" };
+      const k = KIND[e.kind] || { t: e.kind, cls: "" };
+      h += `<div class="ev ${esc(e.kind)}"><div class="dotcol"><i></i></div><div class="body">
+        <div class="l1"><span class="who" style="color:${tone(e.role)}">${esc(info.name)}</span><span class="pill ${k.cls}">${esc(k.t)}</span><span class="when">${dayLabel(e.at)} ${clock(e.at)}</span></div>
+        ${e.task ? `<div class="txt">${esc(e.task)}</div>` : ""}
+        ${e.detail ? `<div class="d">${esc(e.detail)}</div>` : ""}
+      </div></div>`;
+    });
+    h += `</div></section>`;
+    main.innerHTML = h;
+  }
+
+  /* ---------- الشيت ---------- */
+  function openSheet(html) {
+    const sh = $("#sheet"), bd = $("#backdrop"), body = $("#sheet-body");
+    body.innerHTML = html; sh.hidden = false; bd.hidden = false; sh.setAttribute("aria-hidden", "false");
+    body.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() {
+    const sh = $("#sheet"), bd = $("#backdrop");
+    sh.hidden = true; bd.hidden = true; sh.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function roleSheet(id) {
+    const r = roleView(id);
+    const dept = (APP.data.state.departments || []).find(d => d.id === r.dept);
+    const evs = r.events.slice().reverse().slice(0, 8);
+    const dels = r.dels.slice().reverse().slice(0, 5);
+    let h = `<div class="sh-head"><div class="av" style="${avStyle(r.id)};font-weight:800;font-size:20px">${initial(r.id, r.name)}</div>
+      <div style="min-width:0"><h2>${esc(r.name)}</h2><p>${esc(dept ? dept.name : "")} · ${esc(r.does)}</p></div></div>`;
+    h += `<div class="sh-row"><span class="k">الحالة</span><span class="v"><span class="pill ${r.status === "working" ? "ok" : r.status === "waiting" ? "wait" : ""}">${STATUS_AR[r.status] || r.status}</span></span></div>`;
+    if (r.task) h += `<div class="sh-row"><span class="k">الشغل الحالي</span><span class="v">${esc(r.task)}</span></div>`;
+    if (r.detail) h += `<div class="sh-row"><span class="k">آخر تفصيل</span><span class="v">${esc(r.detail)}</span></div>`;
+    if (r.at) h += `<div class="sh-row"><span class="k">آخر تحديث</span><span class="v">${ago(r.at)}</span></div>`;
+    if (r.lastDel) h += `<div class="sh-row"><span class="k">آخر مخرج</span><span class="v">${esc(r.lastDel.title || "")} · ${ago(r.lastDel.at)}</span></div>`;
+    if (r.sched) {
+      h += `<div class="sh-sec">الدورات</div>`;
+      if (r.sched.cadence) h += `<div class="sh-row"><span class="k">كل قد إيه</span><span class="v">${esc(r.sched.cadence)}</span></div>`;
+      if (r.sched.next_wake) h += `<div class="sh-row"><span class="k">الدورة الجاية</span><span class="v">${clock(r.sched.next_wake)} · ${ago(r.sched.next_wake).replace("قبل ", "بعد ").replace("دلوقتي", "دلوقتي")}</span></div>`;
+      if (r.sched.agent) h += `<div class="sh-row"><span class="k">الوكيل</span><span class="v">${esc(r.sched.agent)}</span></div>`;
+    }
+    if (evs.length) {
+      h += `<div class="sh-sec">آخر اللي حصل</div>`;
+      evs.forEach(e => {
+        const k = KIND[e.kind] || { t: e.kind, cls: "" };
+        h += `<div class="ev ${esc(e.kind)}"><div class="dotcol"><i></i></div><div class="body">
+          <div class="l1"><span class="pill ${k.cls}">${esc(k.t)}</span><span class="when">${dayLabel(e.at)} ${clock(e.at)}</span></div>
+          ${e.task ? `<div class="txt">${esc(e.task)}</div>` : ""}${e.detail ? `<div class="d">${esc(e.detail)}</div>` : ""}</div></div>`;
+      });
+    }
+    if (dels.length) {
+      h += `<div class="sh-sec">مخرجاته</div>`;
+      dels.forEach(d => { h += `<div class="sh-row"><span class="k" style="max-width:64%">${esc(d.title || "")}</span><span class="v">${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">افتح ↗</a>` : clock(d.at)}</span></div>`; });
+    }
+    openSheet(h);
+  }
+
+  function wire(root) {
+    root.querySelectorAll("[data-role]").forEach(n => { n.onclick = () => roleSheet(n.dataset.role); });
+    root.querySelectorAll("[data-dec]").forEach(n => { n.onclick = () => decSheet(Number(n.dataset.dec)); });
+    root.querySelectorAll("[data-dept]").forEach(n => { n.onclick = () => deptSheet(n.dataset.dept); });
+  }
+
+  function decSheet(i) {
+    const d = openDecisions()[i]; if (!d) return;
+    let h = `<div class="sh-head"><div class="av" style="background:var(--gold-soft);border-color:#efdcaa;color:#6d4f0d;font-weight:800">؟</div>
+      <div style="min-width:0"><h2>قرار مستني</h2><p>من دفتر قرارات الشركة</p></div></div>
+      <div class="card" style="margin-top:4px"><div style="font-size:14px;font-weight:800;line-height:1.6">${esc(d.title)}</div>
+      ${d.sub ? `<div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7">${esc(d.sub)}</div>` : ""}</div>
+      <div class="sh-sec">قرارك</div>
+      <textarea id="dec-answer" rows="4" placeholder="اكتب قرارك هنا…" style="width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--text);outline:none;resize:vertical"></textarea>
+      <button class="btn" id="dec-send">سجّل القرار</button>
+      <p class="btn-note">القرار بيتكتب في دفتر القرارات (decisions.md) والفريق بياخده من هناك.</p>`;
+    openSheet(h);
+    const btn = $("#dec-send"), ta = $("#dec-answer");
+    if (btn) btn.onclick = async () => {
+      const answer = (ta.value || "").trim();
+      if (answer.length < 2) { toast("اكتب قرارك الأول"); return; }
+      btn.disabled = true; btn.textContent = "بيسجّل…";
+      try {
+        const r = await fetch("/api/decision", {
+          method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ title: d.title, answer })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error === "queue_unavailable" ? "الفريق مش مستلم القرارات لسه — جرّب تاني بعد شوية" : "مقدرتش أسجل القرار");
+        closeSheet(); toast("اتسجل ✓ الفريق هياخده");
+        setTimeout(() => loadData(true), 1200);
+      } catch (e) { toast(e.message || "حصلت مشكلة"); btn.disabled = false; btn.textContent = "سجّل القرار"; }
+    };
+  }
+
+  function deptSheet(id) {
+    const st = APP.data.state;
+    const d = (st.departments || []).find(x => x.id === id); if (!d) return;
+    const members = (d.members || []).map(roleView);
+    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy);font-weight:800">${DEPT_MARK[id] || "•"}</div>
+      <div style="min-width:0"><h2>${esc(d.name)}</h2><p>${esc(d.now || "")}</p></div></div>`;
+    h += `<div class="sh-sec">الأعضاء (${arNum(members.length)})</div>`;
+    members.forEach(m => {
+      h += `<div class="ev" data-role="${esc(m.id)}" style="cursor:pointer"><div class="dotcol"><i style="background:${m.status === "working" ? "var(--ok)" : m.status === "waiting" ? "var(--wait)" : "var(--idle)"}"></i></div>
+        <div class="body"><div class="l1"><span class="who">${esc(m.name)}</span><span class="pill ${m.status === "working" ? "ok" : m.status === "waiting" ? "wait" : ""}">${STATUS_AR[m.status] || m.status}</span></div>
+        <div class="txt">${esc(m.task || m.does)}</div></div></div>`;
+    });
+    openSheet(h);
+    document.querySelectorAll("#sheet [data-role]").forEach(n => { n.onclick = () => roleSheet(n.dataset.role); });
+  }
+
+  /* ---------- إشعارات ---------- */
+  const b64ToU8 = b64 => {
+    const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+    const s = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from(s, c => c.charCodeAt(0));
+  };
+  async function ensureSW() {
+    if (!("serviceWorker" in navigator)) throw new Error("المتصفح مش بيدعم الإشعارات");
+    if (APP.reg) return APP.reg;
+    APP.reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    await navigator.serviceWorker.ready;
+    return APP.reg;
+  }
+  function pushState() {
+    const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    const perm = supported ? Notification.permission : "unsupported";
+    let sub = APP.sub;
+    if (!sub) { try { sub = JSON.parse(localStorage.getItem("push_sub") || "null"); } catch (_) {} }
+    return { supported, perm, sub };
+  }
+  async function subscribePush() {
+    const reg = await ensureSW();
+    const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+    if (perm !== "granted") throw new Error("لازم توافق على الإشعارات من المتصفح");
+    const kr = await fetch("/api/push/key", { credentials: "same-origin" });
+    if (!kr.ok) throw new Error("مفتاح الإشعارات مش متاح");
+    const { key } = await kr.json();
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
+    APP.sub = sub.toJSON();
+    localStorage.setItem("push_sub", JSON.stringify(APP.sub));
+    try {
+      const sr = await fetch("/api/push/subscribe", {
+        method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ subscription: APP.sub })
+      });
+      APP.subStorage = sr.ok ? "ok" : "off";
+    } catch (_) { APP.subStorage = "off"; }
+    return APP.sub;
+  }
+  async function sendTestPush() {
+    const st = pushState();
+    const sub = st.sub || await subscribePush();
+    const r = await fetch("/api/push/send", {
+      method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ subscription: sub, title: "مكتب الشركة", body: "إشعار تجريبي — لو وصلك، الإشعارات شغالة." })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ("فشل " + r.status));
+    return j;
+  }
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  function notifSheet() {
+    const st = pushState();
+    const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const line = (ok, txt, note) => `<div class="status-line ${ok ? "on" : "off"}"><span class="tick">${ok ? "✓" : "!"}</span><span>${txt}${note ? ` <span style="color:var(--faint)">${note}</span>` : ""}</span></div>`;
+    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#12213a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><h2>الإشعارات والتثبيت</h2><p>خلي المكتب يوصلك على الموبايل</p></div></div>`;
+    h += line(installed, installed ? "التطبيق متثبت على الشاشة" : "التطبيق مش متثبت لسه", installed ? "" : "ثبّته من تحت");
+    h += line(st.perm === "granted", st.perm === "granted" ? "إذن الإشعارات متاح" : st.perm === "denied" ? "الإشعارات مرفوضة من إعدادات المتصفح" : "لسه مطلبتش إذن الإشعارات");
+    h += line(!!st.sub, st.sub ? "مشترك في الإشعارات" : "مش مشترك لسه");
+    h += `<button class="btn" id="btn-enable">${st.perm === "granted" && st.sub ? "حدّث الاشتراك" : "شغّل الإشعارات"}</button>`;
+    h += `<button class="btn gold" id="btn-test" ${st.sub ? "" : "disabled"}>ابعتلي إشعار تجريبي</button>`;
+    if (!installed) h += `<button class="btn ghost" id="btn-install">ثبّت التطبيق على الشاشة</button>`;
+    h += `<p class="btn-note">${st.perm === "denied" ? "الإشعارات مرفوضة — افتح إعدادات الموقع في كروم واسمح بالإشعارات." : "التثبيت من كروم: ⋮ ← «إضافة إلى الشاشة الرئيسية». ولو ظهر زر التثبيت تحت، استخدمه."}</p>`;
+    h += `<p class="btn-note" style="margin-top:14px">الإشعارات الحقيقية بتيجي من السيرفر. في المرحلة دي بنتأكد إن القناة شغالة على جهازك، وبعدها بنوصّل تنبيهات الشغل الفعلية (قرار جديد، وكيل واقف، مخرج جاهز).</p>`;
+    openSheet(h);
+
+    const on = async (id, fn) => { const b = $("#" + id); if (b) b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { toast(e.message || "حصلت مشكلة"); } finally { b.disabled = false; } }; };
+    on("btn-enable", async () => { await subscribePush(); toast("الإشعارات اتشغلت"); notifSheet(); });
+    on("btn-test", async () => { toast("بيبعت…"); const r = await sendTestPush(); toast("اتبعت ✓"); setTimeout(() => notifSheet(), 300); });
+    on("btn-install", async () => {
+      if (APP.installEvt) { APP.installEvt.prompt(); const c = await APP.installEvt.userChoice; APP.installEvt = null; if (c.outcome === "accepted") toast("اتثبت"); }
+      else toast("من كروم: ⋮ ← إضافة إلى الشاشة الرئيسية");
+    });
+  }
+
+  /* ---------- تشغيل ---------- */
+  function setTab(tab) {
+    APP.tab = tab;
+    document.querySelectorAll(".tab").forEach(b => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  function boot() {
+    const q = new URLSearchParams(location.search).get("tab");
+    if (q && ["home", "team", "outputs", "meetings"].includes(q)) APP.tab = q;
+    document.querySelectorAll(".tab").forEach(b => { b.onclick = () => setTab(b.dataset.tab); });
+    $("#btn-bell").onclick = notifSheet;
+    $("#backdrop").onclick = closeSheet;
+    $("#sheet-grip").onclick = closeSheet;
+    $(".bar-brand").onclick = () => { toast("بيحدّث…"); loadData(true); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+    window.addEventListener("online", () => { toast("رجع النت"); loadData(true); });
+    window.addEventListener("offline", render);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - APP.lastFetch > 45000) loadData(); });
+    setInterval(() => { if (!document.hidden) loadData(); }, 60000);
+
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); APP.installEvt = e; });
+    window.addEventListener("appinstalled", () => { APP.installEvt = null; toast("اتثبت على الشاشة ✓"); });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", ev => {
+        const d = ev.data || {};
+        if (d.type === "push") { window.__lastPush = d; toast((d.title || "إشعار") + " — " + (d.body || "")); }
+      });
+      ensureSW().then(() => { if (Notification.permission === "granted") { const s = pushState(); if (s.sub) $("#bell-dot").hidden = false; } }).catch(() => {});
+    }
+    loadData();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

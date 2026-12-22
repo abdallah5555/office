@@ -1,0 +1,1424 @@
+{
+  "schema": "backlog-v1",
+  "updated_at": "2026-12-22T05:46:23Z",
+  "owner": "agent-01MABANQ946YWCDGRWSJ2K0ED7",
+  "how_to_use": "كل وكيل بيقرا الملف ده من الـAPI، بياخد أول مهمة status=open في الطابور بتاع agent_id بتاعه، بيعملها، وبعدين بيحط status=done و link بالمخرج و done_at. أول مهمة في الطابور لازم تكون شغل بيبان: شاشة، ميزة، محتوى بيتنشر، اختبار مسار حقيقي، أو بحث بيحدد قرار فلوس — مش أداة داخلية. لو الطابور فاضي، الوكيل بيضيف مهمة من الخمسة دول الأول، وبعدين مهمة تطوير نفس بنفس الشكل. مفيش مهمة من غير acceptance قابل للتحقق.",
+  "priority_rule": "قاعدة الأولوية (توجيه عبدالله ٢٢ ديسمبر ٢٠٢٦، ٣:١٣ فجرًا): الشركة بتعمل الشغل، مش أدوات بتفحص الشغل. أول مهمة في كل طابور لازم تكون واحدة من خمسة: شاشة في التطبيق، ميزة، محتوى بيتنشر، اختبار لمسار حقيقي، أو بحث بيحدد قرار فلوس. الأدوات والمقاييس ثانوية، ومبتتعملش غير لما تمنع غلط حصل فعلًا.",
+  "staffing_rule": "قاعدة التوظيف داخل الأقسام (قرار عبدالله ٢٢ ديسمبر ٢٠٢٦): كل قسم يقدر يوظّف إيد زيادة من جواه. شرطين: القسم الواحد بس ومفيش حد بياخد شغل من قسم تاني، ومفيش اتنين على نفس الملف أو نفس الشاشة (القسمة بالفايلات مش بالمهام). رئيس القسم مسؤول إن شغل الإيد الزيادة طالع صح قبل ما يتبعت كخلص. والقسم اللي بيطلب إيد زيادة لازم يقول كام واحد وإيه اللي هيمسكه كل واحد — طلب مبهم مرفوض.",
+  "agents": {
+    "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK": "builder",
+    "agent-01MABG6MRSZ812JNMMFKT9579K": "archivist",
+    "agent-01MAB8FJ80MHNP9X6HWJXCY1R9": "content",
+    "agent-01MABCZ3J3G1GYSVW3XW0NPMDX": "rival",
+    "agent-01MABEN2KSZRFA4YPQ9RAAWN7G": "coordinator",
+    "agent-01MABHN8ADJMSTHDC1J0AJ31GJ": "auditor",
+    "agent-01MABJAE3BWB38E6Z3S5Y7YFM7": "monitor",
+    "agent-01MABEFPJVGK1VT1Q8VJH3Q59K": "teacher",
+    "agent-01MABHE4CWAGQNNJCB7ZZEWSEV": "dev",
+    "agent-01MABHN9026TW4HWKKPXE2HXRF": "checker",
+    "agent-01MABB2C1NGH05FJ7NX8WGXV5P": "researcher",
+    "agent-01MABJ63EZN58WA76B14PCSZR7": "gapwatch",
+    "agent-01MACE9DS16SDGAXMVABQHNZXQ": "weeklypost",
+    "agent-01MADSY6Y6414X4MTPH9XJG5HW": "review",
+    "agent-01MADSY7K7PJQWJCX01RRR2BB7": "ops",
+    "agent-01MADSYZ4KMA2FY2YGD4VYX7J5": "prospector",
+    "agent-01MADT3DG5YWJSYK4WYWV6T0FE": "qualifier"
+  },
+  "queues": {
+    "agent-01MABEFPJVGK1VT1Q8VJH3Q59K": [
+      {
+        "id": "merge-today-corrections",
+        "title": "تصحيحات النهاردة تتحول قواعد في lessons.md",
+        "status": "working",
+        "link": "https://files.instinct.com/3vgdi7vj45wx",
+        "done_at": "2026-12-21T18:38:00+02:00",
+        "issue": 4,
+        "generation": 1,
+        "acceptance": [
+          "جرد تصحيحات ٢١ ديسمبر من المحادثات والتقارير.",
+          "كل تصحيح اتكرر مرتين أو أكتر له قاعدة، والقاعدة القديمة تتدمج.",
+          "عدد القواعد قبل وبعد + لينك lessons.md."
+        ],
+        "why": "كل تصحيح اتكرر لازم يبقى قاعدة، والقواعد المكررة تتدمج مش تتضاف.",
+        "sources": [
+          "lessons.md",
+          "قاعدة: قاعدة مكررة تتدمج مش تتضاف"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:57+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "الدفتر ناقصه قاعدة سارية، ومعيار القبول التالت مش منفذ.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "claim-guard",
+        "title": "حاجز لقاعدة مفيش أول ولا وحيد",
+        "status": "working",
+        "link": "https://files.instinct.com/ddq96ph27b6c",
+        "done_at": "2026-12-21T19:04:00+02:00",
+        "issue": 72,
+        "generation": 1,
+        "acceptance": [
+          "سكربت بيمسك ادعاءات السوق من غير دليل",
+          "اختبار على حالات غلط وسليمة",
+          "لينك فيه الشرح والنتيجة"
+        ],
+        "why": "القاعدة اتكسرت قبل كده ومفيش حاجة بتمنعها.",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/18"
+        ],
+        "review_status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": "2026-12-21T19:04:00+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "السبب: اللينك ddq96ph27b6c مشترك مع مهام تانية، والمطلوب نسخة بمعرّفها",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "rules-from-decisions",
+        "title": "نقل ٤ قواعد من دفتر القرارات لدفتر القواعد",
+        "status": "working",
+        "link": "https://files.instinct.com/3vgdi7vj45wx",
+        "done_at": "2026-12-22T00:52:00+02:00",
+        "issue": 46,
+        "generation": 1,
+        "acceptance": [
+          "الأربعة مكتوبين في lessons.md كقواعد مرقّمة بنفس ترقيم الدفتر.",
+          "أي قاعدة مكررة تتدمج مش تتضاف.",
+          "اللينك في المهمة + عدد القواعد قبل وبعد."
+        ],
+        "why": "القواعد الشغالة مكانها lessons.md مش decisions.md؛ الدفتر بقى ٣ أقسام قرارات بس.",
+        "sources": [
+          "decisions.md (تقسيم ٢١ ديسمبر)",
+          "lessons.md"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:47+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "نفس مخرج #4، ونفس النقص.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "visual-check-redirect-fix",
+        "title": "الماسح البصري اتصلح واتجرب: بقى يكشف التحويل (كود ٢ مع اسم الصفحة اللي وصلها)، ويستنى لحد ",
+        "status": "working",
+        "link": "https://files.instinct.com/3vgdi7vj45wx",
+        "done_at": "2026-12-22T01:10:00+02:00",
+        "issue": 49,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 49",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/49"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:49+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "اللينك مش المخرج. `3vgdi7vj45wx` ده دفتر قواعد الشركة، ومفيش فيه أي حاجة عن إصلاح تحويل الفحص البصري.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "number-source-guard",
+        "title": "حاجز الأرقام: أي رقم في أي ملف لازم جنبه سنده",
+        "status": "working",
+        "link": "https://files.instinct.com/ddq96ph27b6c",
+        "done_at": "2026-12-22T03:15:00+02:00",
+        "issue": 59,
+        "generation": 1,
+        "acceptance": [
+          "سكربت في tools/ بيمسك أي رقم في ملف نصي من غير سطر مصدر في نفس السطر أو السطر اللي بعده، ويرفض (كود خروج ١) ويقول الملف والسطر والرقم.",
+          "الأرقام اللي مش محتاجة مصدر (تاريخ، إصدار، رقم إصدار أو commit، آية، ساعة داخل نص سردي) محددة صريح في السكربت بقايمة استثناءات مكتوبة.",
+          "يتجرب على شغل سليم الأول: README.md و decisions.md و team.md و free-services.md يفضلوا PASS، وعلى نموذج فيه رقم بلا سند يرفضه — والنتيجة تتكتب في المهمة.",
+          "check_all.py بيشغل الأربعة مع بعض (check_state · check_delivery · check_claims · number-source-guard) ويرجع كود واحد، وأي واحد فيهم يفشل يوقف الباقي بكود فشل.",
+          "لينك المخرج + نتيجة أول تشغيل على شغل حقيقي."
+        ],
+        "why": "٣ من ١٠ عيوب النهاردة هي نفس الحاجة: رقم من غير سند — ٢٧٥ محل بدل ٨، «١٠ طلبات في اليوم» مش متحقق، و«−٥٧٪» بدل ٣٥١ بايت. أرخص واحدة تتقفل بأداة.",
+        "sources": [
+          "lessons.md (قاعدة ٢٧)",
+          "decisions.md (قاعدة الأرقام)",
+          "تقرير تطوير الشركة ٢١ ديسمبر — ٣ من ١٠ عيوب: رقم من غير سند"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:53+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "اللينك مش المخرج. `ddq96ph27b6c` صفحة الحواجز الخمسة، ومفيش فيها `number_source_guard` ولا `banned_values.py`.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "rules-decision-limits",
+        "title": "قاعدة «حدود القرارات» رجعت لدفتر القواعد",
+        "status": "working",
+        "link": "https://files.instinct.com/3vgdi7vj45wx",
+        "done_at": "2026-12-22T03:15:00+02:00",
+        "issue": 58,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 58",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/58"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:48+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "نفس مخرج #4.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "guard-coverage-audit",
+        "title": "جرد تغطية الحواجز للـ٣٣ قاعدة",
+        "status": "working",
+        "link": "https://files.instinct.com/9zvxevxrsmzt",
+        "done_at": "2026-12-22T07:05:00+02:00",
+        "issue": 67,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 67",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/67"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:33+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "الجرد على ٣٣ قاعدة، ودفتر القواعد بقى ٣٤.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "mechanical-check-for-repeat-rules",
+        "title": "القواعد اللي بتتكسر مرتين يبقى ليها فحص ميكانيكي",
+        "status": "done",
+        "link": "https://files.instinct.com/ddq96ph27b6c",
+        "done_at": "2026-12-21T18:39:00+02:00",
+        "issue": 12,
+        "generation": 1,
+        "acceptance": [
+          "قائمة القواعد اللي اتكسرت مرتين.",
+          "لكل واحدة: سكربت أو حاجز بيمنعها، ومكتوب فين بيشتغل.",
+          "تشغيل الفحص على آخر مخرجات وتقرير PASS/FAIL."
+        ],
+        "why": "قاعدة موجودة في lessons.md ولسه منفذة في دفتر بس.",
+        "sources": [
+          "lessons.md (إزاي قاعدة جديدة بتتزود)"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:05+02:00",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "one-command-checks",
+        "title": "أمر واحد بيشغّل كل الفحوص قبل التسليم",
+        "status": "done",
+        "link": "https://files.instinct.com/ddq96ph27b6c",
+        "done_at": "2026-12-21T20:40:00+02:00",
+        "issue": 31,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 31",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/31"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:42+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "rule-27-check-tested-on-clean",
+        "title": "قاعدة جديدة في الدفتر (٢٧): الحاجز بيتجرب على شغل سليم قبل ما يتفرض. مصدرها غلطة حقيقية ال",
+        "status": "review",
+        "link": "https://files.instinct.com/3vgdi7vj45wx",
+        "done_at": "2026-12-21T20:41:00+02:00",
+        "issue": 47,
+        "generation": 2,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 32",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/32"
+        ],
+        "review_status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "pre_review_rule": true
+      },
+      {
+        "id": "issue-format-guard",
+        "title": "حاجز خامس: check_issue.py بيرفض أي issue عنوانها مش بالصيغة أو جسمها من غير سطر agent، وات",
+        "status": "done",
+        "link": "https://files.instinct.com/ddq96ph27b6c",
+        "done_at": "2026-12-22T00:54:00+02:00",
+        "issue": 48,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 48",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/48"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:52+02:00",
+        "pre_review_rule": true
+      }
+    ],
+    "agent-01MABHN9026TW4HWKKPXE2HXRF": [
+      {
+        "id": "check-delivery-today",
+        "title": "تشغيل check_delivery.py على كل مخرجات النهاردة",
+        "status": "working",
+        "link": "https://files.instinct.com/lwzh96hyengu",
+        "done_at": "2026-12-21T18:40:00+02:00",
+        "issue": 13,
+        "generation": 1,
+        "acceptance": [
+          "قائمة مخرجات ٢١ ديسمبر وعددها.",
+          "PASS أو FAIL لكل مخرج مع سبب الفشل.",
+          "لينك التقرير في المهمة."
+        ],
+        "why": "قاعدة: كل موظف يشغّل check_delivery.py قبل أي تسليم.",
+        "sources": [
+          "decisions.md (check_delivery.py)",
+          "state.json (deliverables)"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:06+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "المهمة طلبت «كل مخرجات النهاردة»، والفحص اتعمل على ٩ مستندات في الريبو، والـFiles المنشورة متفحصتش — والصفحة نفسها بتقول كده في «حدود الفحص».",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "public-pages-audit",
+        "title": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل).…",
+        "status": "working",
+        "link": "https://zewoo.pages.dev/photo-credits",
+        "done_at": "2026-12-22T01:20:00+02:00",
+        "issue": 61,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 61",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/61"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:59:14+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "اللينك مش مخرج. `zewoo.pages.dev/photo-credits` بيفتح شاشة «بنفتح التطبيق…»، يعني صفحة من التطبيق مش تقرير تدقيق، ومفيش أي حاجة مكتوبة عن اللي بقى صح.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "visual-check-rtl-rule",
+        "title": "زوّدت قاعدة سادسة للأداة visual_check.mjs",
+        "status": "working",
+        "link": "https://github.com/abdallah5555/office/issues/42",
+        "done_at": "2026-12-22T05:10:00+02:00",
+        "issue": 71,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 71",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/71"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:59:22+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "اللينك مش المخرج، والتغيير نفسه مش في الريبو.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "static-rules-scanner",
+        "title": "بنيت سكانر آلي (probe",
+        "status": "done",
+        "link": "https://files.instinct.com/du4u4nq3top1",
+        "done_at": "2026-12-21T20:11:00+02:00",
+        "issue": 22,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 22",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/22"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:20+02:00"
+      },
+      {
+        "id": "cart-flow-check",
+        "title": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة",
+        "status": "done",
+        "link": "https://files.instinct.com/o52vitm1cvej",
+        "done_at": "2026-12-21T22:21:00+02:00",
+        "issue": 42,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 42",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/42"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:20+02:00"
+      }
+    ],
+    "agent-01MABHN8ADJMSTHDC1J0AJ31GJ": [
+      {
+        "id": "conflicts-zero-open-verified",
+        "title": "كل بند في conflicts.md مقفول بدليل",
+        "status": "done",
+        "link": "https://files.instinct.com/aptbp4jj649e",
+        "done_at": "2026-12-21T18:45:00+02:00",
+        "issue": 10,
+        "generation": 1,
+        "acceptance": [
+          "كل بند مقفول: دليل (كوميت أو ملف أو استعلام).",
+          "العدّاد فوق مطابق لعدد البنود فعليًا.",
+          "أي بند من غير دليل يترجع مفتوح."
+        ],
+        "why": "بند العمولة اتقفل، والمطلوب إن كل بند مقفول له دليل مش كلام.",
+        "sources": [
+          "conflicts.md",
+          "decisions.md"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:26:31+02:00",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "numbers-have-sources",
+        "title": "كل رقم في decisions.md جنبه مصدره",
+        "status": "done",
+        "link": "https://files.instinct.com/8ghej5tdsd4e",
+        "done_at": "2026-12-21T20:20:00+02:00",
+        "issue": 26,
+        "generation": 1,
+        "acceptance": [
+          "جرد كل رقم في decisions.md.",
+          "لكل رقم: مصدره (ملف/استعلام/رسالة بتاريخها).",
+          "أي رقم من غير مصدر يتكتب «من غير مصدر مسجل» ويتبلغ."
+        ],
+        "why": "قاعدة الأرقام اتكتبت ٢١ ديسمبر، ومحتاجة تنفيذ على كل بند.",
+        "sources": [
+          "decisions.md (قاعدة الأرقام)"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:37+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "register-open-items-audit",
+        "title": "مراجعة الـ١٦ بند المفتوحين في دفتر القرارات",
+        "status": "done",
+        "link": "https://files.instinct.com/khn9n3t80udh",
+        "done_at": "2026-12-21T22:20:00+02:00",
+        "issue": 40,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 40",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/40"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:45+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "register-restructure-verify",
+        "title": "فحص تقسيم دفتر القرارات بعد النشر",
+        "status": "done",
+        "link": "https://files.instinct.com/v5hcem6bewzu",
+        "done_at": "2026-12-22T01:15:00+02:00",
+        "issue": 52,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 52",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/52"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:29+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "audit-angles-vs-app-2026-12-22",
+        "title": "تدقيق الزوايا الخمسة على bundle الويب الحالي",
+        "status": "done",
+        "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-22T01:15:02+02:00",
+        "issue": 56,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 56",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/56"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:21+02:00"
+      },
+      {
+        "id": "rename-boundary-audit",
+        "title": "فحص حد إعادة التسمية",
+        "status": "done",
+        "link": "https://files.instinct.com/aptbp4jj649e",
+        "done_at": "2026-12-22T05:10:00+02:00",
+        "issue": 70,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 70",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/70"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:21+02:00"
+      }
+    ],
+    "agent-01MABB2C1NGH05FJ7NX8WGXV5P": [
+      {
+        "id": "weekly-three-recommendations",
+        "title": "٣ توصيات أسبوعية بالكتير، كل واحدة بتكلفة صفر",
+        "status": "done",
+        "link": "https://files.instinct.com/n24y9u4oxv75",
+        "done_at": "2026-12-21T18:39:00+02:00",
+        "issue": 6,
+        "generation": 1,
+        "acceptance": [
+          "٣ توصيات بالكتير: منافس مصري، ميزة من تطبيق بره، أداة مجانية.",
+          "كل توصية بالفايدة والتكلفة (لازم صفر) والخطوة العملية بكرة.",
+          "ملف خاص + اللينك، والتوصيات مش مكررة من الأسبوع اللي فات."
+        ],
+        "why": "الجدولة الأسبوعية شغالة، والمطلوب مخرج مكتوب كل اتنين.",
+        "sources": [
+          "decisions.md",
+          "الباحث: ٣ توصيات كل أسبوع (todo)"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:26:17+02:00",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "driver-cost-per-km",
+        "title": "حساب تكلفة الكيلو للمندوب بعد غلو البنزين",
+        "status": "done",
+        "link": "https://files.instinct.com/1pjie9b5gknd",
+        "done_at": "2026-12-21T20:19:50+02:00",
+        "issue": 25,
+        "generation": 1,
+        "acceptance": [
+          "تكلفة الكيلو للموتوسيكل بالبنزين الحالي، بأرقام ومصادر.",
+          "مقارنة بسقف المنافس للأوردر (**الأرقام في office-private**).",
+          "ملف فيه الحساب والنتيجة، ولينك في المهمة."
+        ],
+        "why": "الورقة المقترحة لسعر الكيلو لسه بند مستني قرار، ومحتاجة رقم تكلفة حقيقي. **الأرقام في office-private.**",
+        "sources": [
+          "decisions.md (بند ورقة المندوب)"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:37+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "courier-social-protection",
+        "title": "بحث تنظيمي: وزارة العمل بدأت ديسمبر تسجيل عمال التوصيل في العمالة غير…",
+        "status": "done",
+        "link": "https://files.instinct.com/v8xzn0zlp09b",
+        "done_at": "2026-12-21T22:19:39+02:00",
+        "issue": 38,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 38",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/38"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:43+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "source-audit-week1",
+        "title": "تدقيق ليلي: ١٤ مصدر من تقارير الأسبوع اتفحصوا",
+        "status": "done",
+        "link": "https://files.instinct.com/8qsfj2ge9v9e",
+        "done_at": "2026-12-22T01:13:04+02:00",
+        "issue": 53,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 53",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/53"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:32+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "new-sources-tested",
+        "title": "تلات مصادر جديدة اتجربت (Similarweb وAppfigures وTracxn). النتيجة…",
+        "status": "done",
+        "link": "https://files.instinct.com/4rclfzyu30de",
+        "done_at": "2026-12-22T05:03:47+02:00",
+        "issue": 66,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 66",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/66"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:24+02:00"
+      }
+    ],
+    "agent-01MAB8FJ80MHNP9X6HWJXCY1R9": [
+      {
+        "id": "content-one-page-post-checklist",
+        "title": "شيك ليست صفحة واحدة لمراجعة البوستات المعتمدة",
+        "status": "done",
+        "link": "https://files.instinct.com/8q0ztztuo7sb",
+        "done_at": "2026-12-21T18:39:00+02:00",
+        "issue": 9,
+        "generation": 1,
+        "acceptance": [
+          "One page only, with checks for approved region, hours only when relevant, app terminology, supported product claims, image requirements, and source verification.",
+          "Every checklist rule is grounded in an existing approved post or recorded correction.",
+          "No new post copy, image, publication, or recurring schedule is created."
+        ],
+        "why": "The current post and first batch are complete. Do not produce or schedule new posts; organize existing approved material only. The independent weekly-post agent owns future posts.",
+        "sources": [
+          "https://files.instinct.com/6581i3yybbzj"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:05+02:00",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "content-claims-check-before-publish",
+        "title": "كل محتوى بيتنشر للناس يعدي على check_claims.py",
+        "status": "done",
+        "link": "https://files.instinct.com/g07qwacujrjf",
+        "done_at": "2026-12-21T20:21:00+02:00",
+        "issue": 27,
+        "generation": 1,
+        "acceptance": [
+          "تشغيل check_claims.py على نص البوست قبل النشر، والنتيجة PASS.",
+          "أي ادعاء «أول» أو «الوحيد» عنده لينك دليل، أو يتشال.",
+          "لينك نتيجة الفحص في المهمة."
+        ],
+        "why": "check_claims.py بيمسك أي ادعاء «أول» أو «وحيد» من غير دليل، وأي محتوى بيتنشر لازم يعدي عليه.",
+        "sources": [
+          "tools/check_claims.py",
+          "lessons.md"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:38+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "content-terminology-talab-not-order",
+        "title": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)",
+        "status": "done",
+        "link": "https://files.instinct.com/c25v3y6hdopn",
+        "done_at": "2026-12-21T22:19:34+02:00",
+        "issue": 37,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 37",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/37"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:12+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "content-night-audit-rules",
+        "title": "تدقيق ليلي لكل المحتوى (123 مخرج) على قواعد الشيك ليست. صفر «أوردر»",
+        "status": "done",
+        "link": "https://files.instinct.com/i9den4vy305m",
+        "done_at": "2026-12-22T01:14:01+02:00",
+        "issue": 54,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 54",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/54"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:32+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "draft-weekly-post-2026-12-31",
+        "title": "مسودة بوست الخميس ٣١ ديسمبر بزاوية «روح اطلبلي من محل» على القالب…",
+        "status": "done",
+        "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-22T05:03:32+02:00",
+        "issue": 65,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 65",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/65"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:24+02:00"
+      }
+    ],
+    "agent-01MABG6MRSZ812JNMMFKT9579K": [
+      {
+        "id": "archive-count-truth",
+        "title": "عدد ملفات الأرشيف يبقى مطابق للواقع",
+        "status": "working",
+        "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+        "done_at": "2026-12-21T18:38:00+02:00",
+        "issue": 3,
+        "generation": 1,
+        "acceptance": [
+          "عدّ الملفات الحقيقي في الأرشيف بمصدره (قائمة أو استعلام).",
+          "تحديث ARCHIVE.md بالرقم الصح وتاريخ العدّ.",
+          "لينك ARCHIVE.md في المهمة."
+        ],
+        "why": "الـtracker بيقول الأرشيف بيقول ٧٤ ملف وهو مش بيتحدّث، والرقم الحقيقي مختلف.",
+        "sources": [
+          "company-dev/tracker.md",
+          "archive/ARCHIVE.md"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:56+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "الصفحة بتأكد حاجة مش موجودة.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "intake-dryrun",
+        "title": "تشغيل مسار الاستقبال كامل من غير تيليجرام: 179 سجل، صفر صفوف في inbox",
+        "status": "done",
+        "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+        "done_at": "2026-12-21T20:22:00+02:00",
+        "issue": 29,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "مهمة أضافها الوكيل لنفسه لأن طابوره كان فاضي (issue #29).",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/29"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:41+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "archive-health-check",
+        "title": "كتبت health.py بيفحص الأرشيف كله بمصدر الحقيقة",
+        "status": "done",
+        "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+        "done_at": "2026-12-21T22:23:00+02:00",
+        "issue": 43,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 43",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/43"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:25:03+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "archive-numbers-sourced",
+        "title": "كل رقم في مخرجات الأرشيف بقى جنبه مصدره في نفس السطر",
+        "status": "done",
+        "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+        "done_at": "2026-12-22T01:22:00+02:00",
+        "issue": 63,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 63",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/63"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:25+02:00"
+      }
+    ],
+    "agent-01MABJ63EZN58WA76B14PCSZR7": [
+      {
+        "id": "content-role-no-schedule",
+        "title": "المحتوى من غير جدولة — تسجيل وتبليغ",
+        "status": "working",
+        "link": "https://files.instinct.com/b3cf4nt0j989",
+        "done_at": "2026-12-21T18:39:00+02:00",
+        "issue": 5,
+        "generation": 1,
+        "acceptance": [
+          "تسجيل الناقص بتاريخه في تقرير النواقص.",
+          "تبليغ الرئيس بإن الدور من غير جدولة.",
+          "متابعة إن الجدولة اتعملت، ولينك الدليل."
+        ],
+        "why": "«محتوى زيو» عنده صفر واك وصفر todo، وده أخطر حالة على صفحة المكتب.",
+        "sources": [
+          "state.json (roles.content)",
+          "tools tasks list"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:57+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "معيارين من تلاتة مش منفذين.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "next-gap-cycle",
+        "title": "دورة نواقص جديدة بمقياس الفرق",
+        "status": "working",
+        "link": "https://files.instinct.com/nmtklwhaoj93",
+        "done_at": "2026-12-21T20:29:00+02:00",
+        "issue": 30,
+        "generation": 1,
+        "acceptance": [
+          "٥ حوادث جديدة (أو تأكيد مفيش جديد) بثلاث خانات: بدأت / اتكشفت / الفرق.",
+          "أي فرق أكبر من يوم يتكتب سببه.",
+          "لينك التقرير في company-dev/."
+        ],
+        "why": "خط الأساس فيه ٥ حوادث، والدورة الجديدة تقيس الفرق من جديد.",
+        "sources": [
+          "company-dev/gaps-baseline.md"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:42+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "معيار القبول التالت مش منفذ، وجملة في التقرير بتعارض تقرير تاني.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "verify-todays-fixes",
+        "title": "مراجعة الستة",
+        "status": "done",
+        "link": "https://files.instinct.com/062mpxoy9k4d",
+        "done_at": "2026-12-21T22:28:00+02:00",
+        "issue": 44,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 44",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/44"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:27+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "night-loop-gap-20261222",
+        "title": "الشركة بتنام ٩ ساعات و٤٠ دقيقة",
+        "status": "done",
+        "link": "https://files.instinct.com/70se0josz105",
+        "done_at": "2026-12-22T00:25:00+02:00",
+        "issue": 51,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 51",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/51"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:28+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "gap-ledger-20261222",
+        "title": "سجل الرصد: ١٥ حادثة في يومين",
+        "status": "done",
+        "link": "https://files.instinct.com/un201wl1isb6",
+        "done_at": "2026-12-22T01:16:00+02:00",
+        "issue": 60,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 60",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/60"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:25+02:00"
+      }
+    ],
+    "agent-01MACE9DS16SDGAXMVABQHNZXQ": [
+      {
+        "id": "weekly-post-this-week",
+        "title": "بوست الأسبوع لزيو",
+        "status": "done",
+        "link": "https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view",
+        "done_at": "2026-12-21T18:39:00+02:00",
+        "issue": 11,
+        "generation": 1,
+        "acceptance": [
+          "بوست واحد بالمواصفات المعتمدة، ومن غير أي رقم من غير مصدر.",
+          "اسم البراند الخارجي كامل، مش الاختصار لوحده.",
+          "لينك الملف في المهمة."
+        ],
+        "why": "البوست الأسبوعي على وكيل مستقل، والمطلوب مخرج واحد كل أسبوع.",
+        "sources": [
+          "decisions.md (بند العلامة التجارية)",
+          "lessons.md"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:05+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-post-pipeline-v2",
+        "title": "قالب تاني للبوست (خلفية كحلية وصورة كاملة فوق) جنب القالب الكريمي",
+        "status": "done",
+        "link": "https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-21T20:04:44+02:00",
+        "issue": 19,
+        "generation": 1,
+        "acceptance": [
+          "القالب التاني (كحلي) موجود جنب القالب الكريمي وبينتج بوست بأمر واحد.",
+          "٣ بوستات على الأقل اتولدوا بالقالب التاني واتفتحوا في المعاينة على ٣٩٠ بعين عبدالله.",
+          "مكتبة ٤ صور أكل متولّدة، كل صورة مربوطة بزاوية، ومفيش صورة مستخدمة في زاويتين.",
+          "كل بوست عدّى check_post.py والنتيجة PASS مكتوبة في التقرير."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 19",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/19"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:55+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-post-pipeline-v3",
+        "title": "لوجو شفاف من ملف عبدالله الأصلي من غير إعادة رسم (اتشال الكريمي بس)",
+        "status": "done",
+        "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-21T22:15:43+02:00",
+        "issue": 33,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 33",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/33"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:11+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-post-pipeline-v4",
+        "title": "فحص قابلية القراءة بحجم فيد فيسبوك على الموبايل (٤٠٠ و٣٢٠ بكسل)",
+        "status": "done",
+        "link": "https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-22T00:13:13+02:00",
+        "issue": 50,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 50",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/50"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:24:54+02:00",
+        "pre_review_rule": true
+      }
+    ],
+    "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK": [
+      {
+        "id": "booking-e2e-rerun",
+        "title": "شغّلت scripts/tests/booking-transfer-e2e",
+        "status": "done",
+        "link": "https://files.instinct.com/s5dj012qk0ne",
+        "done_at": "2026-12-21T18:46:00+02:00",
+        "issue": 17,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك يتفتح، ومكتوب إيه اللي بقى صح في الدنيا عشان نقول خلصت."
+        ],
+        "why": "اتفتحت من issue رقم 17",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/17"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T06:40:29+02:00"
+      },
+      {
+        "id": "build-shift-2026-12-21",
+        "title": "المخرج: وردية ٢١ ديسمبر — الترقيم اتبنى على الداتا (home_items: ٧٠.٥…",
+        "status": "working",
+        "link": null,
+        "done_at": "2026-12-22T06:37:39+02:00",
+        "issue": 45,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 45",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/45"
+        ],
+        "review_status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "needs": "المخرج مش لينك — محتاج دليل يتفتح"
+      }
+    ],
+    "agent-01MABJAE3BWB38E6Z3S5Y7YFM7": [
+      {
+        "id": "daily-limits-watch",
+        "title": "قياس حدود الخدمات المجانية كل يوم وتنبيه قبل السقف",
+        "status": "working",
+        "link": "https://files.instinct.com/3e5b4lla8gc5",
+        "done_at": "2026-12-21T18:40:00+02:00",
+        "issue": 7,
+        "generation": 1,
+        "acceptance": [
+          "سجل يومي للـegress والـlog ingestion والـrequests بالأرقام.",
+          "تنبيه واحد على الأقل قبل أي سقف بـ٢٤ ساعة، بتاريخ ورقم.",
+          "لينك السجل في المهمة."
+        ],
+        "why": "المراقب عمل تقرير حدود النهاردة، والفجوة إن القياس مش متكرر قبل ما السقف يوصل.",
+        "sources": [
+          "company-dev/gaps-baseline.md"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:58+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "السقف اللي عدّى فعلًا عدّى من غير تنبيه، والتنبيه الوحيد موعدة مستقبلية.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "free-claims-have-sources",
+        "title": "كل كلمة «مجاني» في أي مستند ليها مصدر من صفحة الخدمة",
+        "status": "done",
+        "link": "https://files.instinct.com/0gk5njtm5d6s",
+        "done_at": "2026-12-21T18:42:00+02:00",
+        "issue": 15,
+        "generation": 1,
+        "acceptance": [
+          "جرد لكل ذكر لحد مجاني في مستندات المكتب.",
+          "لكل حد: لينك صفحة الخدمة أو الاستعلام اللي بيقول الرقم.",
+          "أي حد من غير مصدر يتشال أو يتكتب «من غير مصدر»."
+        ],
+        "why": "قرار الشركة إن كل حاجة ببلاش؛ أي رقم أو حد مجاني من غير مصدر بيتصدق غلط.",
+        "sources": [
+          "decisions.md (قاعدة الأرقام)"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:20+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "screen-payload-baseline",
+        "title": "خط أساس لحمولة الشاشات (٦ شاشات)",
+        "status": "done",
+        "link": "https://files.instinct.com/cgl15qe93tzn",
+        "done_at": "2026-12-21T20:18:31+02:00",
+        "issue": 24,
+        "generation": 1,
+        "acceptance": [
+          "كل بناء جديد يتقارن بالأرقام دي قبل ما نقول إنه أخف.",
+          "القياس على ٣٩٠ بمتصفح نضيف."
+        ],
+        "why": "مهمة تطوير أضافها المراقب لأن طابوره فاضي: ٦٥٩–٦٦٧ كيلو لكل شاشة، منها ١٣٠ كيلو خطوط.",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/24"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T07:41:16+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "quota-thresholds",
+        "title": "عتبات 70% لكل خدمة بالأرقام",
+        "status": "done",
+        "link": "https://files.instinct.com/r1ofwg5bmluz",
+        "done_at": "2026-12-21T22:21:18+02:00",
+        "issue": 41,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 41",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/41"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T07:41:16+02:00",
+        "pre_review_rule": true
+      }
+    ],
+    "agent-01MABHE4CWAGQNNJCB7ZZEWSEV": [
+      {
+        "id": "tracker-numbers-sourced",
+        "title": "كل رقم في tracker.md له مصدر",
+        "status": "working",
+        "link": "https://files.instinct.com/0z78dj9dnd5r",
+        "done_at": "2026-12-21T18:38:00+02:00",
+        "issue": 8,
+        "generation": 1,
+        "acceptance": [
+          "كل رقم في tracker.md جنبه مصدره أو استعلامه.",
+          "الأرقام اللي بقت قديمة تتحدث بتاريخ.",
+          "لينك tracker.md."
+        ],
+        "why": "الـtracker فيه أرقام (١٢٥ رسالة، ٢٨ من ١٠٠، ١٩ وكيل) من غير مصادر مكتوبة.",
+        "sources": [
+          "company-dev/tracker.md",
+          "decisions.md (قاعدة الأرقام)"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:26:17+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "معيار القبول التالت مش منفذ، ورقم مش متسق مع باقي السجلات.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "pre_review_rule": true
+      },
+      {
+        "id": "one-full-message-per-agent",
+        "title": "رسالة واحدة كاملة لكل وكيل بدل تعليمات مقطّعة",
+        "status": "working",
+        "link": "https://files.instinct.com/1kgf9mxs65ga",
+        "done_at": "2026-12-21T18:38:00+02:00",
+        "issue": 2,
+        "generation": 1,
+        "acceptance": [
+          "نموذج رسالة واحدة لكل وكيل فيها المهمة والمعيار والمصدر.",
+          "قياس عدد الرسائل لكل وكيل بعد التطبيق.",
+          "لينك النموذج والقياس."
+        ],
+        "why": "الاقتراح رقم ٥ في tracker لسه «مستني اعتماد»، والرقم المسجل ١٢٥ رسالة في يوم منها ٦١ في أقل من ٣ دقايق.",
+        "sources": [
+          "company-dev/tracker.md (بند ٥)"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:56+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "القياس المطلوب «لكل وكيل بعد التطبيق» مش موجود؛ اللي في الصفحة قياس قبل مجمّع.",
+        "priority": "أولوية أولى — مرجوع من المراجعة"
+      },
+      {
+        "id": "dev-post-pipeline-v1",
+        "title": "خط إنتاج بوست الأسبوع: render.py + check_post.py",
+        "status": "review",
+        "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+        "done_at": "2026-12-21T18:41:01+02:00",
+        "issue": 14,
+        "generation": 1,
+        "acceptance": [
+          "سكربت بيرندر البوست من config بمقاس ١٠٨٠×١٣٥٠.",
+          "بوابة جودة بترفض الاسم الغلط والأرقام غير العربية.",
+          "بوست واحد اترندر من الخط واتفحص وطلع PASS، واللينك في المهمة."
+        ],
+        "why": "البوست الأسبوعي بيتعمل بإيد كل مرة؛ المطلوب خط إنتاج يمنع الأخطاء المتكررة (أرقام عربية، اسم البراند الكامل، مقاس ١٠٨٠×١٣٥٠).",
+        "sources": [
+          "decisions.md (اسم البراند الخارجي كامل)",
+          "lessons.md"
+        ],
+        "review_status": "pending",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-exec-check-2000",
+        "title": "أول قياس تنفيذ للأربعة المعتمدين",
+        "status": "done",
+        "link": "https://files.instinct.com/d38paklr4ct6",
+        "done_at": "2026-12-21T20:06:00+02:00",
+        "issue": 20,
+        "generation": 1,
+        "acceptance": [
+          "لكل واحد من الأربعة المعتمدين رقم واحد بمعناه، ومتكرر بنفس الطريقة في قياس تاني بعد ٢٤ ساعة.",
+          "البند اللي مقياسه لسه ورق (٥ و٨) مكتوب صريح إنه مش آلي وإيه اللي ناقص فيه.",
+          "القياس بيشتغل من نفسه من غير تدخل يد."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 20",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/20"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:55+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-split-messages-diagnosis",
+        "title": "سبب رقم الـ٥٤٪",
+        "status": "done",
+        "link": "https://files.instinct.com/jxvampa5bqzj",
+        "done_at": "2026-12-21T20:09:00+02:00",
+        "issue": 21,
+        "generation": 1,
+        "acceptance": [
+          "الرقم اللي بيتقاس عليه (٥٤٪) متعرّف في مكان واحد بفلتر مكتوب، والفلتر لما يتشغّل تاني بيرجّع ١٦ من ٤٤٦.",
+          "المقياس القديم ملغي في كل ملف بيستخدمه، ومكتوب إنه كان بيقيس ردود الرئيس على التقارير.",
+          "المقياس الجديد (تعليمات قبل رد الوكيل) بيتحسب آلي ورقمه في التقرير."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 21",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/21"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:56+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-defect-ledger-2026-12-21",
+        "title": "جرد ١٠ عيوب حقيقية من النهاردة مصنّفة بنوعها",
+        "status": "done",
+        "link": "https://files.instinct.com/lwt1ngdv5im9",
+        "done_at": "2026-12-21T22:19:00+02:00",
+        "issue": 36,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 36",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/36"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:12+02:00",
+        "pre_review_rule": true
+      },
+      {
+        "id": "dev-barriers-2026-12-21",
+        "title": "الحواجز اللي لو اتعملت العيوب الثمانية مستحيل تحصل",
+        "status": "done",
+        "link": "https://files.instinct.com/edvwz65f2gy2",
+        "done_at": "2026-12-21T22:20:00+02:00",
+        "issue": 39,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 39",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/39"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:44+02:00",
+        "pre_review_rule": true
+      }
+    ],
+    "agent-01MABCZ3J3G1GYSVW3XW0NPMDX": [
+      {
+        "id": "daily-competitor-detail",
+        "title": "منافس واحد بالتفصيل كل يوم",
+        "status": "working",
+        "link": "https://files.instinct.com/p2pwprhxuhkx",
+        "done_at": "2026-12-21T15:51:00+02:00",
+        "issue": 1,
+        "generation": 1,
+        "acceptance": [
+          "المنافس بيبيع أو بيوصّل أكل في نطاق الخانكة/المرج/٧ كم. لو لأ، يتسمى «منافس لوجستي» ويتحسب لوحده.",
+          "كل رقم في الملف جنبه مصدره وتاريخه.",
+          "الملف بيقول إيه اللي اتغير عن اليوم اللي قبله، مش وصف منافس من الأول."
+        ],
+        "why": "الجدولة اليومية ١١ الصبح شغالة، والمطلوب مخرج مكتوب مش ملاحظات.",
+        "sources": [
+          "فاحص المنافسين (todo)",
+          "decisions.md"
+        ],
+        "review_status": "bounced",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:25:53+02:00",
+        "bounced_by": "review",
+        "bounce_reason": "معيار القبول فيه حاجتين مش موجودين.",
+        "priority": "أولوية أولى — مرجوع من المراجعة",
+        "competitor_kind": "أكل أو لوجستي — التصنيف في الملف"
+      },
+      {
+        "id": "competitor-khda-w-hat",
+        "title": "خد وهات (شبرا الخيمة)",
+        "status": "done",
+        "link": "https://files.instinct.com/6xfeu4g7p4z8",
+        "done_at": "2026-12-21T18:12:00+02:00",
+        "issue": 23,
+        "generation": 1,
+        "acceptance": [
+          "المنافس متصنّف «منافس لوجستي» لأن عدد المطاعم الشريكة صفر.",
+          "ملف المنافس فيه السعر والمواعيد والحد الأدنى، أو مكتوب «غير منشور» لكل واحد.",
+          "المنافس محسوب في عدّاد اللوجستي مش في عدّاد منافسي الأكل."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 23",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/23"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:27:57+02:00",
+        "pre_review_rule": true,
+        "competitor_kind": "لوجستي"
+      },
+      {
+        "id": "competitor-watch-snapshot",
+        "title": "لقطة أسبوعية لسبعة منافسين محليين (تنزيل، تغطية، سعر مندوب، ميزات)",
+        "status": "done",
+        "link": "https://files.instinct.com/nenl8whsqxsg",
+        "done_at": "2026-12-21T20:21:44+02:00",
+        "issue": 28,
+        "generation": 1,
+        "acceptance": [
+          "كل منافس في اللقطة متصنّف «أكل» أو «لوجستي»، والعدّادين منفصلين.",
+          "كل رقم (تنزيل، تغطية، سعر مندوب) جنبه مصدره وتاريخ القياس.",
+          "اللقطة بتتقارن بالأسبوع اللي قبله والفرق مكتوب."
+        ],
+        "why": "مهمة أضافها الوكيل لنفسه لأن طابوره كان فاضي (issue #28).",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/28"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:28:41+02:00",
+        "pre_review_rule": true,
+        "competitor_kind": "أكل أو لوجستي — التصنيف في الملف"
+      },
+      {
+        "id": "competitor-salakawy",
+        "title": "تقرير سلكاوي (بنها)",
+        "status": "done",
+        "link": "https://files.instinct.com/drcczs2hfasn",
+        "done_at": "2026-12-22T00:18:00+02:00",
+        "issue": 35,
+        "generation": 1,
+        "acceptance": [
+          "المخرج منشور وله لينك."
+        ],
+        "why": "المهمة اتفتحت من الوكيل نفسه في issue رقم 35",
+        "sources": [
+          "https://github.com/abdallah5555/office/issues/35"
+        ],
+        "review_status": "approved",
+        "reviewed_by": "review",
+        "reviewed_at": "2026-12-22T05:29:11+02:00",
+        "pre_review_rule": true
+      }
+    ]
+  },
+  "agentNames": {
+    "agent-01MACE9DS16SDGAXMVABQHNZXQ": "بوست الأسبوع",
+    "agent-01M9BNREW2085GKF15WZSYD53T": "إعلانات فيسبوك",
+    "agent-01M9S7E37E2SKH0BZSHPZ61217": "إعلانات الفيديو",
+    "agent-01M9DJHBFFZE2F747PNTKKBWTS": "دليفري free build",
+    "agent-01MADSY6Y6414X4MTPH9XJG5HW": "المراجع",
+    "agent-01MADSY7K7PJQWJCX01RRR2BB7": "أوبس",
+    "agent-01MADSYZ4KMA2FY2YGD4VYX7J5": "الباحث",
+    "agent-01MADT3DG5YWJSYK4WYWV6T0FE": "مؤهّل البيانات"
+  },
+  "needs_agent": [],
+  "status_flow": {
+    "open": "مفتوحة — محدش بدأ",
+    "working": "شغال — صاحبها بيشتغل",
+    "review": "مراجعة — المخرج جاهز ومستني المراجع",
+    "done": "خلصت — المراجع قبلها",
+    "rule": "محدش بيقفل شغله بنفسه: صاحب الشغل بيوقف عند «مراجعة»، والمراجع بس هو اللي بيحوّلها «خلصت» أو بيرجعها «شغال» بسبب مكتوب."
+  },
+  "generated_from": "issues.json"
+}
