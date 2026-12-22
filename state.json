@@ -344,15 +344,16 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "coming",
-      "needs_agent": true,
+      "status": "working",
       "schedule": {
-        "agent": "أوبس: السجل والصلاحيات",
-        "linked": false,
+        "agent": "أوبس",
+        "linked": true,
         "cadence": "",
         "next_wake": null,
-        "source": "لسه مفيش وكيل"
-      }
+        "source": "agent wake_schedules",
+        "recorded_at": null
+      },
+      "agent": "agent-01MADSY7K7PJQWJCX01RRR2BB7"
     },
     "review": {
       "detail": "",
@@ -370,14 +371,42 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "coming",
-      "needs_agent": true,
+      "status": "working",
       "schedule": {
         "agent": "المراجع",
-        "linked": false,
+        "linked": true,
         "cadence": "",
         "next_wake": null,
-        "source": "لسه مفيش وكيل"
+        "source": "agent wake_schedules",
+        "recorded_at": null
+      },
+      "agent": "agent-01MADSY6Y6414X4MTPH9XJG5HW"
+    },
+    "prospector": {
+      "detail": "",
+      "growth": "",
+      "does": "بيدوّر على محلات حقيقية في المنطقة ويجيب رقمها من مصادر مفتوحة، عشان حد يتصل ويأهّلها.",
+      "permissions": {
+        "read": "مصادر مفتوحة (خرايط، أدلة، صفحات محلات)",
+        "write": "ملفات قايمة العملاء",
+        "publish": "ممنوع يكلّم أي حد أو يبعت رسالة",
+        "risk": "متوسطة"
+      },
+      "metric": {
+        "name": "عدد المحلات الحقيقية اللي بتليفون",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "working",
+      "agent": "agent-01MADSYZ4KMA2FY2YGD4VYX7J5",
+      "schedule": {
+        "agent": "الباحث عن العملاء",
+        "linked": true,
+        "cadence": "",
+        "next_wake": null,
+        "source": "agent wake_schedules",
+        "recorded_at": null
       }
     }
   },
@@ -684,7 +713,8 @@
         "content",
         "auditor",
         "checker",
-        "rival"
+        "rival",
+        "prospector"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
