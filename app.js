@@ -935,9 +935,15 @@
   const TASK_STATUS_AR = { open: "مفتوحة", working: "شغال", review: "في المراجعة", done: "خلصت" };
   function taskStatusAr(t) { return TASK_STATUS_AR[(t && t.status) || "open"] || "مفتوحة"; }
   function inReview(t) { return !!t && t.status === "review"; }
+  /* المرجوع من المراجعة بييجي أول الطابور */
+  function queueFirst(agentId) {
+    return backlogQueue(agentId)
+      .filter(t => t && t.status !== "done" && t.status !== "review")
+      .sort((a, b) => (a.bounced_by === "review" ? 0 : 1) - (b.bounced_by === "review" ? 0 : 1));
+  }
 
   function roleTask(roleId) {
-    const q = backlogQueue(roleId).filter(t => t && t.status !== "done" && t.status !== "review");
+    const q = queueFirst(roleId);
     if (!q.length) return { now: null, next: null };
     return { now: q[0], next: q[1] || null };
   }
@@ -1339,7 +1345,7 @@
       </ul>` : ""}
       <p class="sh-sub">الطابور</p>
       <ul class="timeline">
-        ${(role.live ? backlogQueue(id).filter(t => t && t.status !== "done" && t.status !== "review").slice(0, 4) : []).map(t => `<li>
+        ${(role.live ? queueFirst(id).slice(0, 4) : []).map(t => `<li>
           <div class="tl-title">${esc(t.title)}${t.priority ? ` <span style="color:#b23a2e;font-weight:700">· ${esc(t.priority)}</span>` : ""}</div>
           ${t.bounced_by === "review" ? `<div class="tl-detail" style="color:#b23a2e;font-weight:700">مرجوع من المراجعة: ${esc(t.bounce_reason || "السبب لسه مش مكتوب")}</div>` : ""}
           ${(t.acceptance || []).length ? `<div class="tl-detail">${esc((t.acceptance || []).slice(0, 2).join(" · "))}</div>` : ""}
