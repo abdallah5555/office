@@ -344,9 +344,9 @@
   "created_at": "2026-12-21T20:28:30Z",
   "body": "المخرج: وردية ٢١ ديسمبر — الترقيم اتبنى على الداتا (home_items: ٧٠.٥ ← ٣٠.٢ ك.ب، −٥٧٪) بس لسه مش مربوط في الشاشة، وصلّحت لوب ٧٩ تركيب، ولقطت إن shops مكانش في publication الريلتايم فالإبطال كان فاشل في صمت. الباقي (اختبار الحجز، عيب السلة على ٣٢٠/٣٩٠، الخطوط، النطاق ٩.٥ كم والحراس التلاتة) مجدول بكرة ٨:٣٠.\n\nagent: agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
   "agent": "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
-  "kind": "note",
-  "task_id": null,
-  "link": null,
+  "kind": "done",
+  "task_id": "build-shift-2026-12-21",
+  "link": "agentmsg-01MAD46R9JBV59685VB4ZEKVC6",
   "when": null,
   "work_status": "review"
  },
