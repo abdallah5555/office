@@ -39,7 +39,8 @@
         "grace_min": 20,
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T01:22:01Z",
-        "agent": "محتوى زيو: كاتب + مصمم"
+        "agent": "بوست الأسبوع — زيو",
+        "agent_id": "agent-01MACE9DS16SDGAXMVABQHNZXQ"
       },
       "does": "بيكتب إعلانات المحلات والمناديب ويجهّز صورها وفيديوهاتها.",
       "permissions": {
@@ -190,26 +191,6 @@
         "note": "مفيش قياس متسجل لسه"
       },
       "name": "أمين الأرشيف"
-    },
-    "analyst": {
-      "status": "idle",
-      "growth": "بيظبط دقة الأرقام",
-      "updated_at": "2026-12-21T05:27:20Z",
-      "dept": "main",
-      "does": "بيحلل أرقام الطلبات والتكاليف ويطلع منها قرار.",
-      "permissions": {
-        "read": "أرقام الطلبات والتكاليف",
-        "write": "تحليلاته",
-        "publish": "ممنوع",
-        "risk": "منخفضة"
-      },
-      "metric": {
-        "name": "عدد التحليلات اللي بقت قرار",
-        "value": null,
-        "at": null,
-        "note": "مفيش قياس متسجل لسه"
-      },
-      "name": "المحلل"
     },
     "auditor": {
       "detail": "",
@@ -1543,7 +1524,6 @@
     "teacher": "المعلّم",
     "coordinator": "المنسّق",
     "archivist": "أمين الأرشيف",
-    "analyst": "المحلل",
     "auditor": "مدقّق القرارات",
     "checker": "الفحص الشامل",
     "dev": "تطوير الشركة",
