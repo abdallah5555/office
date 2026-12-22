@@ -522,7 +522,8 @@ img{max-width:100%;display:block}
   background:var(--dc);color:#fff;font-size:10.5px;font-weight:900}
 .bf-nm{flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--navy);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bf-n{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.bf-n{font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap;background:var(--dc-soft);border:1px solid rgba(0,0,0,.05);border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:4px}
+.bf-n b{font-size:14px;font-weight:900;letter-spacing:0}
 
 /* المبنى بيفتح القاعة: الدور المختار + سطور باقي الأقسام */
 .bf.is-active{background:linear-gradient(90deg,var(--dc-soft),#fff);border-color:var(--dc);box-shadow:0 0 0 2px var(--dc-soft)}

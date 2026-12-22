@@ -383,12 +383,13 @@
   function buildingBlock(halls) {
     const rows = halls.slice().sort((a, b) => (b.floor - a.floor));
     if (!rows.length) return "";
+    const total = rows.reduce((n, r) => n + r.members.length, 0);
     const body = rows.map(r => `<button class="bf${r.dep.id === APP.hall ? " is-active" : ""}" data-hall="${esc(r.dep.id)}" style="--dc:${r.meta.color};--dc-soft:${r.meta.soft}">
         <span class="bf-fl">${arNum(r.floor + 1)}</span>
         <span class="bf-nm">${esc(r.dep.name)}</span>
-        <span class="bf-n">${arNum(r.members.length)} موظف</span>
+        <span class="bf-n"><b>${arNum(r.members.length)}</b> موظف</span>
       </button>`).join("");
-    return `<div class="bld"><div class="bld-head"><span>المبنى</span><em>${arNum(rows.length)} أدوار · دوس على الدور تنقلك لقاعته</em></div>${body}</div>`;
+    return `<div class="bld"><div class="bld-head"><span>المبنى</span><em>${arNum(rows.length)} أدوار · ${arNum(total)} موظف في ${arNum(rows.length)} أقسام · دوس على الدور تنقلك لقاعته</em></div>${body}</div>`;
   }
 
   function hallMarkup(h, selected) {
