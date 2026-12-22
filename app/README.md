@@ -47,11 +47,16 @@ tools/
 
 ## النشر
 
+الكود محفوظ على فرع `office-app` في ريبو المكتب: https://github.com/abdallah5555/office/tree/office-app/app
+
 ```bash
+cd app
 export CLOUDFLARE_API_TOKEN=$(cat /home/sandbox/.vault/cloudflare-api-token-pages-deploy-05a5ab/password)
 export CLOUDFLARE_ACCOUNT_ID=1f30ccf3d8d7bbf5ee70ce709d28d4eb
 npx --yes wrangler@4 pages deploy public --project-name zewoo-office --branch main --commit-dirty=true
 ```
+
+دفع التعديلات على الفرع: `bash app/tools/sync.sh "وصف التغيير"` (بيستخدم deploy key خاص اسمه zewoo-office-app، المفتاح في /home/sandbox/.office_deploy_key).
 
 ## الفحص قبل أي تسليم
 
