@@ -8,9 +8,10 @@
   - «اختبار التطبيق قبل الإطلاق» من عبدالله → يتكتب وبيتعلم «محتاج مراجعة».
   - قرار عادي → يتكتب عادي.
 """
+import os
 import sys
 
-sys.path.insert(0, "/workspace/office")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import decisions_queue as dq  # noqa: E402
 
 CASES = [
