@@ -387,15 +387,15 @@
     "prospector": {
       "detail": "",
       "growth": "",
-      "does": "بيدوّر على محلات حقيقية في المنطقة ويجيب رقمها من مصادر مفتوحة، عشان حد يتصل ويأهّلها.",
+      "does": "بيجيب أي داتا تتطلب منه: عملاء، مناديب، محلات، موردين، شركات، أو أي حاجة تانية — بمصدرها.",
       "permissions": {
-        "read": "مصادر مفتوحة (خرايط، أدلة، صفحات محلات)",
-        "write": "ملفات قايمة العملاء",
-        "publish": "ممنوع يكلّم أي حد أو يبعت رسالة",
+        "read": "مصادر مفتوحة (خرايط، أدلة، سجلات عامة، صفحات)",
+        "write": "ملفات قوايم البيانات",
+        "publish": "ممنوع أي تواصل مع أي حد، وممنوع أي أداة بفلوس",
         "risk": "متوسطة"
       },
       "metric": {
-        "name": "عدد المحلات الحقيقية اللي بتليفون",
+        "name": "عدد السطور الحقيقية اللي بمصدر سليم",
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
@@ -403,14 +403,43 @@
       "status": "working",
       "agent": "agent-01MADSYZ4KMA2FY2YGD4VYX7J5",
       "schedule": {
-        "agent": "الباحث عن العملاء",
+        "agent": "الباحث",
         "linked": true,
         "cadence": "",
         "next_wake": null,
         "source": "agent wake_schedules",
         "recorded_at": "2026-12-22T02:41:56Z"
       },
-      "updated_at": "2026-12-22T02:41:56Z"
+      "updated_at": "2026-12-22T02:41:56Z",
+      "dept": "research"
+    },
+    "qualifier": {
+      "detail": "",
+      "growth": "",
+      "does": "بيستلم أي لستة من الباحث، يراجع كل سطر، يشيل المكرر والغلط، ويسلّم ملف نضيف بمصدر وحالة تحقق لكل سطر.",
+      "permissions": {
+        "read": "لستات الباحث",
+        "write": "الملف النضيف",
+        "publish": "ممنوع يكلّم أي حد",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "نسبة السطور اللي عدّت التحقق",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "working",
+      "agent": "agent-01MADT3DG5YWJSYK4WYWV6T0FE",
+      "updated_at": "2026-12-22T02:43:38Z",
+      "schedule": {
+        "agent": "مؤهّل البيانات",
+        "linked": true,
+        "cadence": "",
+        "next_wake": null,
+        "source": "agent wake_schedules",
+        "recorded_at": "2026-12-22T02:43:38Z"
+      }
     }
   },
   "events": [
@@ -716,13 +745,28 @@
         "content",
         "auditor",
         "checker",
-        "rival",
-        "prospector"
+        "rival"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
         1
       ]
+    },
+    {
+      "id": "research",
+      "name": "قسم البحث",
+      "head": "prospector",
+      "status": "working",
+      "now": "بيجيب داتا بمصدرها لأي قسم محتاجها، وبيتأكد إنها نضيفة.",
+      "members": [
+        "prospector",
+        "qualifier"
+      ],
+      "updated_at": "2026-12-22T02:43:38Z",
+      "floors": [
+        3
+      ],
+      "head_label": "الباحث"
     },
     {
       "id": "company-dev",

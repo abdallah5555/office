@@ -7,7 +7,7 @@
     { id: "builder",    name: "البنّاء",   title: "بيكتب ويبني الكود",     emoji: "🛠️", desk: [1.6, 1.4], shirt: "#b23a2e", skin: "#e8b48a", live: true , dept: "zewoo" },
     { id: "content",    name: "المحتوى",   title: "فيديو وصور وكلام",      emoji: "🎬", desk: [4.9, 1.4], shirt: "#2f6f9e", skin: "#d9a074", live: true , dept: "zewoo" },
     { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true , dept: "main" },
-    { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
+    { id: "researcher", name: "باحث السوق", title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false, dept: "main" },
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
     { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
@@ -19,7 +19,8 @@
     { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" },
     { id: "review", name: "المراجع", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#3f5f8a", skin: "#e8b48a", live: true, dept: "main" },
     { id: "ops", name: "أوبس", title: "السجل والصلاحيات", emoji: "🗃️", shirt: "#2f6f9e", skin: "#d9a074", live: true, dept: "main" },
-    { id: "prospector", name: "الباحث عن العملاء", title: "بيلاقي محلات حقيقية بأرقامها", emoji: "🔖", shirt: "#9e5b2f", skin: "#e8b48a", live: true, dept: "zewoo" }
+    { id: "prospector", name: "الباحث", title: "بيجيب أي داتا بمصدرها", emoji: "🔖", shirt: "#9e5b2f", skin: "#e8b48a", live: true, dept: "research" },
+    { id: "qualifier", name: "مؤهّل البيانات", title: "بينضّف اللستة ويتحقق منها", emoji: "🧹", shirt: "#5f7a9e", skin: "#d9a074", live: true, dept: "research" }
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
   function layoutRoster() {
@@ -52,7 +53,8 @@
     "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه.",
     "review": "بيراجع مخرجات كل الأقسام بسياق نضيف قبل ما توصل لعبدالله.",
     "ops": "بيسجل كل خطوة، وبيمسك جدول صلاحيات كل موظف.",
-    "prospector": "بيلاقي محلات حقيقية في المنطقة ويجيب رقمها من مصادر مفتوحة، من غير ما يكلّم حد."
+    "prospector": "بيجيب أي داتا تتطلب منه — عملاء، مناديب، محلات، موردين، شركات — بمصدرها، من غير ما يكلّم حد.",
+    "qualifier": "بيستلم أي لستة، يراجع كل سطر، ويشيل المكرر والغلط قبل ما تتسلّم."
 };
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
