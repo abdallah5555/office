@@ -314,6 +314,7 @@
     return null;
   }
   function freshOf(r) { return !!r.at && !isStale(r.at); }
+  function busyAr(n) { return Number(n) === 1 ? "١ شغال" : arNum(n) + " شغالين"; }
   function empState(r, task) {
     if (!r.events.length && !r.dels.length && !task) return { k: "coming", label: "قادم", cls: "" };
     if (r.status === "working" && freshOf(r)) return { k: "working", label: "شغال", cls: "ok" };
@@ -364,7 +365,7 @@
 
     let h = `<section class="org-hero">
       <div class="org-hero-top"><span class="org-eyebrow">الهيكل التنظيمي</span>
-        <span class="org-live"><i></i>${arNum(working)} شغالين</span></div>
+        <span class="org-live"><i></i>${busyAr(working)}</span></div>
       <h2 class="org-name">${esc(COMPANY.name)}</h2>
       <div class="org-metrics">
         <div class="om"><b>${arNum(roles.length)}</b><span>موظف</span></div>
@@ -394,7 +395,7 @@
           <div class="dept-id"><h3>${esc(dep.name)}</h3><p>${esc(meta.fn)}</p></div>
           <span class="dept-count">${arNum(list.length)} موظفين</span>
         </header>
-        <div class="dept-now">${busy ? `<b>${arNum(busy)} شغالين</b> · ` : ""}${esc(dep.now || "شغال على شغل القسم.")}</div>`;
+        <div class="dept-now">${busy ? `<b>${busyAr(busy)}</b> · ` : ""}${esc(dep.now || "شغال على شغل القسم.")}</div>`;
       if (headRole) {
         h += empCard(headRole, true, meta.color, members.length);
       } else {
@@ -531,14 +532,28 @@
   function deptSheet(id) {
     const st = APP.data.state;
     const d = (st.departments || []).find(x => x.id === id); if (!d) return;
+    const meta = DEPT_META[d.id] || DEPT_META.main;
     const members = (d.members || []).map(roleView);
-    let h = `<div class="sh-head"><div class="av" style="background:#e6ecf5;border-color:#cfdcec;color:var(--navy);font-weight:800">${DEPT_MARK[id] || "•"}</div>
-      <div style="min-width:0"><h2>${esc(d.name)}</h2><p>${esc(d.now || "")}</p></div></div>`;
+    const headId = headIdOf(d);
+    const head = headId ? members.find(m => m.id === headId) : null;
+    const busy = members.filter(m => m.status === "working").length;
+    let h = `<div class="sh-head"><div class="dept-mark" style="--dc:${meta.color};--dc-soft:${meta.soft};--dc-line:${meta.line}">${DEPT_ICON[d.id] || DEPT_ICON.main}</div>
+      <div style="min-width:0"><h2>${esc(d.name)}</h2><p>${esc(meta.fn)} · ${arNum(members.length)} موظفين${busy ? " · " + busyAr(busy) : ""}</p></div></div>`;
+    if (d.now) h += `<div class="dept-now" style="margin:2px 0 0;--dc:${meta.color};--dc-soft:${meta.soft}">${esc(d.now)}</div>`;
+    h += `<div class="sh-sec">رئيس القسم</div>`;
+    if (head) {
+      h += `<div class="sh-row"><span class="k">${esc(head.name)}</span><span class="v">${esc(head.does || "")}</span></div>`;
+    } else {
+      h += `<div class="sh-row"><span class="k">${esc(COMPANY.chief)}</span><span class="v">${esc(COMPANY.chiefRole)} — القسم تابع له مباشرة</span></div>`;
+    }
     h += `<div class="sh-sec">الأعضاء (${arNum(members.length)})</div>`;
     members.forEach(m => {
-      h += `<div class="ev" data-role="${esc(m.id)}" style="cursor:pointer"><div class="dotcol"><i style="background:${m.status === "working" ? "var(--ok)" : m.status === "waiting" ? "var(--wait)" : "var(--idle)"}"></i></div>
-        <div class="body"><div class="l1"><span class="who">${esc(m.name)}</span><span class="pill ${m.status === "working" ? "ok" : m.status === "waiting" ? "wait" : ""}">${STATUS_AR[m.status] || m.status}</span></div>
-        <div class="txt">${esc(m.task || m.does)}</div></div></div>`;
+      const task = openTaskOf(m.id);
+      const stt = empState(m, task);
+      h += `<div class="ev" data-role="${esc(m.id)}" style="cursor:pointer;align-items:center">
+        <div class="emp-badge" style="width:34px;height:34px;border-radius:11px;--dc:${meta.color};--dc-soft:${meta.soft};--dc-line:${meta.line}"><span class="emp-ic">${roleIcon(m.id)}</span></div>
+        <div class="body"><div class="l1"><span class="who">${esc(m.name)}</span><span class="chip ${stt.cls}"><i class="dot"></i>${stt.label}</span></div>
+        <div class="txt">${esc(task ? task.title : (m.lastDel ? m.lastDel.title || "" : m.does || ""))}</div></div></div>`;
     });
     openSheet(h);
     document.querySelectorAll("#sheet [data-role]").forEach(n => { n.onclick = () => roleSheet(n.dataset.role); });
