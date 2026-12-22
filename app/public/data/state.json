@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "updated_at": "2026-12-22T04:36:04Z",
+  "updated_at": "2026-12-22T04:53:57Z",
   "roles": {
     "builder": {
       "detail": "",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
-        "next_wake": "2026-12-22T04:38:10Z",
+        "next_wake": "2026-12-22T04:54:23Z",
         "cadence": "كل ٥–١٥ دقيقة",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "دليفري build"
       },
       "does": "بيكتب ويبني كود التطبيق ويصلّح الأعطال وينشر التعديلات.",
@@ -27,7 +27,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "البنّاء"
+      "name": "البنّاء",
+      "status": "waiting",
+      "updated_at": "2026-12-21T13:01:21+02:00"
     },
     "content": {
       "detail": "",
@@ -55,7 +57,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "المحتوى"
+      "name": "المحتوى",
+      "status": "waiting",
+      "updated_at": "2026-12-22T01:14:01+02:00"
     },
     "monitor": {
       "detail": "",
@@ -66,7 +70,7 @@
         "linked": true,
         "grace_min": 90,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "المراقب"
       },
       "does": "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع.",
@@ -82,7 +86,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "المراقب"
+      "name": "المراقب",
+      "status": "waiting",
+      "updated_at": "2026-12-21T22:21:18+02:00"
     },
     "researcher": {
       "detail": "",
@@ -93,7 +99,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "الباحث: جديد يستاهل"
       },
       "does": "بيدور على معلومات السوق والأسعار ويجيب مصدرها.",
@@ -109,7 +115,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "باحث السوق"
+      "name": "باحث السوق",
+      "status": "waiting",
+      "updated_at": "2026-12-22T01:13:04+02:00"
     },
     "teacher": {
       "detail": "",
@@ -120,7 +128,7 @@
         "linked": true,
         "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "المعلّم: قواعد الفريق"
       },
       "does": "بيحوّل كل غلطة حصلت لقاعدة مكتوبة.",
@@ -136,18 +144,20 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "المعلّم"
+      "name": "المعلّم",
+      "status": "working",
+      "updated_at": "2026-12-22T05:05:47+02:00"
     },
     "coordinator": {
       "detail": "",
       "growth": "بيقلل الوقت الضايع بين المشاريع",
       "schedule": {
-        "next_wake": "2026-12-22T04:33:11Z",
+        "next_wake": "2026-12-22T05:05:25Z",
         "cadence": "كل ١٥ دقيقة · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "المنسّق"
       },
       "does": "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم.",
@@ -163,18 +173,19 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "المنسّق"
+      "name": "المنسّق",
+      "status": "waiting"
     },
     "archivist": {
       "detail": "",
       "growth": "بيرتّب الملفات أسرع",
       "schedule": {
-        "next_wake": "2026-12-22T04:40:00Z",
+        "next_wake": "2026-12-22T05:00:00Z",
         "cadence": "كل ٥ دقايق (٧ص–١١م) · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "أمين الأرشيف"
       },
       "does": "بيرتّب الملفات والقرارات في مكان واحد.",
@@ -190,7 +201,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "أمين الأرشيف"
+      "name": "أمين الأرشيف",
+      "status": "waiting",
+      "updated_at": "2026-12-21T11:17:00+02:00"
     },
     "auditor": {
       "detail": "",
@@ -200,7 +213,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "مدقّق القرارات"
       },
       "does": "بيراجع القرارات القديمة ويتأكد إنها لسه صح.",
@@ -216,7 +229,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "مدقّق القرارات"
+      "name": "مدقّق القرارات",
+      "status": "waiting",
+      "updated_at": "2026-12-22T01:15:00+02:00"
     },
     "checker": {
       "detail": "",
@@ -226,7 +241,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "الفحص الشامل"
       },
       "does": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
@@ -242,7 +257,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "الفحص الشامل"
+      "name": "الفحص الشامل",
+      "status": "waiting",
+      "updated_at": "2026-12-21T22:21:00+02:00"
     },
     "dev": {
       "detail": "",
@@ -252,7 +269,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "تطوير الشركة"
       },
       "does": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
@@ -268,7 +285,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "تطوير الشركة"
+      "name": "تطوير الشركة",
+      "status": "waiting",
+      "updated_at": "2026-12-21T22:20:00+02:00"
     },
     "gapwatch": {
       "detail": "",
@@ -278,7 +297,7 @@
         "linked": false,
         "grace_min": 30,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "راصد النواقص"
       },
       "does": "بيدوّر على الناقص قبل ما نحتاجه.",
@@ -294,7 +313,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "راصد النواقص"
+      "name": "راصد النواقص",
+      "status": "waiting",
+      "updated_at": "2026-12-22T00:25:00+02:00"
     },
     "rival": {
       "detail": "",
@@ -304,7 +325,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T04:32:12Z",
+        "recorded_at": "2026-12-22T04:53:57Z",
         "agent": "فاحص المنافسين"
       },
       "does": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
@@ -320,7 +341,9 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "name": "فاحص المنافسين"
+      "name": "فاحص المنافسين",
+      "status": "waiting",
+      "updated_at": "2026-12-21T22:34:45+02:00"
     },
     "ops": {
       "detail": "",
@@ -333,12 +356,12 @@
         "risk": "متوسطة"
       },
       "metric": {
-        "name": "نسبة المهام اللي ليها سجل كامل",
+        "name": "عدد المهام من غير دليل أو من غير صاحب",
         "value": null,
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "working",
+      "status": "idle",
       "schedule": {
         "agent": "أوبس",
         "linked": true,
@@ -368,7 +391,7 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "working",
+      "status": "idle",
       "schedule": {
         "agent": "المراجع",
         "linked": true,
@@ -397,7 +420,7 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "working",
+      "status": "idle",
       "agent": "agent-01MADSYZ4KMA2FY2YGD4VYX7J5",
       "schedule": {
         "agent": "الباحث عن العملاء",
@@ -428,7 +451,7 @@
         "at": null,
         "note": "مفيش قياس متسجل لسه"
       },
-      "status": "working",
+      "status": "idle",
       "agent": "agent-01MADT3DG5YWJSYK4WYWV6T0FE",
       "updated_at": "2026-12-22T02:43:38Z",
       "schedule": {
@@ -1538,7 +1561,7 @@
   },
   "permissions": {
     "v": 1,
-    "at": "2026-12-22T06:36:04+02:00",
+    "at": "2026-12-22T06:39:30+02:00",
     "source": "team-rules.md §٤ + اللي كل دور بيعمله فعلًا",
     "risk_levels": {
       "منخفضة": "قراية وبحث وفحص — يمشي لوحده",
