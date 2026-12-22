@@ -7,7 +7,7 @@
     { id: "builder",    name: "البنّاء",   title: "بيكتب ويبني الكود",     emoji: "🛠️", desk: [1.6, 1.4], shirt: "#b23a2e", skin: "#e8b48a", live: true , dept: "zewoo" },
     { id: "content",    name: "المحتوى",   title: "فيديو وصور وكلام",      emoji: "🎬", desk: [4.9, 1.4], shirt: "#2f6f9e", skin: "#d9a074", live: true , dept: "zewoo" },
     { id: "monitor",    name: "المراقب",   title: "بيراقب الشغل والأخطاء", emoji: "👁️", desk: [8.2, 1.4], shirt: "#d9a441", skin: "#c98b5e", live: true , dept: "main" },
-    { id: "researcher", name: "الباحث",    title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
+    { id: "researcher", name: "باحث السوق", title: "بيبحث وبيقرا ويقارن",   emoji: "🔎", desk: [1.6, 5.0], shirt: "#3f8f7a", skin: "#e8b48a", live: true , dept: "main" },
     { id: "analyst",    name: "المحلل",    title: "بيحلل الأرقام",          emoji: "📊", desk: [4.9, 5.0], shirt: "#7a6fa8", skin: "#d9a074", live: false, dept: "main" },
     { id: "teacher",    name: "المعلّم",   title: "بيحوّل الغلط لقواعد",     emoji: "🎓", desk: [8.2, 5.0], shirt: "#8f6b4a", skin: "#c98b5e", live: true, bub: [1.6, 0.6, 3.6], dept: "main" },
     { id: "coordinator",name: "المنسّق",  title: "بيضمن مفيش مشروع بيوقف", emoji: "🧭", desk: [6.9, 6.7], shirt: "#8a4f7d", skin: "#d9a074", live: true, dept: "main" },
@@ -18,8 +18,9 @@
     { id: "dev",        name: "تطوير الشركة", title: "بيطوّر الشغل والقواعد", emoji: "🧩", shirt: "#4f7a5a", skin: "#e8b48a", live: true, dept: "company-dev" },
     { id: "gapwatch",   name: "راصد النواقص", title: "بيدوّر على الناقص قبل ما نحتاجه", emoji: "🔭", shirt: "#6a5a8a", skin: "#c98b5e", live: true, dept: "company-dev" },
     { id: "review", name: "المراجع", title: "بيراجع قبل التسليم", emoji: "🧐", shirt: "#3f5f8a", skin: "#e8b48a", live: true, dept: "main" },
-    { id: "ops", name: "أوبس", title: "السجل والصلاحيات", emoji: "🗃️", shirt: "#2f6f9e", skin: "#d9a074", live: true, dept: "main" },
-    { id: "prospector", name: "الباحث عن العملاء", title: "بيلاقي محلات حقيقية بأرقامها", emoji: "🔖", shirt: "#9e5b2f", skin: "#e8b48a", live: true, dept: "zewoo" }
+    { id: "ops", name: "العمليات", title: "السجل والصلاحيات", emoji: "🗃️", shirt: "#2f6f9e", skin: "#d9a074", live: true, dept: "main" },
+    { id: "prospector", name: "الباحث عن العملاء", title: "بيجيب أي داتا بمصدرها", emoji: "🔖", shirt: "#9e5b2f", skin: "#e8b48a", live: true, dept: "research" },
+    { id: "qualifier", name: "مؤهّل البيانات", title: "بينضّف اللستة ويتحقق منها", emoji: "🧹", shirt: "#5f7a9e", skin: "#d9a074", live: true, dept: "research" }
   ];
   /* desks come from the roster itself: add an employee and a desk appears with it */
   function layoutRoster() {
@@ -52,10 +53,18 @@
     "gapwatch": "بيدوّر على الناقص قبل ما نحتاجه.",
     "review": "بيراجع مخرجات كل الأقسام بسياق نضيف قبل ما توصل لعبدالله.",
     "ops": "بيسجل كل خطوة، وبيمسك جدول صلاحيات كل موظف.",
-    "prospector": "بيلاقي محلات حقيقية في المنطقة ويجيب رقمها من مصادر مفتوحة، من غير ما يكلّم حد."
+    "prospector": "بيجيب أي داتا تتطلب منه — عملاء، مناديب، محلات، موردين، شركات — بمصدرها، من غير ما يكلّم حد.",
+    "qualifier": "بيستلم أي لستة، يراجع كل سطر، ويشيل المكرر والغلط قبل ما تتسلّم."
 };
 
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r => [r.id, r]));
+  /* اسم الدور بالعربي دايمًا: من الروستر، وبعده من role_names في state.json، وممنوع نطبع id إنجليزي */
+  function roleLabel(id) {
+    if (!id) return "مش متحدد";
+    if (ROLE_BY_ID[id]) return ROLE_BY_ID[id].name;
+    const n = (currentState && currentState.role_names) ? currentState.role_names[id] : null;
+    return n || "مش متحدد";
+  }
 
   const STATUS_AR = { working: "شغال", waiting: "مستني دورته", idle: "مستني دورته", coming: "قادم", unknown: "مش معروف" };
   const STALE_MIN = 30;
@@ -887,7 +896,7 @@
       const ds = dataUnknown() ? { tone: "none", label: "مش معروف", phrase: "" } : deptState(d);
       const st = ds.tone === "working" ? "working" : ds.tone === "recent" ? "waiting" : ds.tone === "stale" ? "unknown" : "idle";
       const fresh = ds.tone === "working";
-      const head = d.head ? (ROLE_BY_ID[d.head] ? ROLE_BY_ID[d.head].name : d.head) : "مش متحدد";
+      const head = d.head ? roleLabel(d.head) : "مش متحدد";
       const members = (d.members || []).map(id => {
         const r = ROLE_BY_ID[id];
         if (!r) return "";
@@ -1104,7 +1113,7 @@
       const ds = deptState(dep);
       const st = ds.tone;
       const peek = members.length ? miniRoom(members) : "";
-      const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
+      const head = dep.head_label ? dep.head_label : roleLabel(dep.head);
       return `<button class="bld-floor ${st}" data-dept="${esc(dep.id)}">
         <span class="bf-peek">${peek || `<i class="bdesk ghost"></i>`}</span>
         <span class="bf-info">
@@ -1123,7 +1132,7 @@
     openDept = id;
     document.getElementById("building-wrap").hidden = true;
     document.getElementById("floor-panel").hidden = false;
-    const head = dep.head_label ? dep.head_label : (dep.head && ROLE_BY_ID[dep.head] ? ROLE_BY_ID[dep.head].name : "مش متحدد");
+    const head = dep.head_label ? dep.head_label : roleLabel(dep.head);
     const ds = deptState(dep);
     document.getElementById("floor-head").innerHTML = `
       <div class="fh-top"><span class="p-name">${esc(dep.name)}</span><span class="c-state ${ds.tone}">${esc(ds.label)}</span></div>
@@ -1446,17 +1455,22 @@
         resources: Array.isArray(data.resources) ? data.resources : [],
         deliverables: Array.isArray(data.deliverables) ? data.deliverables : [],
         resources_at: data.resources_at || null,
-        updated_at: data.updated_at || null
+        updated_at: data.updated_at || null,
+        role_names: data.role_names || {}
       };
       writeCache(currentState);
       lastGood = Date.now();
       lastGoodAt = currentState.updated_at;
-      if (got.via === "api") {
+      /* api وraw الاتنين بيقروا من main — نفس مصدر الحقيقة. الفرق إن raw عليه كاش دقايق.
+         البانر يظهر بس لو البيانات نفسها أقدم من ٦ ساعات. */
+      const DATA_OLD_MIN = 6 * 60;
+      const dataAgeMin = lastGoodAt ? (Date.now() - Date.parse(lastGoodAt)) / 60000 : null;
+      if (dataAgeMin !== null && dataAgeMin > DATA_OLD_MIN) {
+        setLive("قديم", "is-stale");
+        showBar("البيانات أقدم من ٦ ساعات — آخر تحديث " + relAr(lastGoodAt) + ". حد من الفريق لازم يشغّل دورة.");
+      } else {
         setLive("لايف", "");
         hideBar();
-      } else {
-        setLive("قديم", "is-stale");
-        showBar("البيانات ممكن تكون متأخرة — بقرا من نسخة قديمة. آخر تحديث: " + relAr(lastGoodAt));
       }
       const nextMeeting = data.meeting || null;
       if (prevMeeting && (prevMeeting.roles || []).length && !nextMeeting) {
