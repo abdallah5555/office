@@ -328,84 +328,6 @@
         "note": "مفيش قياس متسجل لسه"
       }
     },
-    "review-zewoo": {
-      "detail": "",
-      "growth": "",
-      "does": "بيراجع مخرجات قسم التطوير بسياق نضيف قبل ما توصل لعبدالله.",
-      "permissions": {
-        "read": "المخرج والمواصفات بس",
-        "write": "تقرير المراجعة",
-        "publish": "ممنوع",
-        "risk": "منخفضة"
-      },
-      "metric": {
-        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
-        "value": null,
-        "at": null,
-        "note": "مفيش قياس متسجل لسه"
-      },
-      "status": "coming",
-      "needs_agent": true,
-      "schedule": {
-        "agent": "مراجع التطوير",
-        "linked": false,
-        "cadence": "",
-        "next_wake": null,
-        "source": "لسه مفيش وكيل"
-      }
-    },
-    "review-main": {
-      "detail": "",
-      "growth": "",
-      "does": "بيراجع مخرجات القسم الرئيسي بسياق نضيف قبل ما توصل لعبدالله.",
-      "permissions": {
-        "read": "المخرج والمواصفات بس",
-        "write": "تقرير المراجعة",
-        "publish": "ممنوع",
-        "risk": "منخفضة"
-      },
-      "metric": {
-        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
-        "value": null,
-        "at": null,
-        "note": "مفيش قياس متسجل لسه"
-      },
-      "status": "coming",
-      "needs_agent": true,
-      "schedule": {
-        "agent": "مراجع القسم الرئيسي",
-        "linked": false,
-        "cadence": "",
-        "next_wake": null,
-        "source": "لسه مفيش وكيل"
-      }
-    },
-    "review-company-dev": {
-      "detail": "",
-      "growth": "",
-      "does": "بيراجع مخرجات قسم تطوير الشركة بسياق نضيف قبل ما توصل لعبدالله.",
-      "permissions": {
-        "read": "المخرج والمواصفات بس",
-        "write": "تقرير المراجعة",
-        "publish": "ممنوع",
-        "risk": "منخفضة"
-      },
-      "metric": {
-        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
-        "value": null,
-        "at": null,
-        "note": "مفيش قياس متسجل لسه"
-      },
-      "status": "coming",
-      "needs_agent": true,
-      "schedule": {
-        "agent": "مراجع تطوير الشركة",
-        "linked": false,
-        "cadence": "",
-        "next_wake": null,
-        "source": "لسه مفيش وكيل"
-      }
-    },
     "ops": {
       "detail": "",
       "growth": "",
@@ -426,6 +348,32 @@
       "needs_agent": true,
       "schedule": {
         "agent": "أوبس: السجل والصلاحيات",
+        "linked": false,
+        "cadence": "",
+        "next_wake": null,
+        "source": "لسه مفيش وكيل"
+      }
+    },
+    "review": {
+      "detail": "",
+      "growth": "",
+      "does": "بيراجع مخرجات كل الأقسام بسياق نضيف قبل ما توصل لعبدالله.",
+      "permissions": {
+        "read": "المخرج والمواصفات بس، من غير تفكير الكاتب",
+        "write": "تقرير المراجعة",
+        "publish": "ممنوع",
+        "risk": "منخفضة"
+      },
+      "metric": {
+        "name": "عدد الملاحظات الخطيرة اللي اتلقطت قبل عبدالله",
+        "value": null,
+        "at": null,
+        "note": "مفيش قياس متسجل لسه"
+      },
+      "status": "coming",
+      "needs_agent": true,
+      "schedule": {
+        "agent": "المراجع",
         "linked": false,
         "cadence": "",
         "next_wake": null,
@@ -712,8 +660,8 @@
         "monitor",
         "archivist",
         "analyst",
-        "review-main",
-        "ops"
+        "ops",
+        "review"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
@@ -736,8 +684,7 @@
         "content",
         "auditor",
         "checker",
-        "rival",
-        "review-zewoo"
+        "rival"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
@@ -751,8 +698,7 @@
       "now": "بيحسّن القواعد والتقارير وسرعة الشغل.",
       "members": [
         "dev",
-        "gapwatch",
-        "review-company-dev"
+        "gapwatch"
       ],
       "updated_at": "2026-12-21T06:05:03Z",
       "floors": [
