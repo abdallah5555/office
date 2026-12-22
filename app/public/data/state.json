@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "updated_at": "2026-12-22T03:33:55Z",
+  "updated_at": "2026-12-22T03:36:54Z",
   "roles": {
     "builder": {
       "detail": "",
       "growth": "بيقلل وقت النشر ويظبط الاختبارات",
       "schedule": {
-        "next_wake": "2026-12-22T03:18:02Z",
+        "next_wake": "2026-12-22T04:01:08Z",
         "cadence": "كل ٥–١٥ دقيقة",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "دليفري build"
       },
       "does": "بيكتب ويبني كود التطبيق ويصلّح الأعطال وينشر التعديلات.",
@@ -65,7 +65,7 @@
         "linked": true,
         "grace_min": 90,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "المراقب"
       },
       "does": "بيراقب السيرفر والأخطاء وينبّه أول ما حاجة تقع.",
@@ -92,7 +92,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "الباحث: جديد يستاهل"
       },
       "does": "بيدور على معلومات السوق والأسعار ويجيب مصدرها.",
@@ -119,7 +119,7 @@
         "linked": true,
         "grace_min": 60,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "المعلّم: قواعد الفريق"
       },
       "does": "بيحوّل كل غلطة حصلت لقاعدة مكتوبة.",
@@ -141,12 +141,12 @@
       "detail": "",
       "growth": "بيقلل الوقت الضايع بين المشاريع",
       "schedule": {
-        "next_wake": "2026-12-22T03:14:57Z",
+        "next_wake": "2026-12-22T06:00:00Z",
         "cadence": "كل ١٥ دقيقة · وليلًا ١ و٥",
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "المنسّق"
       },
       "does": "بيوزّع الشغل بين الموظفين ويتابع أي تعارض بينهم.",
@@ -173,7 +173,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "أمين الأرشيف"
       },
       "does": "بيرتّب الملفات والقرارات في مكان واحد.",
@@ -219,7 +219,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "مدقّق القرارات"
       },
       "does": "بيراجع القرارات القديمة ويتأكد إنها لسه صح.",
@@ -245,7 +245,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "الفحص الشامل"
       },
       "does": "بيفحص الشغل بعد كل تعديل ويبلغ بالنتيجة.",
@@ -271,7 +271,7 @@
         "linked": false,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "تطوير الشركة"
       },
       "does": "بيطوّر شكل المكتب وطريقة الشغل نفسها.",
@@ -297,7 +297,7 @@
         "linked": false,
         "grace_min": 30,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "راصد النواقص"
       },
       "does": "بيدوّر على الناقص قبل ما نحتاجه.",
@@ -323,7 +323,7 @@
         "linked": true,
         "grace_min": 20,
         "source": "agent wake_schedules",
-        "recorded_at": "2026-12-22T03:14:37Z",
+        "recorded_at": "2026-12-22T03:36:54Z",
         "agent": "فاحص المنافسين"
       },
       "does": "بيتابع المناديب والمنافسين ويقارن أسعارهم.",
