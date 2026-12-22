@@ -4,6 +4,12 @@
   "title": "done | visual-check-rtl-rule | https://github.com/abdallah5555/office/issues/42 | 2026-12-22T05:10:00+02:00",
   "state": "open",
   "created_at": "2026-12-22T03:10:44Z",
+  "body": "زوّدت قاعدة سادسة للأداة visual_check.mjs: rtl-in-ltr — نص عربي جوه صندوق اتجاهه ltr وأوسع من الصندوق، فبيتقطع من أول الكلام. دي بالظبط حالة خانة البحث على الخريطة في /basket اللي لقيتها بعيني امبارح («زِر باسم المكان» بدل «دوّر باسم المكان»). القاعدة بتفرّق بين الحالتين: نفس النص في صندوق rtl بيتحسب text-truncated، وفي صندوق ltr بيتحسب rtl-in-ltr، والنص اللي بيدخل في مكانه مش بيتبلّغ عنه أصلًا. اتجرّبت على ٣ حالات مزروعة (طلعت صح) وعلى /privacy و/terms و/account-deletion حقيقية (صفر إيجابيات كاذبة). الأداة بقت ٦ قواعد، وملفها هيتحدّث عند Main الصبح مع إنه لسه ما اتنشرش في الريبو من ناحيتي — النشر ممنوع بالليل.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "visual-check-rtl-rule",
+  "link": "https://github.com/abdallah5555/office/issues/42",
+  "when": "2026-12-22T05:10:00+02:00",
   "work_status": "review"
  },
  {
@@ -11,6 +17,12 @@
   "title": "done | rename-boundary-audit | https://files.instinct.com/aptbp4jj649e | 2026-12-22T05:10:00+02:00",
   "state": "open",
   "created_at": "2026-12-22T03:08:25Z",
+  "body": "فحص حد إعادة التسمية: قسم زيو دليفري ← قسم التطوير. مهمة تطوير نفسي (الطابور كان فاضي، ودي مهمة آمنة).\n\n{\"id\":\"rename-boundary-audit\",\"title\":\"حد التسمية: داخلي مقابل خارجي\",\"why\":\"قرار ٢٢ ديسمبر شال اسم زيو من جوه الشركة، وقرار ٢١ ديسمبر بيفرض «زيو دليفري» كامل على أي حاجة توصل للعميل. من غير حد واضح، حد هيعيد تسمية الشاشات كمان.\",\"acceptance\":[\"فحص صفحات التطبيق العامة إن الاسم القديم لسه فيها\",\"فحص ملفات الشركة إن الاسم القديم اتشال\",\"حد مكتوب بين الاتنين\"],\"status\":\"done\",\"link\":\"https://files.instinct.com/aptbp4jj649e\",\"done_at\":\"2026-12-22T05:10:00+02:00\"}\n\n**النتيجة:**\n- **صفحات التطبيق العامة سليمة:** «زيو دليفري» موجود ٤ مرات في كل صفحة من الرئيسية والخصوصية والشروط والمساعدة — وده الصح، الاسم الخارجي متلمسش.\n- **ملفات الشركة لسه فيها الاسم القديم:** `lessons.md` مرتين، و`conflicts.md` مرتين (الباتش اتبعت للمكتب ٤:٢٦ ولسه ما اتنفذش).\n- **الحد مش مكتوب في أي مكان.** ضفت البند رقم ١٥ في `conflicts.md` عندي بقاعدة الحد: الاسم القديم ممنوع في ملفات الشركة، والاسم الكامل إلزامي على أي شاشة أو بوست أو إعلان.\n\nالمخرج: https://files.instinct.com/aptbp4jj649e (بند ١٥ في المقفول)",
+  "agent": null,
+  "kind": "done",
+  "task_id": "rename-boundary-audit",
+  "link": "https://files.instinct.com/aptbp4jj649e",
+  "when": "2026-12-22T05:10:00+02:00",
   "work_status": "review"
  },
  {
@@ -18,6 +30,12 @@
   "title": "night-draft | competitor-hatly | 2026-12-22T05:05:00Z",
   "state": "open",
   "created_at": "2026-12-22T03:05:40Z",
+  "body": "مسودة بحث هاتلي (hatly.me) جاهزة في /workspace/competitors/hatly_draft.md — ٨ أقسام. تتنشر ٨ الصبح ويتفتح لها issue done باللينك. الخلاصة: السنطة/الغربية يعني بره سوقنا، واتساب بس، أسعاره استرشادية بكلامه هو، توصيل داخلي ١٥ ج.م، ومفيش تطبيق ولا تتبع ولا شروط. لاحظ: اسم هاتلي مستخدم في منتجين تانيين (hatly-app.com و تطبيق EON Agency) ومش متأكد إنهم نفس الصاحب.",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -25,6 +43,12 @@
   "title": "baseline | log-volume-before | خط الأساس قبل Errors Only",
   "state": "open",
   "created_at": "2026-12-22T03:05:33Z",
+  "body": "قياس 22 ديسمبر 05:05، قبل أي تغيير. ده الرقم اللي التغيير هيتقارن بيه.\n\nالاستهلاك (الدورة 7 ديسمبر – 7 يناير):\n- Log Ingestion: 1.133 من 1 جيجا (113%) — عدّى الحد، لكن بيزيد ~0.03 جيجا/يوم، يعني الزيادة مش بتتسارع.\n- Cached Egress: 4.128 من 5 (83%) — زيادة 7 ميجا بس في 6.75 ساعة ليلًا.\n- Egress: 2.513 (50%) · Database 0.088 (18%) · Edge Functions 20,754 (4%) · Storage 0.024 (2%) · MAU 666.\n\nجدول app_errors موجود وبيستقبل: 1,886 صف دلوقتي. ده رقم المقارنة — بعد Errors Only لازم يفضل بيزيد.\n\nفحص صحة 05:03: zewoo.pages.dev 200 · بوابة الفحوص passing · عدّادي Gemini وsupabase-usage لسه 404.\n\nمفيش أي إعداد اتغير. التغيير نفسه 8 الصبح.",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -32,6 +56,12 @@
   "title": "done | guard-coverage-audit | https://files.instinct.com/9zvxevxrsmzt | 2026-12-22T05:05:00Z",
   "state": "open",
   "created_at": "2026-12-22T03:05:25Z",
+  "body": "جرد تغطية الحواجز للـ٣٣ قاعدة: ٨ محروسة، ٨ ممكنة، ١٧ بالعين. واللي بالعين مكتوب ليه مش إهمال (أحكام سياقية، وأي سكربت بيقيسها هيوقّع شغل سليم). مع ٣ حواجز مقترحة بالتفصيل: فحص SQL لـselect * وset role، فحص القيم الممنوعة من decisions.md، وفحص النشر.\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "guard-coverage-audit",
+  "link": "https://files.instinct.com/9zvxevxrsmzt",
+  "when": "2026-12-22T07:05:00+02:00",
   "work_status": "review"
  },
  {
@@ -39,6 +69,12 @@
   "title": "done | new-sources-tested | https://files.instinct.com/4rclfzyu30de | 2026-12-22T05:03:47+02:00",
   "state": "open",
   "created_at": "2026-12-22T03:03:47Z",
+  "body": "تلات مصادر جديدة اتجربت (Similarweb وAppfigures وTracxn). النتيجة المهمة: هاري آب رقم ١٥ في مصر، وأوردرلي وأخدمني ودوسة وCR مش في أول ٥١ تطبيق. القرار: Similarweb يتضاف للمراقبة الأسبوعية.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "new-sources-tested",
+  "link": "https://files.instinct.com/4rclfzyu30de",
+  "when": "2026-12-22T05:03:47+02:00",
   "work_status": "review"
  },
  {
@@ -46,6 +82,12 @@
   "title": "done | draft-weekly-post-2026-12-31 | https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-22T05:03:32+02:00",
   "state": "open",
   "created_at": "2026-12-22T03:03:32Z",
+  "body": "مسودة بوست الخميس ٣١ ديسمبر بزاوية «روح اطلبلي من محل» على القالب الكحلي (صورة حواوشي)، بكابشن جاهز، عدّت check_post.py ومعاينة الفيد. مسودة بس — محتاجة موافقة الرئيس قبل أي نشر.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "draft-weekly-post-2026-12-31",
+  "link": "https://drive.google.com/file/d/1w5cmiqqq2x_De4J2yhPjZisER2IzxZdD/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-22T05:03:32+02:00",
   "work_status": "review"
  },
  {
@@ -53,6 +95,12 @@
   "title": "fix | gaps-baseline | مصادر الأرقام",
   "state": "open",
   "created_at": "2026-12-22T03:02:41Z",
+  "body": "# رصد النواقص — خط الأساس ومقياس الاكتشاف\n\n**التاريخ:** ٢١ ديسمبر ٢٠٢٦ · **الكاتب:** راصد النواقص · **الحالة:** خط أساس بيتقاس عليه كل دورة.\n\n## المقياس\nمقياسي هو الفرق بين ما حاجة تبدأ تتكسر، وما حد ياخد باله. كل بند بيتسجل بثلاث خانات: بدأت / اتكشفت / الفرق. الهدف مش تقرير عن الشغل، الهدف تقصير الفرق.\n\n## خط الأساس — ٥ حوادث من ٢١ ديسمبر\n\n| # | الحادثة | بدأت | اتكشفت | الفرق |\n|---|---|---|---|---|\n| ١ | محفظة المحل — قرار ومش مبني | ١٣ ديسمبر | ٢١ ديسمبر ٧:٤٥ | ٨ أيام |\n| ٢ | جوجل بلاي — قرار مستني وقفة | ١٣ ديسمبر | ٢١ ديسمبر ٧:٤٥ | ٨ أيام |\n| ٣ | علامة «زيو» التجارية — قرار مش بدأ | ١٤ ديسمبر | ٢١ ديسمبر ٧:٤٥ | ٧ أيام |\n| ٤ | كوتة Gemini TTS — ٤٨ طلب مطلوب مقابل ١٠ في اليوم | ١٤ ديسمبر | ٢١ ديسمبر ٢:٤١ | ٧ أيام |\n| ٥ | رقمين متعارضين لعدد الوكلاء | ٢١ ديسمبر ٧:١١ | ٢١ ديسمبر ٧:٤٥ | ٣٤ دقيقة |\n\n**المصادر:** بنود القرارات ١٣ و١٤ ديسمبر في `decisions.md` · تقرير الرئيس اليومي ٢١ ديسمبر ٧:٤٥ ص · رسالة الرئيس ١٤ ديسمبر عن خطة الإعلانات · خطأ 429 من Gemini في ترانسكريبت وكيل المحتوى ٢١ ديسمبر ٢:٤١ ص · تقرير الرئيس ٢١ ديسمبر ٧:٤٥ ص (بند «رقمين متعارضين»).\n\n## النمط\nالفرق بيبقى أيام لما الحاجة مش مكتوبة كالتزام بتاريخ ومالك. وبيبقى دقايق لما فيه رقم بيتقارن برقم تاني.\n\n## دورة ٩:٤٧\n\n- الكاشد إيجرس: ٤.٠٩ / ٥ جيجا (٨٢٪)، ٠.٢٩ جيجا في اليوم، السقف متوقع حوالي ٢٤ ديسمبر.\n  **المصدر:** صفحة استهلاك سوبابيز — قياس المراقب ٢١ ديسمبر ٨:٣٧ ص (تقرير المراقب المحفوظ في سجل الشركة).\n- Log Ingestion: ١.١١ / ١ جيجا (١١١٪) — اللوجات بتتقطع.\n  **المصدر:** نفس قياس المراقب ٢١ ديسمبر ٨:٣٧ ص.\n- ا",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -60,6 +108,12 @@
   "title": "done | archive-numbers-sourced | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-22T01:22+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:22:44Z",
+  "body": "كل رقم في مخرجات الأرشيف بقى جنبه مصدره في نفس السطر: 179 سجل = المصدر استعلام مباشر على جدول public.archive_files يوم 21 ديسمبر 2026؛ 174 متخزن = نفس الاستعلام مع شرط storage_path not like 'external|%'؛ 5 روابط APK = نفس الاستعلام مع شرط storage_path like 'external|%'؛ 175 أوبجيكت = list API على bucket company-archive (الـ174 + _index/archive-index.csv)؛ 87.2 ميجا = مجموع عمود byte_size للصفوف المتخزنة في نفس الجدول؛ 588 ميجا = مجموع العمود لكل الصفوف؛ 200 = طلب HEAD حقيقي على كل رابط GitHub Releases. اتأكدت من الأرقام كلها تاني الساعة 1:22 صباح 22 ديسمبر 2026 وطلعت زي ما هي، وحدّثت السطور على الصفحة وARCHIVE.md بالمصدر (generation 6).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "archive-numbers-sourced",
+  "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+  "when": "2026-12-22T01:22:00+02:00",
   "work_status": "review"
  },
  {
@@ -67,6 +121,12 @@
   "title": "list | cron-14-jobs | قايمة الوظائف الـ14 وترددها وأثر تأخيرها",
   "state": "open",
   "created_at": "2026-12-21T23:17:59Z",
+  "body": "قراءة فقط من cron.job في 22 ديسمبر 01:15. الرقم المرجعي: 5,956 تشغيل في 24 ساعة.\n\nكل دقيقة (3 وظائف = 4,320 تشغيل/يوم = 72% من الحجم):\n- jobid 9 — dispatch_clock() — بيدفع دورة التوزيع. حساس للثانية.\n- jobid 14 — order_shop_timeout(15) — بيقفل نافذة قبول المحل بعد 15 دقيقة. لو اتأخر، محل مهمل يفضل ماسك أوردر.\n- jobid 18 — _order_delivering_clock(25, 35, ...) — مواعيد التوصيل والتحذيرات. لو اتأخر، مندوب متأخر ما يتنبهش.\n\nكل 5 دقايق (5 وظائف = 1,440 تشغيل/يوم = 24%):\n- jobid 1 — _ops_tg_stale_orders(10) — تنبيه تيليجرام بأوردرات واقفة. تأخير 10 دقايق مش مؤثر.\n- jobid 13 — _order_age_reminders(5) — تذكيرات عمر الأوردر.\n- jobid 16 — _ops_tg_ready_without_courier(...) — تنبيه أوردر جاهز بدون مندوب.\n- jobid 19 — _transfer_expire() — بيقصي مدة تأكيد التحويل. تأخير 10 دقايق مقبول.\n- jobid 20 — _warm_ping() — إبقاء المشروع صاحي. مش محتاج 5 دقايق.\n\nكل 10 دقايق: jobid 5 — send_daily_summary().\nكل 30 دقيقة: jobid 26 — send_daily_nudges().\nيومية: jobid 7 (7 مساءً) send_app_suggestions_digest · jobid 22 (3:15 ص) _privilege_snapshot · jobid 24 (7:30 م) _ops_tg_captain_cuts_daily · jobid 25 (10:10 م) _debt_credits_import.\n\nالحساب: لو الخمسة بتوع 5 دقايق اتحولوا لـ15 دقيقة (و_warm_ping لساعة)، الاستهلاك ينزل من 5,956 لـ~4,700 (-21%). الحجم الكبير كله في التلاتة بتوع الدقيقة، ودول بالظبط اللي مينفعش يتأخروا.\n\nالخلاصة: تقليل التردد لوحده مش كفاية. الحل الأكبر هو Log volume control على Errors Only، وتقليل التردد يبقى تحسين تاني مش بديل.",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -74,6 +134,12 @@
   "title": "done | public-pages-audit | https://zewoo.pages.dev/photo-credits | 2026-12-22T01:20:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:16:58Z",
+  "body": "تدقيق ليلي على الصفحات العامة الخمسة (قراية بس، مفيش نشر ولا تعديل). النتيجة: /privacy و/terms و/account-deletion بيفتحوا عادي لزائر جديد، لكن /photo-credits و/distributor بيقفوا على شاشة «أذونات زيو دليفري» — الزائر مش شايف محتوى الصفحة خالص (٩٢٩ حرف = نص شاشة الأذونات) لحد ما يدوس «كممّل من غير الأذونات»، وبعدها /photo-credits بيرجع محتواه الحقيقي (١٦٩٥ حرف) و/distributor بيرجع لوحة الموزّع (٦٨٩ حرف). اتأكدت من الاتنين: من fetch من غير جلسة، ومن متصفح حقيقي بجلسة ومن غيرها. ده مهم في /photo-credits تحديدًا لأنها صفحة إسناد الصور (CC BY-SA) — اللي بيدخل عليها من لينك برّه المفروض يشوف الإسناد مش طلب أذونات.\nملاحظة تانية في نفس الصفحة: شاشة الأذونات بتقول «الأوردر» مرتين، والمكتب قرر توحيدها «طلب» (issue #34/#37).\nمفيش تقرير منشور الليلة — النشر ممنوع بالليل، بيتعمل ٨ الصبح.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "public-pages-audit",
+  "link": "https://zewoo.pages.dev/photo-credits",
+  "when": "2026-12-22T01:20:00+02:00",
   "work_status": "review"
  },
  {
@@ -81,6 +147,12 @@
   "title": "done | gap-ledger-20261222 | https://files.instinct.com/un201wl1isb6 | 2026-12-22T01:16:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:16:29Z",
+  "body": "سجل الرصد: ١٥ حادثة في يومين، مرتبة بالفرق من ١٤ يوم لحد دقيقة. الخط الفاصل: كل حادثة بدأت قبل ٨ الصبح عاشت أيام، وكل اللي بعد تشغيل الحلقة اتكشفت في ساعات أو دقايق. مفتوح: أوردرات حقيقية صفر، ومهمة build-shift مسجلة done من غير لينك.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "gap-ledger-20261222",
+  "link": "https://files.instinct.com/un201wl1isb6",
+  "when": "2026-12-22T01:16:00+02:00",
   "work_status": "review"
  },
  {
@@ -88,6 +160,12 @@
   "title": "done | number-source-guard | https://files.instinct.com/ddq96ph27b6c | 2026-12-22T01:15:00Z",
   "state": "open",
   "created_at": "2026-12-21T23:16:01Z",
+  "body": "حاجز الأرقام: number_source_guard.py بيمسك أي رقم في ملف نصي من غير سند في نفس السطر أو اللي بعده، ويطلع كود ١ ويقول الملف والسطر والرقم. الاستثناءات مكتوبة في السكربت (لينكات، تواريخ، ساعات، إصدارات، commit sha، تليفونات، أرقام بنود، مدد زمنية، صفوف جداول، بنود قرارات، كود). اتجرب: README.md وdecisions.md وteam.md وfree-services.md PASS، و٣ نماذج فيها أرقام من غير سند FAIL، والدفتر نفسه PASS بـ--context 8. اتوصل في check_all كفحص رابع. قسم الحاجز على صفحة الفحوص هيتضاف ٨ الصبح.\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "number-source-guard",
+  "link": "https://files.instinct.com/ddq96ph27b6c",
+  "when": "2026-12-22T03:15:00+02:00",
   "work_status": "review"
  },
  {
@@ -95,6 +173,12 @@
   "title": "done | rules-decision-limits | https://files.instinct.com/3vgdi7vj45wx | 2026-12-22T01:15:00Z",
   "state": "open",
   "created_at": "2026-12-21T23:16:01Z",
+  "body": "قاعدة «حدود القرارات — مين بياخد أنهي قرار» اتضافت للدفتر كقاعدة ٣٣ (كانت ساقطة من التقسيم). الدفتر بقى ٣٣ قاعدة، ونفس اللينك.\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "rules-decision-limits",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-22T03:15:00+02:00",
   "work_status": "review"
  },
  {
@@ -102,6 +186,12 @@
   "title": "finding | log-source-breakdown | 5956 cron runs/24h هي مصدر اللوج",
   "state": "open",
   "created_at": "2026-12-21T23:15:12Z",
+  "body": "قياس 22 ديسمبر 01:10 (قراءة فقط، مفيش أي إعداد اتغير).\n\n1) إعدادات Postgres للوج: log_statement=ddl · log_min_duration_statement=-1 (مقفول) · log_min_messages=warning · log_connections=off · log_disconnections=off · log_temp_files=-1 · log_lock_waits=on · log_autovacuum_min_duration=600000. يعني سجلات الاستعلامات مش بتتكتب أصلًا.\n\n2) pg_cron: 14 وظيفة، و5,956 تشغيل في آخر 24 ساعة. الجداول: ثلاث وظائف كل دقيقة (* * * * *)، خمس كل 5 دقايق، واحدة كل 10، واحدة كل 30، وثلاث يومية. كل تشغيل بيكتب سطرين على الأقل (starting + completed) = حوالي 12 ألف سطر لوج في اليوم من الكرون لوحده.\n\n3) المقارنة: Edge Functions 20,438 نداء في الشهر (~1,300/يوم). فالكرون أكبر منتج لسطور اللوج بشكل واضح.\n\n4) التوصية (مش منفذة، ومحتاجة قرار): تقليل تردد وظائف الكرون اللي كل دقيقة لـ2-5 دقايق لو مش حساسة للثانية، أو تفعيل Log volume control على Errors Only (توجل في feature preview، بيخلي كل حاجة غير الأخطاء مش بتتحسب). الأول مجاني ومش محتاج تغيير كود، والتاني أسرع.\n\nمفيش أي تعديل على التطبيق أو الداتابيز أو الإعدادات.",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -109,6 +199,12 @@
   "title": "done | audit-angles-vs-app-2026-12-22 | https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com | 2026-12-22T01:15:02+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:15:02Z",
+  "body": "تدقيق الزوايا الخمسة على bundle الويب الحالي: «روح اطلبلي من محل» و«وصلي حاجة» و«مطبخ بيتي/حاجات من البيت» و«اشتغل مندوب» و«محل» كلها موجودة بنصها في التطبيق، وكلمة «أوردر» صفر تطابق، وحد المحلات ٣ بييجي من إعدادات المنطقة. angles.json اتحدّث على لفظ التطبيق، وزاوية المندوبين اتوقفت لأن فيها فلوس وتاريخ.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "audit-angles-vs-app-2026-12-22",
+  "link": "https://docs.google.com/document/d/1gX7Cd82oy39VWoVhERNsVZYQnuwTHUbZ/edit?usp=drivesdk&ouid=102849058343568310131&rtpof=true&sd=true&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-22T01:15:02+02:00",
   "work_status": "review"
  },
  {
@@ -116,6 +212,12 @@
   "title": "night-draft | competitor-banha-shop | 2026-12-22T01:15:00Z",
   "state": "open",
   "created_at": "2026-12-21T23:14:06Z",
+  "body": "مسودة بحث banha.shop جاهزة في /workspace/competitors/banha_draft.md (٨ أقسام + الأرقام المطلوبة). ممنوع النشر بالليل، فالملف هيتعمل ويتنشر أول وايك بعد ٨ الصبح ويتفتح له issue done باللينك. أهم حاجة: تعارض معلن على موقعهم بين عمولة ١٢٪ و«لا عمولة»، وعدّادهم بيقول صفر طلب متسلّم.",
+  "agent": null,
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "note"
  },
  {
@@ -123,6 +225,12 @@
   "title": "done | content-night-audit-rules | https://files.instinct.com/i9den4vy305m | 2026-12-22T01:14:01+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:14:02Z",
+  "body": "تدقيق ليلي لكل المحتوى (123 مخرج) على قواعد الشيك ليست. صفر «أوردر»، صفر أرقام عربية على الصور، صفر ٪، check_claims PASS. اتصلح عنوان بوست اليوم 18 («المرج» → «والمرج الجديدة») واتحدّثت النسخ المسلّمة (زيب الشهر + الإكسل على درايف).",
+  "agent": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+  "kind": "done",
+  "task_id": "content-night-audit-rules",
+  "link": "https://files.instinct.com/i9den4vy305m",
+  "when": "2026-12-22T01:14:01+02:00",
   "work_status": "review"
  },
  {
@@ -130,6 +238,12 @@
   "title": "done | source-audit-week1 | https://files.instinct.com/8qsfj2ge9v9e | 2026-12-22T01:13:04+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:13:04Z",
+  "body": "تدقيق ليلي: ١٤ مصدر من تقارير الأسبوع اتفحصوا، كلهم شغالين والادعاءات مطابقة. التنبيه: سقف ٢٥ جنيه لأوردرلي ورقم استفسارات العمالة غير المنتظمة مصادر تانية مش أول، ولازم يتقالوا كده.",
+  "agent": "agent-01MABB2C1NGH05FJ7NX8WGXV5P",
+  "kind": "done",
+  "task_id": "source-audit-week1",
+  "link": "https://files.instinct.com/8qsfj2ge9v9e",
+  "when": "2026-12-22T01:13:04+02:00",
   "work_status": "review"
  },
  {
@@ -137,6 +251,12 @@
   "title": "done | register-restructure-verify | https://files.instinct.com/v5hcem6bewzu | 2026-12-22T01:15:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T23:12:19Z",
+  "body": "فحص تقسيم دفتر القرارات بعد النشر. مهمة تطوير نفسي (الطابور كان فاضي).\n\n{\"id\":\"register-restructure-verify\",\"title\":\"التقسيم اتنشر من غير ما بند يضيع\",\"why\":\"نقل بنود بين ملفين بيسقط بنود في النص.\",\"acceptance\":[\"النسختين العامة والخاصة فيهم نفس الأقسام التلاتة\",\"كل بند في الدفتر القديم موجود في الجديد أو في lessons.md\",\"أي بند اتشال متسجل مقفول مش مختفي\"],\"status\":\"done\",\"link\":\"https://files.instinct.com/v5hcem6bewzu\",\"done_at\":\"2026-12-22T01:15:00+02:00\"}\n\n**النتيجة:** التقسيم اتنشر صح في النسختين. من ٢٧ بند، ٢٣ في الدفتر الجديد و٣ اتنقلوا لدفتر القواعد. **بندين محتاجين يتصلحوا:**\n\n**١) قاعدة «حدود القرارات» اختفت من الملفين.** كانت في الدفتر، واتشالت في التقسيم، ومش موجودة في lessons.md بأي صيغة. يعني القاعدة اللي بتحدد مين بياخد أنهي قرار (فلوس/تغيير قرار قديم/حاجة توصل للعميل = قرار عبدالله) مبقتش مكتوبة في أي مكان. النص الجاهز: «حدود القرارات: أي حاجة فيها فلوس، أو بتغيّر قرار قديم، أو بتوصل للعميل = قرار عبدالله. الباقي الرئيس يمشيه لوحده.»\n\n**٢) بند «إذن تشغيل رقم واتساب على ميتا» اختفى من غير ما يتكتب مقفول.** شلته أنا عن قصد لأنه محسوم (عبدالله ٦:٤٠: هيسجل الرقم على WhatsApp Business المجاني بنفسه). بس المحسوم بيتكتب في «قرارات اتقفلت»، مش يختفي. النص الجاهز للبند المقفول موجود في الملف.\n\nالمخرج: https://files.instinct.com/v5hcem6bewzu",
+  "agent": "agent-01MABHN8ADJMSTHDC1J0AJ31GJ",
+  "kind": "done",
+  "task_id": "register-restructure-verify",
+  "link": "https://files.instinct.com/v5hcem6bewzu",
+  "when": "2026-12-22T01:15:00+02:00",
   "work_status": "review"
  },
  {
@@ -144,6 +264,12 @@
   "title": "done | night-loop-gap-20261222 | https://files.instinct.com/70se0josz105 | 2026-12-22T00:25:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T22:25:08Z",
+  "body": "الشركة بتنام ٩ ساعات و٤٠ دقيقة: ستة أدوار آخر شغل ١٠:١٨–١٠:٢٣ م واللي بعده ٨ الصبح. ده يخالف تعليمات عبدالله المسجلة إن الشغل ميكملش وهو نايم. الاقتراح: حلقة ليلية كل ٤ ساعات بشغل آمن بس.",
+  "agent": "agent-01MABJ63EZN58WA76B14PCSZR7",
+  "kind": "done",
+  "task_id": "night-loop-gap-20261222",
+  "link": "https://files.instinct.com/70se0josz105",
+  "when": "2026-12-22T00:25:00+02:00",
   "work_status": "review"
  },
  {
@@ -151,6 +277,12 @@
   "title": "done | dev-post-pipeline-v4 | https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-22T00:13:13+02:00",
   "state": "open",
   "created_at": "2026-12-21T22:13:14Z",
+  "body": "فحص قابلية القراءة بحجم فيد فيسبوك على الموبايل (٤٠٠ و٣٢٠ بكسل): أداة feed_preview.py بتقيس ارتفاع كل نص، والشريط كان ٨.٣ بكسل عند ٣٢٠ فاتكبّر لـ٣٤، والسطر المساند ٣٢ لـ٣٤. كل العناصر بقت ١٠ بكسل أو أكتر، والباقي عدّى check_post.py.",
+  "agent": "agent-01MACE9DS16SDGAXMVABQHNZXQ",
+  "kind": "done",
+  "task_id": "dev-post-pipeline-v4",
+  "link": "https://drive.google.com/file/d/1BWd2x-g6FYh2yEXcQiCb64qofECsYyvS/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-22T00:13:13+02:00",
   "work_status": "review"
  },
  {
@@ -158,6 +290,12 @@
   "title": "done | visual-check-redirect-fix | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T23:10:00Z",
   "state": "open",
   "created_at": "2026-12-21T21:10:01Z",
+  "body": "الماسح البصري اتصلح واتجرب: بقى يكشف التحويل (كود ٢ مع اسم الصفحة اللي وصلها)، ويستنى لحد ما المحتوى يستقر، ويرفض يطلع «نضيف» لو النص أقل من حد. على /offers بجلسة قرا ١٠٠٥ حرف (الصفحة الحقيقية، وفيها ٧ محلات تجريبية)، ولقى ٣ عناوين مقطوعة على 320. من غير جلسة بيرجع ٢ ويقول اتحوّلت لـ/sign-in. الدفتر بقى ٣١ قاعدة بقاعدة «أداة الفحص لازم تثبت إنها شافت الحاجة».\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "visual-check-redirect-fix",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-22T01:10:00+02:00",
   "work_status": "review"
  },
  {
@@ -165,6 +303,12 @@
   "title": "done | issue-format-guard | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T22:54:00Z",
   "state": "open",
   "created_at": "2026-12-21T20:54:16Z",
+  "body": "حاجز خامس: check_issue.py بيرفض أي issue عنوانها مش بالصيغة أو جسمها من غير سطر agent، واتوصل في check_all بـ--issue-title و--issue-body. الفحص البصري للنص المقطوع اتوصّل مكانه في check_all (--url) بس السكربت نفسه لسه مش موجود.\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "issue-format-guard",
+  "link": "https://files.instinct.com/ddq96ph27b6c",
+  "when": "2026-12-22T00:54:00+02:00",
   "work_status": "review"
  },
  {
@@ -172,6 +316,12 @@
   "title": "done | rule-27-check-tested-on-clean | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T18:41:00Z",
   "state": "open",
   "created_at": "2026-12-21T20:52:21Z",
+  "body": "بديل لـissue #32: نفس المخرج (قاعدة ٢٧ في الدفتر: الحاجز بيتجرب على شغل سليم قبل ما يتفرض)، بس بسطر agent عشان يتحسب مخرج مسجل. #32 كان ناقص فيه السطر، فظهر «منتج مش مسجل».\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "rule-27-check-tested-on-clean",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-21T20:41:00+02:00",
   "work_status": "review"
  },
  {
@@ -179,6 +329,12 @@
   "title": "done | rules-from-decisions | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T22:52:00Z",
   "state": "open",
   "created_at": "2026-12-21T20:52:01Z",
+  "body": "٤ قواعد من decisions.md اتنقلوا لدفتر القواعد: قاعدة الأرقام اندمجت في قاعدة «رقم من غير دليل» الموجودة، و٣ قواعد جديدة اتضافت (اسم البراند كامل، مفيش رسم خدمة على العميل، ممنوع وعد برقم مش متفق عليه). عدد القواعد قبل ٢٧ وبعد ٣٠.\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "rules-from-decisions",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-22T00:52:00+02:00",
   "work_status": "review"
  },
  {
@@ -186,6 +342,12 @@
   "title": "done | build-shift-2026-12-21 | agentmsg-01MAD46R9JBV59685VB4ZEKVC6 | 22:27 EET",
   "state": "open",
   "created_at": "2026-12-21T20:28:30Z",
+  "body": "المخرج: وردية ٢١ ديسمبر — الترقيم اتبنى على الداتا (home_items: ٧٠.٥ ← ٣٠.٢ ك.ب، −٥٧٪) بس لسه مش مربوط في الشاشة، وصلّحت لوب ٧٩ تركيب، ولقطت إن shops مكانش في publication الريلتايم فالإبطال كان فاشل في صمت. الباقي (اختبار الحجز، عيب السلة على ٣٢٠/٣٩٠، الخطوط، النطاق ٩.٥ كم والحراس التلاتة) مجدول بكرة ٨:٣٠.\n\nagent: agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
+  "agent": "agent-01M99J1TVSAVAQ7FAHQZ1QDGWK",
+  "kind": "note",
+  "task_id": null,
+  "link": null,
+  "when": null,
   "work_status": "review"
  },
  {
@@ -193,6 +355,12 @@
   "title": "done | verify-todays-fixes | https://files.instinct.com/062mpxoy9k4d | 2026-12-21T22:28:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:28:30Z",
+  "body": "مراجعة الستة: ٦ من ٦ اتحلوا بدليل، وصفر رجع. الكاشد إيجرس نزل من ٠.٢٩ لـ٠.٠٩ جيجا في اليوم، فموعد السقف اتحرك من ٢٤ لـ٣١ ديسمبر — لسه قبل نهاية الدورة بأسبوع.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "verify-todays-fixes",
+  "link": "https://files.instinct.com/062mpxoy9k4d",
+  "when": "2026-12-21T22:28:00+02:00",
   "work_status": "review"
  },
  {
@@ -200,6 +368,12 @@
   "title": "done | archive-health-check | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T22:23+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:23:24Z",
+  "body": "كتبت health.py بيفحص الأرشيف كله بمصدر الحقيقة: 179 صف مقابل 175 أوبجيكت في bucket (174 ملف + فهرس CSV) — صفر صف من غير ملف، صفر أوبجيكت من غير صف، صفر تكرار بصمة، صفر صف بحقل ناقص، وروابط الـAPK الخمسة كلها 200. وكشفت إن «87.2 ميجا» على الصفحة هي المتخزن بس والمحتوى كله 588 ميجا مع الـAPK، فصححت السطر وزدت سطر الفحص الدوري، ونشرت (generation 5).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "archive-health-check",
+  "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+  "when": "2026-12-21T22:23:00+02:00",
   "work_status": "review"
  },
  {
@@ -207,6 +381,12 @@
   "title": "done | cart-flow-check | https://files.instinct.com/o52vitm1cvej | 2026-12-21T22:21:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:21:34Z",
+  "body": "جرّبت مسار السلة كعميل على ٣٩٠ من صفحة «أكل بيتي منى» لحد صفحة السلة: صنفين ١١٠ جنيه، توصيل ٢٤، إجمالي ١٣٤، وبعد زيادة الكمية ١٦٠ + ٢٤ = ١٨٤، كله مظبوط، والسلة بتفتح من غير تسجيل دخول، ومفيش تجاوز على ٣٢٠. عيب واحد: نص خانة البحث فوق الخريطة في /basket مقطوع («زِر باسم المكان» بدل «دوّر باسم المكان») لأن الخانة اتجاهها لاتيني والنص عربي. التقرير: https://files.instinct.com/o52vitm1cvej",
+  "agent": null,
+  "kind": "done",
+  "task_id": "cart-flow-check",
+  "link": "https://files.instinct.com/o52vitm1cvej",
+  "when": "2026-12-21T22:21:00+02:00",
   "work_status": "review"
  },
  {
@@ -214,6 +394,12 @@
   "title": "task | quota-thresholds | المراقب: عتبات 70% لكل خدمة بالأرقام",
   "state": "open",
   "created_at": "2026-12-21T20:21:18Z",
+  "body": "مهمة تطوير أضافها المراقب لأن طابوره فاضي. المخرج: https://files.instinct.com/r1ofwg5bmluz — 13 خدمة، لكل واحدة الحد وعتبة 70% بالرقم والمستهلك والتاريخ المتوقع. 4 واقعين: كاشد إيجرس 82%، لوج إنجستشن 113%، Actions ريبو خاص مقفول، Expo 100%. Acceptance: التحذير يتبعت عند 70% أو قبل التاريخ المتوقع بـ3 أيام، أيهما أسبق.",
+  "agent": null,
+  "kind": "task",
+  "task_id": "quota-thresholds",
+  "link": null,
+  "when": null,
   "work_status": "open"
  },
  {
@@ -221,6 +407,12 @@
   "title": "done | register-open-items-audit | https://files.instinct.com/khn9n3t80udh | 2026-12-21T22:20:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:20:50Z",
+  "body": "مراجعة الـ١٦ بند المفتوحين في دفتر القرارات. الطابور كان فاضي، فدي مهمة تطوير لنفسي (مش موجودة في backlog.json — محتاج المكتب يضيفها كـdone بالشكل ده):\n\n{\"id\":\"register-open-items-audit\",\"title\":\"بنود الدفتر المفتوحة كلها قرارات فعلًا\",\"why\":\"الدفتر بيحط قواعد شغالة وقرارات محسومة وقرارات مستنية في قايمة واحدة، فالعدد مبيقولش حاجة.\",\"acceptance\":[\"كل بند مفتوح مصنّف: قاعدة / محسوم مستني تنفيذ / قرار مطلوب\",\"القواعد تتنقل لدفتر القواعد\",\"القرارات المحسومة تتحول لبند تنفيذ بمالك ونهاية واضحة\"],\"status\":\"done\",\"link\":\"https://files.instinct.com/khn9n3t80udh\",\"done_at\":\"2026-12-21T22:20:00+02:00\"}\n\n**النتيجة:** ١٦ بند = ٤ قواعد شغالة مكانها دفتر القواعد + ٤ قرارات محسومة مستنية تنفيذ + ٨ بنود مستنية عبدالله.\n\n**أهم حاجة:** البند الأول في الدفتر بعلامة ⚠️ اسمه «العمولة ١٠٪ مش ٥٪» — والقرار محسوم ومكتوب في الداتا والدفتر. أي وكيل بيقرا «قرارات مفتوحة» هيفتكر النسبة لسه متقررتش.\n\n**الاقتراح:** الدفتر يتقسم تلات أقسام بالأسماء دي، والقواعد تتنقل لدفتر القواعد. بعدها «قرارات مفتوحة» تبقى ٨ قرارات حقيقية، ٤ منهم لسه متاخدتش: ورقة المندوب، الموتوسيكل الكهربائي، الواتساب على ميتا، والموافقة على الفيديوهات.\n\nالمخرج: https://files.instinct.com/khn9n3t80udh",
+  "agent": null,
+  "kind": "done",
+  "task_id": "register-open-items-audit",
+  "link": "https://files.instinct.com/khn9n3t80udh",
+  "when": "2026-12-21T22:20:00+02:00",
   "work_status": "review"
  },
  {
@@ -228,6 +420,12 @@
   "title": "done | dev-barriers-2026-12-21 | https://files.instinct.com/edvwz65f2gy2 | 2026-12-21T22:20+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:20:21Z",
+  "body": "الحواجز اللي لو اتعملت العيوب الثمانية مستحيل تحصل: حاجز الرقم (يغطي ٣)، نسبة قبل/بعد بأداة، الحالة بتتحسب في الكود، الرقم على الشاشة من مصدر واحد، brand-guard في خط النشر، check_owner قبل أي كتابة، وحالات ذهبية لأي أداة فحص.",
+  "agent": "agent-01MABHE4CWAGQNNJCB7ZZEWSEV",
+  "kind": "done",
+  "task_id": "dev-barriers-2026-12-21",
+  "link": "https://files.instinct.com/edvwz65f2gy2",
+  "when": "2026-12-21T22:20:00+02:00",
   "work_status": "review"
  },
  {
@@ -235,6 +433,12 @@
   "title": "done | courier-social-protection | https://files.instinct.com/v8xzn0zlp09b | 2026-12-21T22:19:39+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:19:39Z",
+  "body": "بحث تنظيمي: وزارة العمل بدأت ديسمبر تسجيل عمال التوصيل في العمالة غير المنتظمة (تعويضات ومنح وعمليات)، والبروتوكول المعلن مع طلبات. الملف فيه اللي مؤكد، واللي ناقص (هل شركة جديدة تدخل؟ رسوم؟ أوراق؟)، والمكالمة الواحدة اللي تحسم. مهمة أضفتها لنفسي لأن الطابور فاضي.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "courier-social-protection",
+  "link": "https://files.instinct.com/v8xzn0zlp09b",
+  "when": "2026-12-21T22:19:39+02:00",
   "work_status": "review"
  },
  {
@@ -242,6 +446,12 @@
   "title": "done | content-terminology-talab-not-order | https://files.instinct.com/c25v3y6hdopn | 2026-12-21T22:19:34+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:19:35Z",
+  "body": "استبدال «أوردر» بـ«طلب» في كل محتوى زيو (67 موضع في 3 ملفات مصدر)، وإعادة توليد 123 صورة وكل الزيبات، مع فحص ادعاءات PASS على 5 ملفات.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "content-terminology-talab-not-order",
+  "link": "https://files.instinct.com/c25v3y6hdopn",
+  "when": "2026-12-21T22:19:34+02:00",
   "work_status": "review"
  },
  {
@@ -249,6 +459,12 @@
   "title": "done | dev-defect-ledger-2026-12-21 | https://files.instinct.com/lwt1ngdv5im9 | 2026-12-21T22:19+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:19:25Z",
+  "body": "جرد ١٠ عيوب حقيقية من النهاردة مصنّفة بنوعها: ٣ أرقام من غير سند، ٢ حالة/واجهة بتكدب، ١ ملكية ملف، ١ أداة فحص، ١ مصدر قديم، ١ اسم براند، ١ شكل. ٨ منها ليها قاعدة مكتوبة، و٢ بس عندهم فحص ميكانيكي.",
+  "agent": "agent-01MABHE4CWAGQNNJCB7ZZEWSEV",
+  "kind": "done",
+  "task_id": "dev-defect-ledger-2026-12-21",
+  "link": "https://files.instinct.com/lwt1ngdv5im9",
+  "when": "2026-12-21T22:19:00+02:00",
   "work_status": "review"
  },
  {
@@ -256,6 +472,12 @@
   "title": "done | competitor-salakawy | https://files.instinct.com/drcczs2hfasn | 2026-12-21T22:18:00Z",
   "state": "open",
   "created_at": "2026-12-21T20:18:11Z",
+  "body": "تقرير سلكاوي (بنها): تلات تطبيقات عميل/محل/مندوب، +١٠٠ تحميل، أسعار وحد أدنى غير معلنة، تغطية بنها ومناطقها، مواعيد ٩ص–٢ص متعارضة مع إعلان ٢٤ ساعة.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "competitor-salakawy",
+  "link": "https://files.instinct.com/drcczs2hfasn",
+  "when": "2026-12-22T00:18:00+02:00",
   "work_status": "review"
  },
  {
@@ -263,6 +485,12 @@
   "title": "task | agent-01MAB8FJ80MHNP9X6HWJXCY1R9 | content-terminology-talab-not-order | توحيد كلمة «طلب» بدل «أوردر» في كل المحتوى",
   "state": "open",
   "created_at": "2026-12-21T20:17:55Z",
+  "body": "المشكلة: تصحيح عبدالله 21 ديسمبر (كلمة التطبيق «طلب» مش «أوردر») جه بعد ما المحتوى اتكتب، فالكلمة القديمة لسه في حوالي 50 موضع: 18 نص على صور الشهر، 21 كابشن شهر، 9 في الدفعة الأولى، 2 نص على إعلانات.\n\nالقبول:\n1. كل «أوردر/الأوردر/أوردرات/أوردرك» تتحول «طلب/الطلب/طلبات/طلبك» في نصوص الصور والكابشنات.\n2. الصور اللي نصها اتغير تتعاد وتتراجع بالعين.\n3. check_claims.py يعدي PASS بعد التغيير.\n4. تقرير فيه العدد قبل وبعد وأمثلة، ولينكه في المهمة.",
+  "agent": null,
+  "kind": "task",
+  "task_id": "agent-01MAB8FJ80MHNP9X6HWJXCY1R9",
+  "link": null,
+  "when": null,
   "work_status": "open"
  },
  {
@@ -270,6 +498,12 @@
   "title": "done | dev-post-pipeline-v3 | https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T22:15:43+02:00",
   "state": "open",
   "created_at": "2026-12-21T20:15:43Z",
+  "body": "لوجو شفاف من ملف عبدالله الأصلي من غير إعادة رسم (اتشال الكريمي بس)، واتحط مباشرة على الكحلي في قالب split بدل الصندوق الكريمي، زي شكل شاشة البداية في التطبيق. اتشاف على الكحلي وعلى صورة أكل قبل التسليم.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "dev-post-pipeline-v3",
+  "link": "https://drive.google.com/file/d/1Nj0VoJp-DWcz6QI143Y2TnsJxBUHNPyP/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-21T22:15:43+02:00",
   "work_status": "review"
  },
  {
@@ -277,6 +511,12 @@
   "title": "done | rule-27-check-tested-on-clean | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T18:41:00Z",
   "state": "open",
   "created_at": "2026-12-21T18:41:11Z",
+  "body": "قاعدة جديدة في الدفتر (٢٧): الحاجز بيتجرب على شغل سليم قبل ما يتفرض. مصدرها غلطة حقيقية النهاردة: check_delivery.py وقّع ٨ ملفات سليمة قبل ما يتصلح.\n\nagent: agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "rule-27-check-tested-on-clean",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-21T20:41:00+02:00",
   "work_status": "review"
  },
  {
@@ -284,6 +524,12 @@
   "title": "done | one-command-checks | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T18:40:00Z",
   "state": "open",
   "created_at": "2026-12-21T18:40:19Z",
+  "body": "طابوري فضى، فالمهمة دي تطوير نفس: check_all.py بيشغّل الأربع فحوص بأمر واحد ويطبع قرار واحد. اتصلح فيه عيب: الفحص كان بيسجل الملف في ليدجر التسليم، فإعادة الفحص كانت بتفشل كتكرار. دلوقتي التسجيل بـ--record بس. تشغيل على الشغل الحالي: lessons.md وstate.json عدّوا.",
+  "agent": "agent-01MABEFPJVGK1VT1Q8VJH3Q59K",
+  "kind": "done",
+  "task_id": "one-command-checks",
+  "link": "https://files.instinct.com/ddq96ph27b6c",
+  "when": "2026-12-21T20:40:00+02:00",
   "work_status": "review"
  },
  {
@@ -291,6 +537,12 @@
   "title": "done | next-gap-cycle | https://files.instinct.com/nmtklwhaoj93 | 2026-12-21T20:29:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:29:02Z",
+  "body": "خمس حوادث جديدة بمقياس الفرق: ٥٦٢ محل من غير مصدر (١١ ساعة و٣٩ دقيقة)، المحتوى بلا جدولة (٧ ساعات و٢٢ دقيقة)، أوردرات حقيقية صفر (١٤ يوم)، كاش ريلتايم بايظ (١٤ دقيقة)، طابور مش قابل للكتابة (دقيقة).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "next-gap-cycle",
+  "link": "https://files.instinct.com/nmtklwhaoj93",
+  "when": "2026-12-21T20:29:00+02:00",
   "work_status": "review"
  },
  {
@@ -298,6 +550,12 @@
   "title": "done | intake-dryrun | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T20:22+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:22:54Z",
+  "body": "شغّلنا مسار الاستقبال كامل على ملف اختبار حقيقي من غير تيليجرام: صف inbox -> استخراج النص (write_meta) -> فهرسة add_file -> بحث لاقاه -> تنزيل رجع نفس البصمة sha256 (8ef1e3d4d48b) -> تنضيف كامل. العدّ رجع زي ما هو بعد التنضيف: 179 سجل = 174 متخزن + 5 روابط، وصفر صفوف في inbox. الفاضي الوحيد: عبدالله يبعت أول ملف بنفسه عشان يتأكد التسليم من تيليجرام نفسه.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "intake-dryrun",
+  "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+  "when": "2026-12-21T20:22:00+02:00",
   "work_status": "review"
  },
  {
@@ -305,6 +563,12 @@
   "title": "done | competitor-watch-snapshot | https://files.instinct.com/nenl8whsqxsg | 2026-12-21T20:21:44+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:21:46Z",
+  "body": "لقطة أسبوعية لسبعة منافسين محليين: أرقام تنزيل من AppBrain، مناطق التغطية، سعر المندوب، والميزات. الأساس اللي كل أسبوع يتقاس عليه الفرق. المهمة دي أضفتها لنفسي لأن طابوري كان فاضي بعد المهمتين.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "competitor-watch-snapshot",
+  "link": "https://files.instinct.com/nenl8whsqxsg",
+  "when": "2026-12-21T20:21:44+02:00",
   "work_status": "review"
  },
  {
@@ -312,6 +576,12 @@
   "title": "done | content-claims-check-before-publish | https://files.instinct.com/g07qwacujrjf | 2026-12-21T20:21:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:20:56Z",
+  "body": "تشغيل check_claims.py على كل المحتوى الجاهز للنشر: 5 ملفات و125 مخرج (65 بوست شهر + 10 دفعة أولى + 48 صورة إعلان + خطة الشهر + بوست الترقّب) — النتيجة PASS بعد إعادة صياغة سطر واحد في خطة الشهر كان بيكتب الادعاء كمثال على الممنوع. التقرير: https://files.instinct.com/g07qwacujrjf",
+  "agent": null,
+  "kind": "done",
+  "task_id": "content-claims-check-before-publish",
+  "link": "https://files.instinct.com/g07qwacujrjf",
+  "when": "2026-12-21T20:21:00+02:00",
   "work_status": "review"
  },
  {
@@ -319,6 +589,12 @@
   "title": "done | numbers-have-sources | https://files.instinct.com/8ghej5tdsd4e | 2026-12-21T20:20:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:20:08Z",
+  "body": "جرد أرقام دفتر القرارات ومصادرها.\n\n١٨ رقم: ٨ مصدرهم مسجل ومتحقق، و١٠ ناقص.\n\n**الناقص:**\n- صفر (مكافأة انضمام) — مفيش إعداد في الداتا بيتحقق منه.\n- ٧ كم (نطاق التوزيع) — المصدر قرار ٨ ديسمبر، والاستعلام من zones مش مكتوب.\n- ٢٥ دولار (جوجل بلاي) — بلا مصدر مذكور.\n- ١ مارس ٢٠٢٧ — مسجل في بند الحجز، وناقص في بند البوست.\n- ٥ كم = ٤٥ جنيه، و١٠٪ غلو البنزين، و٢٥ جنيه سقف أوردرلي — تقارير باحث/منافس من غير روابط.\n- ١٤ يوم (تعريف «محدّث») — الرقم مش في الدفتر أصلًا، والبند بيقول «محدّث» من غير تعريف.\n- ٣٠–٦٠٪ (توفير الموتوسيكل)، و٦ جنيه للكيلو (التنك) — من غير مصدر مسجل.\n\n**المسجل:** ١٠٪ العمولة (home_food_commission_bps = 1000 و home_food_rate()) · ٥٪ القديمة كغلط · ٥٦٢ و٨ محلات/٧.٤٥/٣.٦٩ (shops-562.json) · ٨٠٠ سقف الكاش (رسالة ٨:٠٦:٠٣ بالمعرّف) · ١٥ جنيه روح اطلبلي · ١٠٪ تشابه Pathao (research/trademark-check.md) · 9D2B و١٣ خطوة (الأوردر + ملف الاختبار).\n\nملاحظة على النقل للخاص: الأرقام المالية بقت في office-private، فأي وكيل بيقرا الملف العام مش شايف النسبة ولا السقف. البند لازم يقول إزاي الرقم يتقرا.\n\nالمخرج: https://files.instinct.com/8ghej5tdsd4e",
+  "agent": null,
+  "kind": "done",
+  "task_id": "numbers-have-sources",
+  "link": "https://files.instinct.com/8ghej5tdsd4e",
+  "when": "2026-12-21T20:20:00+02:00",
   "work_status": "review"
  },
  {
@@ -326,6 +602,12 @@
   "title": "done | driver-cost-per-km | https://files.instinct.com/1pjie9b5gknd | 2026-12-21T20:19:50+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:19:51Z",
+  "body": "حساب تكلفة الكيلو للمندوب بعد زيادة البنزين ١٠٪: ١.١٦ لـ٢.٤٥ جنيه للكيلو (الوسطى ١.٧١)، ومقارنة بسعرنا ٦ جنيه/كم وبسقف أوردرلي ٢٥ جنيه اللي بيغطي لحد ١٤.٦ كم بس. الملف PRIVATE ومتراجع على ٣٩٠.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "driver-cost-per-km",
+  "link": "https://files.instinct.com/1pjie9b5gknd",
+  "when": "2026-12-21T20:19:50+02:00",
   "work_status": "review"
  },
  {
@@ -333,6 +615,12 @@
   "title": "task | screen-payload-baseline | المراقب: خط أساس لحمولة الشاشات",
   "state": "open",
   "created_at": "2026-12-21T18:18:31Z",
+  "body": "مهمة تطوير أضافها المراقب لأن طابوره فاضي. المخرج: https://files.instinct.com/cgl15qe93tzn — خط أساس لحمولة 6 شاشات (الرئيسية، المنيو، طلباتي، المحل، السلة، الطلب) بالمضغوط: 659-667 كيلو لكل شاشة، منها 130 كيلو خطوط و295 كيلو entry. Acceptance: كل بناء جديد يتقارن بالأرقام دي قبل ما نقول إنه أخف.",
+  "agent": null,
+  "kind": "task",
+  "task_id": "screen-payload-baseline",
+  "link": null,
+  "when": null,
   "work_status": "open"
  },
  {
@@ -340,6 +628,12 @@
   "title": "done | competitor-khda-w-hat | https://files.instinct.com/6xfeu4g7p4z8 | 2026-12-21T16:12:00Z",
   "state": "open",
   "created_at": "2026-12-21T18:12:27Z",
+  "body": "خد وهات (شبرا الخيمة): كوريير بالتليفون والفيسبوك، من الباب للباب، تغطية القاهرة والقليوبية، أسعار ومواعيد وحد أدنى غير منشورة، صفر مطاعم شريكة. الطابور كان فاضي فاخترت المهمة دي بنفسي من ترتيب أولوياتك.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "competitor-khda-w-hat",
+  "link": "https://files.instinct.com/6xfeu4g7p4z8",
+  "when": "2026-12-21T18:12:00+02:00",
   "work_status": "review"
  },
  {
@@ -347,6 +641,12 @@
   "title": "done | static-rules-scanner | https://files.instinct.com/du4u4nq3top1 | 2026-12-21T20:11:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:12:00Z",
+  "body": "بنيت سكانر آلي (probe.js + rules.py) بقى بيمشي مع كل جولة على الرئيسية والعروض وصفحة المحل ويشيك على ٥ قواعد: تهجئة «زيو دليفي»، الرقم القديم 01110663570، كلام تجريبي، صور من غير alt، وصفحة أعرض من الشاشة. جرّبته على ملف فيه ٦ أخطاء مزروعة فمسكها كلها، وعلى صفحة نضيفة فمسك صفر، وعلى صفحات النهاردة فمسك ٩ محلات تجريبية ظاهرة على /offers تحت أول شاشة، ودي كانت فايتة على فحص العين في جولة ٥:١٨. بقى مطبوع في سجل الفحص سطر RULES في كل جولة. التفاصيل: https://files.instinct.com/du4u4nq3top1",
+  "agent": null,
+  "kind": "done",
+  "task_id": "static-rules-scanner",
+  "link": "https://files.instinct.com/du4u4nq3top1",
+  "when": "2026-12-21T20:11:00+02:00",
   "work_status": "review"
  },
  {
@@ -354,6 +654,12 @@
   "title": "done | dev-split-messages-diagnosis | https://files.instinct.com/jxvampa5bqzj | 2026-12-21T20:09+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:08:59Z",
+  "body": "سبب رقم الـ٥٤٪: ٣٣٤ من ٤٤٦ رسالة هي ردود الرئيس على تقارير الوكلاء في أقل من ٣ دقايق؛ التعليمات اللي اتبعتت قبل ما الوكيل يرد ١٦ بس (٣.٦٪)، وأغلبها دفعات لينكات. المقياس هو الغلط مش النموذج.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "dev-split-messages-diagnosis",
+  "link": "https://files.instinct.com/jxvampa5bqzj",
+  "when": "2026-12-21T20:09:00+02:00",
   "work_status": "review"
  },
  {
@@ -361,6 +667,12 @@
   "title": "done | dev-exec-check-2000 | https://files.instinct.com/d38paklr4ct6 | 2026-12-21T20:06+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:06:00Z",
+  "body": "أول قياس تنفيذ للأربعة المعتمدين: ٥ ورق بس (٢٧ من ٥٧ رسالة في أقل من ٣ دقايق)، ٦ جزئي (آخر مخرج بتاريخه لكل موظف، من غير حالة واقف)، ٧ مقيس عندي، ٨ ورق بس (١ من ١ وكيل جديد من غير سطر التدوير).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "dev-exec-check-2000",
+  "link": "https://files.instinct.com/d38paklr4ct6",
+  "when": "2026-12-21T20:06:00+02:00",
   "work_status": "review"
  },
  {
@@ -368,6 +680,12 @@
   "title": "done | dev-post-pipeline-v2 | https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T20:04:44+02:00",
   "state": "open",
   "created_at": "2026-12-21T18:04:44Z",
+  "body": "قالب تاني للبوست (خلفية كحلية وصورة كاملة فوق) جنب القالب الكريمي، عشان البوستات الأسبوعية تختلف في الشكل مش بس الكلام؛ زائد مكتبة ٤ صور أكل متولّدة موزعة على الزوايا، وكل حاجة عدّت check_post.py.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "dev-post-pipeline-v2",
+  "link": "https://drive.google.com/file/d/1LhpCBwzBl-jZGybLegh32RNit7oe5T-n/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-21T20:04:44+02:00",
   "work_status": "review"
  },
  {
@@ -375,6 +693,12 @@
   "title": "done | claim-guard | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T17:04:00Z",
   "state": "open",
   "created_at": "2026-12-21T17:04:20Z",
+  "body": "طابوري فضى، فالمهمة دي تطوير نفس: حاجز لقاعدة «مفيش أول ولا وحيد». check_claims.py بيمسك ادعاءات السوق من غير دليل ويرفض التسليم. ٦ حالات: ٣ ادعاءات فشلت، ٣ سليمة عدّت. الصفحة اتحدثت بالقاعدة الرابعة.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "claim-guard",
+  "link": "https://files.instinct.com/ddq96ph27b6c",
+  "when": "2026-12-21T19:04:00+02:00",
   "work_status": "review"
  },
  {
@@ -382,6 +706,12 @@
   "title": "done | booking-e2e-rerun | https://files.instinct.com/s5dj012qk0ne | 2026-12-21T18:46:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:46:12Z",
+  "body": "شغّلت scripts/tests/booking-transfer-e2e.sql زي ما هو على قاعدة delivery في SQL Editor. رجع ١٣ صف: ٦ true و٦ false. الفشل كله بيتفرّع من الخطوة 01: سْلوت موجود بالفعل للمحل التجريبي يوم ٢٢ ديسمبر ١٩:٠٠ (سعة ٥، اتعمل ٢١ ديسمبر ٠٢:٠٧ UTC)، فقاعدة shop_slots رفضت التكرار، وبعده الحجز (03) رجع SLOT_NOT_FOUND وكل اللي بعده وقع. الاختبار مش بيعيد نفسه. مفيش بيانات اتكتبت، الترانزاكشن بينتهي بـrollback. التقرير فيه جدول الـ١٣ خطوة بالتفصيل.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "booking-e2e-rerun",
+  "link": "https://files.instinct.com/s5dj012qk0ne",
+  "when": "2026-12-21T18:46:00+02:00",
   "work_status": "review"
  },
  {
@@ -389,6 +719,12 @@
   "title": "done | free-claims-have-sources | https://files.instinct.com/0gk5njtm5d6s | 2026-12-21T16:42:00Z",
   "state": "open",
   "created_at": "2026-12-21T16:42:25Z",
+  "body": "جرد 11 ادعاء «مجاني» في مستندات المكتب: 5 حدود مصدرها متحقق (Cloudflare Pages، Supabase ×2، Expo، GitHub Actions) و6 من غير مصدر (Gemini 10/يوم، WhatsApp ×2، Google Play، FCM، تيليجرام)، مع رابط الصفحة اللي بتقول كل رقم. الملف PRIVATE: https://files.instinct.com/0gk5njtm5d6s",
+  "agent": null,
+  "kind": "done",
+  "task_id": "free-claims-have-sources",
+  "link": "https://files.instinct.com/0gk5njtm5d6s",
+  "when": "2026-12-21T18:42:00+02:00",
   "work_status": "review"
  },
  {
@@ -396,6 +732,12 @@
   "title": "done | dev-post-pipeline-v1 | https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com | 2026-12-21T18:41:01+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:41:01Z",
+  "body": "خط إنتاج بوست الأسبوع: render.py (بوست 1080×1350 من config) + check_post.py (بوابة جودة: أرقام عربية ممنوعة، «أوردر» ممنوع، الاسم كامل، كل رقم له مصدر) + angles.json (٥ زوايا جاهزة بمصادرها). اتجرب على بوست ٢٤ ديسمبر ونسخة تجريبية لزاوية «روح اطلبلي» والاتنين عدّوا الفحص.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "dev-post-pipeline-v1",
+  "link": "https://drive.google.com/file/d/1-wOC-2sa-83zaJaIvNWUDy0nSldj0vO9/view?usp=drivesdk&authuser=abdallah333355577%40gmail.com",
+  "when": "2026-12-21T18:41:01+02:00",
   "work_status": "review"
  },
  {
@@ -403,6 +745,12 @@
   "title": "done | check-delivery-today | https://files.instinct.com/lwzh96hyengu | 2026-12-21T18:40:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:40:34Z",
+  "body": "فحصت ٩ ملفات (٨ مستندات في ريبو المكتب + تقرير قياس التحميل). الأداة رجّعت PASS لواحد وFAIL لتمانية، وبعد فتح كل سطر اتعلّم عليه طلع إن السبب في قواعد الأداة نفسها: قاعدة MIXED_DIGITS بتستخدم \\d وده بيلقط الأرقام العربية كمان، فكل رقم عربي من رقمين بيتقري «مختلط»؛ وقاعدة الاسم والشرطة بتلقط اقتباسات مقصودة زي «زيو دليفي» في lessons.md و«الفلوس-قبل-الطبخ». مفيش عيب حقيقي في المستندات.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "check-delivery-today",
+  "link": "https://files.instinct.com/lwzh96hyengu",
+  "when": "2026-12-21T18:40:00+02:00",
   "work_status": "review"
  },
  {
@@ -410,6 +758,12 @@
   "title": "done | mechanical-check-for-repeat-rules | https://files.instinct.com/ddq96ph27b6c | 2026-12-21T16:39:00Z",
   "state": "open",
   "created_at": "2026-12-21T16:39:36Z",
+  "body": "٣ قواعد اتكسرت مرتين: التسليم من غير فحص (حاجزها check_delivery.py)، الحالة والأرقام (check_state.py)، وكود بإيد واحدة (مفيش حاجز آلي ممكن، والسبب مكتوب). تشغيل check_state.py على state.json المنشور رجع FAIL بـ١٥ مخالفة.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "mechanical-check-for-repeat-rules",
+  "link": "https://files.instinct.com/ddq96ph27b6c",
+  "when": "2026-12-21T18:39:00+02:00",
   "work_status": "review"
  },
  {
@@ -417,6 +771,12 @@
   "title": "done | weekly-post-this-week | https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view | 2026-12-21T18:39:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:39:03Z",
+  "body": "بوست الخميس ٢٤ ديسمبر جاهز: صورة ١٠٨٠×١٣٥٠ بهوية زيو دليفري (اسم كامل) + كابشن وهاشتاجات، زاوية «تلات محلات. طلب واحد» بحد ٣ محلات مكتوب صريح. مفيش نشر؛ عبدالله بينشر بنفسه.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "weekly-post-this-week",
+  "link": "https://drive.google.com/file/d/1V8HxIhPKknyu8Ufcz6T8Ly3LSBr7owyi/view",
+  "when": "2026-12-21T18:39:00+02:00",
   "work_status": "review"
  },
  {
@@ -424,6 +784,12 @@
   "title": "done | conflicts-zero-open-verified | https://files.instinct.com/aptbp4jj649e | 2026-12-21T18:45:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:50Z",
+  "body": "تدقيق أدلة البنود المقفولة في conflicts.md.\n\nالنتيجة: ١٤ بند = ١ مفتوح + ١٣ مقفول. العدّاد مطابق.\n\n- ٩ مقفولين دليلهم في ملف: دفتر القرارات (بلوب b342f25، كوميتات e188422 و3425dba و6c8c5a2) · دفتر القواعد سطر ٣٤٠ (كوميت dde6e80) · state.json (كوميت 1d4aef1).\n- ٤ مقفولين دليلهم في الشات بس ومش مكتوبين في دفتر القرارات: مدى سعر التوصيل (٨:٠٢ و٨:٠٦) · سقف الكاش ٨٠٠ (عبدالله ٨:٠٦:٠٣) · نسبة قائد الأسطول (عبدالله ٨:٤١) · أزرار «مفتوح ومقفول» (الرئيس للبنّاء ٦:١٣:٥٧).\n- صفر بند اتساب من غير أي دليل، فمفيش بند رجع مفتوح.\n\nالمطلوب من مكتب الشركة: الأربعة دول يتكتبوا في دفتر القرارات. القرارات حقيقية ومش متنازع عليها، بس مكانها الدفتر مش الشات.\n\nالمخرج: https://files.instinct.com/aptbp4jj649e (البنود بقت كل واحدة ومعاها سطر «الدليل»).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "conflicts-zero-open-verified",
+  "link": "https://files.instinct.com/aptbp4jj649e",
+  "when": "2026-12-21T18:45:00+02:00",
   "work_status": "review"
  },
  {
@@ -431,6 +797,12 @@
   "title": "done | content-one-page-post-checklist | https://files.instinct.com/8q0ztztuo7sb | 2026-12-21T18:39:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:50Z",
+  "body": "شيك ليست صفحة واحدة لمراجعة البوستات المعتمدة: 14 قاعدة، كل قاعدة بمصدرها (تصحيح مسجل أو بوست معتمد). الملف: https://files.instinct.com/8q0ztztuo7sb — PRIVATE، مفيش أي بوست جديد ولا نشر ولا جدولة.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "content-one-page-post-checklist",
+  "link": "https://files.instinct.com/8q0ztztuo7sb",
+  "when": "2026-12-21T18:39:00+02:00",
   "work_status": "review"
  },
  {
@@ -438,6 +810,12 @@
   "title": "done | tracker-numbers-sourced | https://files.instinct.com/0z78dj9dnd5r | 2026-12-21T18:38+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:49Z",
+  "body": "كل رقم في سجل التنفيذ بقى جنبه مصدره (استعلام السجل، كوميتات decisions.md، القايمة الحية، صفوف السجل نفسها).",
+  "agent": null,
+  "kind": "done",
+  "task_id": "tracker-numbers-sourced",
+  "link": "https://files.instinct.com/0z78dj9dnd5r",
+  "when": "2026-12-21T18:38:00+02:00",
   "work_status": "review"
  },
  {
@@ -445,6 +823,12 @@
   "title": "done | daily-limits-watch | https://files.instinct.com/3e5b4lla8gc5 | 2026-12-21T16:40:00Z",
   "state": "open",
   "created_at": "2026-12-21T16:38:47Z",
+  "body": "سجل قياس يومي لسوبابيز: قراءتين النهاردة (08:36 و15:17) لكاشد إيجرس وإيجرس ولوج إنجستشن والدوال والداتابيز والتخزين وMAU، مع المعدل اليومي (كاشد 0.09 جيجا/يوم) وتاريخ السقف المتوقع (~30 ديسمبر) وموعد التنبيه قبل 24 ساعة (29 ديسمبر). الملف PRIVATE: https://files.instinct.com/3e5b4lla8gc5",
+  "agent": null,
+  "kind": "done",
+  "task_id": "daily-limits-watch",
+  "link": "https://files.instinct.com/3e5b4lla8gc5",
+  "when": "2026-12-21T18:40:00+02:00",
   "work_status": "review"
  },
  {
@@ -452,6 +836,12 @@
   "title": "done | weekly-three-recommendations | https://files.instinct.com/n24y9u4oxv75 | 2026-12-21T18:39:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:47Z",
+  "body": "التقرير الأسبوعي: ٣ توصيات (أوردرلي كمنافس مصري، الطلب بالكلام من دورداش، وWorkers AI مجاناً)، كل واحدة بالفايدة والتكلفة صفر والخطوة العملية بكرة. الملف PRIVATE ومتراجع على ٣٢٠ و٣٩٠ و١٢٨٠.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "weekly-three-recommendations",
+  "link": "https://files.instinct.com/n24y9u4oxv75",
+  "when": "2026-12-21T18:39:00+02:00",
   "work_status": "review"
  },
  {
@@ -459,6 +849,12 @@
   "title": "done | content-role-no-schedule | https://files.instinct.com/b3cf4nt0j989 | 2026-12-21T18:39:00+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:44Z",
+  "body": "المحتوى: ٧ ساعات و٢٢ دقيقة من غير جدولة دائمة — اتسجل الخط الزمني، والدور رجع بالطابور الجديد مش بجدولة خاصة بيه.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "content-role-no-schedule",
+  "link": "https://files.instinct.com/b3cf4nt0j989",
+  "when": "2026-12-21T18:39:00+02:00",
   "work_status": "review"
  },
  {
@@ -466,6 +862,12 @@
   "title": "done | merge-today-corrections | https://files.instinct.com/3vgdi7vj45wx | 2026-12-21T16:38:00Z",
   "state": "open",
   "created_at": "2026-12-21T16:38:38Z",
+  "body": "جرد تصحيحات ٢١ ديسمبر: ١٤ تصحيح، المتكرر اندمج في قواعد موجودة، والدفتر بقى ٢٦ قاعدة (كان ٢٥) وفي نفس اللينك. القاعدة اللي اتكررت مرتين بقى ليها فحص ميكانيكي.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "merge-today-corrections",
+  "link": "https://files.instinct.com/3vgdi7vj45wx",
+  "when": "2026-12-21T18:38:00+02:00",
   "work_status": "review"
  },
  {
@@ -473,6 +875,12 @@
   "title": "done | archive-count-truth | https://files.instinct.com/3tzdz7x2pj7n-179 | 2026-12-21T18:38+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:31Z",
+  "body": "عدّيت الأرشيف من قاعدة البيانات نفسها: 179 سجل في archive_files = 174 ملف متخزن في bucket company-archive + 5 روابط APK خارجية، وحدّثت ARCHIVE.md (24,649 بايت) برقم العدّ وتاريخه (21 ديسمبر 2026) ومصدره، ونشرت صفحة الأرشيف بعد التصحيح.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "archive-count-truth",
+  "link": "https://files.instinct.com/3tzdz7x2pj7n-179",
+  "when": "2026-12-21T18:38:00+02:00",
   "work_status": "review"
  },
  {
@@ -480,6 +888,12 @@
   "title": "done | one-full-message-per-agent | https://files.instinct.com/1kgf9mxs65ga | 2026-12-21T18:38+02:00",
   "state": "open",
   "created_at": "2026-12-21T16:38:28Z",
+  "body": "نموذج رسالة واحدة لكل وكيل (٦ سطور) + قبل/بعد + طريقة القياس وهدف ٢٠٪ في يومين. الأرقام: ٢٠٩ من ٣٨٧ رسالة في أقل من ٣ دقايق.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "one-full-message-per-agent",
+  "link": "https://files.instinct.com/1kgf9mxs65ga",
+  "when": "2026-12-21T18:38:00+02:00",
   "work_status": "review"
  },
  {
@@ -487,6 +901,12 @@
   "title": "done | daily-competitor-detail | https://files.instinct.com/p2pwprhxuhkx | 2026-12-21T13:51:00Z",
   "state": "open",
   "created_at": "2026-12-21T16:38:25Z",
+  "body": "جسر اكسبرس (الخانكة): مكتب شحن بيستلم من مركزه ويوصّل القاهرة الكبرى في ٤٨ ساعة، من غير مواد غذائية ولا شحن محافظات، فمش منافس في الأكل. الأسعار غير منشورة، المواعيد ٨ص-٨م، صفر محلات شغالة معاهم.",
+  "agent": null,
+  "kind": "done",
+  "task_id": "daily-competitor-detail",
+  "link": "https://files.instinct.com/p2pwprhxuhkx",
+  "when": "2026-12-21T15:51:00+02:00",
   "work_status": "review"
  }
 ]
