@@ -844,6 +844,12 @@
       dels.forEach(d => { h += `<div class="sh-row"><span class="k" style="max-width:64%">${esc(d.title || "")}</span><span class="v">${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">افتح ↗</a>` : clock(d.at)}</span></div>`; });
     }
     openSheet(h);
+    const chatBtn = $("#chat-open");
+    if (chatBtn) chatBtn.onclick = () => {
+      const aid = agentOfRole(id);
+      if (aid) openChat(aid);
+      else toast("مفيش وكيل مربوط بالدور ده لسه");
+    };
   }
 
   /* عناوين المهام اللي جاية إنجليزي في بيانات المكتب — بنعرض العربي وسايبين الإنجليزي في البيانات */
@@ -1031,6 +1037,12 @@
     const t = $("#tab-home-badge");
     if (t) { t.hidden = INBOX.unread <= 0; t.textContent = INBOX.unread > 9 ? "٩+" : arNum(INBOX.unread); }
   }
+  /* الدور → الوكيل بتاعه (من backlog.agents) */
+  const agentOfRole = roleId => {
+    const bl = (APP.data && APP.data.backlog) || {};
+    const hit = Object.entries(bl.agents || {}).find(([, r]) => r === roleId);
+    return hit ? hit[0] : "";
+  };
   const agentNameOf = id => {
     const bl = (APP.data && APP.data.backlog) || {};
     const rid = (bl.agents || {})[id];
@@ -1165,8 +1177,6 @@
       <button class="btn" id="dec-send">سجّل القرار</button>
       <p class="btn-note">القرار بيتكتب في دفتر القرارات (decisions.md) والفريق بياخده من هناك.</p>`;
     openSheet(h);
-    const chatBtn = $("#chat-open");
-    if (chatBtn) chatBtn.onclick = () => openChat(id);
     const btn = $("#dec-send"), ta = $("#dec-answer");
     if (btn) btn.onclick = async () => {
       const answer = (ta.value || "").trim();

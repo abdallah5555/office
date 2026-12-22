@@ -44,20 +44,17 @@ export async function onRequestPost({ request, env }) {
   if (!isSeen && !payload.text.trim()) return json({ ok: false, error: "text مطلوب" }, 400);
 
   try {
-    let cookie = await officeCookie(env);
-    let r = await fetch(OFFICE + "/api/inbox", {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie },
-      body: JSON.stringify(payload)
-    });
+    const postHeaders = () => {
+      const h = { "content-type": "application/json", cookie: curCookie };
+      if (env.INBOX_KEY) h["x-inbox-key"] = env.INBOX_KEY;   // مفتاح المكتب (سيرفر بس، مش في المتصفح)
+      return h;
+    };
+    let curCookie = await officeCookie(env);
+    let r = await fetch(OFFICE + "/api/inbox", { method: "POST", headers: postHeaders(), body: JSON.stringify(payload) });
     if (r.status === 401) {                       // الكوكي مات → ادخل تاني وحاول مرة واحدة
       cached = { cookie: "", at: 0 };
-      cookie = await officeCookie(env);
-      r = await fetch(OFFICE + "/api/inbox", {
-        method: "POST",
-        headers: { "content-type": "application/json", cookie },
-        body: JSON.stringify(payload)
-      });
+      curCookie = await officeCookie(env);
+      r = await fetch(OFFICE + "/api/inbox", { method: "POST", headers: postHeaders(), body: JSON.stringify(payload) });
     }
     const t = await r.text();
     return new Response(t, { status: r.status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });

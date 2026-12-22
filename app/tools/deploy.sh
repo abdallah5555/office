@@ -21,9 +21,9 @@ CLOUDFLARE_API_TOKEN="$(cat $TOKEN_FILE)" CLOUDFLARE_ACCOUNT_ID="$ACCOUNT" \
   || { echo "فشل النشر"; exit 1; }
 
 echo "== ٣) استنى انتشار النسخة الجديدة"
-for i in $(seq 1 12); do
-  sleep 10
-  if curl -s "https://selim-group.pages.dev/?v=$(date +%s%N)" | grep -q "office-$BUILD"; then break; fi
+for i in $(seq 1 10); do
+  sleep 8
+  if curl -s "https://selim-group.pages.dev/sw.js?v=$(date +%s%N)" | grep -q "office-$BUILD"; then echo "النسخة ظهرت"; break; fi
 done
 
 echo "== ٤) فحص الأرقام (invariants)"
